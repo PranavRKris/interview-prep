@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Behavioral & Scope — MAANG Prep Wiki</title>
+  <meta name="description" content="The actual L5 decider: closing the L4→L5 story gap, STAR done right, a trackable story bank, Amazon Leadership Principles, per-company mapping, the senior signals that make a story read L5, and how to rehearse until it survives probing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>(function(){try{var t=localStorage.getItem('prepTheme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body data-page="behavioral">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" class="page">
+    <p class="crumbs"><a href="../../index.html">Home</a> → Behavioral & Scope</p>
+    <header class="page-head">
+      <span class="kicker">Signal · where L5 is won or lost</span>
+      <h1>Behavioral & Scope</h1>
+      <p class="lede">
+        Strong technical rounds can still downlevel you if your scope narrative reads L4. L5 behavioral is
+        <strong>evidence of judgment, not a personality test</strong> — so treat it with the same rigor as coding.
+        This is where L5 is won or lost, and the single most common reason strong coders get downleveled.
+      </p>
+      <div class="jump">
+        <a href="#gap">The L4→L5 gap</a>
+        <a href="#star">STAR, done right</a>
+        <a href="#bank">The story bank</a>
+        <a href="#lp">Amazon LPs</a>
+        <a href="#companies">Company mapping</a>
+        <a href="#signals">Senior signals</a>
+        <a href="#practice">Make it stick</a>
+      </div>
+    </header>
+
+    <!-- THE L4 -> L5 GAP -->
+    <section class="section" id="gap">
+      <span class="section-kicker">The real exam</span>
+      <h2>The L4 → L5 story gap</h2>
+      <p class="sub">Same architecture, two different explanations. L4 <em>states</em> the decision; L5 <em>reasons</em> about it — ownership, influence without authority, and driving technical direction.</p>
+      <div class="card-grid grid-2">
+        <div class="card">
+          <span class="pill d">Reads L4 · stating decisions</span>
+          <h3 style="margin-top:10px;">Describing what happened</h3>
+          <p>"We migrated the service to Kafka and it scaled better." Passive, team-shaped, no clear owner. No alternative weighed, no number, no failure mode. It waits to be asked the next question instead of driving toward it.</p>
+        </div>
+        <div class="card accent-top">
+          <span class="pill p">Reads L5 · reasoning about decisions</span>
+          <h3 style="margin-top:10px;">Owning the decision</h3>
+          <p>"I owned the Kafka migration. I chose it over SQS because consumers needed per-key ordering and replay; I rolled it out behind a flag to keep the blast radius small, and cut p99 by 40%." Ownership, a tradeoff, a metric — and it drives the conversation.</p>
+        </div>
+      </div>
+      <div id="gap-note"></div>
+    </section>
+
+    <!-- STAR, DONE RIGHT -->
+    <section class="section" id="star">
+      <span class="section-kicker">The story shape</span>
+      <h2>STAR, done right</h2>
+      <p class="sub">The shape every strong answer follows. Track each beat until you can hit all seven from memory, in order, for any story.</p>
+      <div id="star-track"></div>
+      <div id="star-code"></div>
+      <div id="star-note"></div>
+    </section>
+
+    <!-- THE STORY BANK -->
+    <section class="section" id="bank">
+      <span class="section-kicker">Your raw material</span>
+      <h2>The story bank</h2>
+      <p class="sub">Aim for 12–20 written stories from your real IBM work. Check one off once it's actually written out — with a metric and your isolated contribution — not just an idea in your head. One good story adapts to several prompts.</p>
+      <div id="bank-list"></div>
+    </section>
+
+    <!-- AMAZON LEADERSHIP PRINCIPLES -->
+    <section class="section" id="lp">
+      <span class="section-kicker">Amazon</span>
+      <h2>Leadership Principles</h2>
+      <p class="sub">Scored in <em>every</em> round and weighted equal to your code — strong code will not save weak stories. Prepare 2–3 stories per principle.</p>
+      <div id="lp-body"></div>
+    </section>
+
+    <!-- COMPANY MAPPING -->
+    <section class="section" id="companies">
+      <span class="section-kicker">Same stories, different emphasis</span>
+      <h2>Company mapping</h2>
+      <p class="sub">Your story bank is one asset; each loop is listening for something different. Here's what each is really grading.</p>
+      <div id="companies-acc"></div>
+    </section>
+
+    <!-- SENIOR SIGNALS -->
+    <section class="section" id="signals">
+      <span class="section-kicker">What makes it read L5</span>
+      <h2>Senior signals</h2>
+      <p class="sub">The tells that separate a senior story from a merely competent one. Engineer every story to hit at least two of these.</p>
+      <div class="card-grid grid-3">
+        <div class="card"><h3>Influence beyond your tickets</h3><p>"I saw X was a team-wide risk, so I drove Y" — not "I was handed Y and did Y." You acted on things no one assigned you.</p></div>
+        <div class="card"><h3>A mechanism, not a feature</h3><p>You changed <em>how the team works</em> — a guardrail, a review norm, an automation — so the win keeps paying out without you in the room.</p></div>
+        <div class="card"><h3>You prevented the repeat</h3><p>You didn't just fix the incident; you made that whole class of failure unlikely to recur — or at minimum, alarmed and caught early.</p></div>
+        <div class="card"><h3>You raised the bar</h3><p>You leveled up peers through mentorship or standards, and the improvement outlived your direct involvement.</p></div>
+        <div class="card"><h3>Reversible vs irreversible, out loud</h3><p>You moved fast on two-way-door decisions and slowed down on one-way doors — and you explicitly said which was which.</p></div>
+        <div class="card"><h3>Everything is measured</h3><p>Every claim carries a number — latency, cost, incidents, adoption, revenue — and you can defend exactly how you measured it.</p></div>
+      </div>
+    </section>
+
+    <!-- MAKE IT STICK / PRACTICE -->
+    <section class="section" id="practice">
+      <span class="section-kicker">How to make it stick</span>
+      <h2>Rehearse until it survives probing</h2>
+      <p class="sub">Behavioral is a rehearsable skill, not a fixed trait. Here's the loop that turns raw IBM work into stories that hold up under 10 minutes of questioning.</p>
+      <div id="practice-body"></div>
+    </section>
+
+    <!-- WHERE NEXT -->
+    <section class="section">
+      <span class="section-kicker">Where next</span>
+      <h2>Keep going</h2>
+      <div class="card-grid grid-3">
+        <a class="navcard" href="companies.html"><span class="nc-ico">🏢</span><b>Company Playbooks</b><span>Per-company loops and what actually wins — Amazon, Google, NVIDIA, Atlassian.</span><span class="nc-more">Open →</span></a>
+        <a class="navcard" href="project.html"><span class="nc-ico">🚀</span><b>The Standout Project</b><span>The distributed platform that generates authentic, quantified L5 stories.</span><span class="nc-more">Open →</span></a>
+        <a class="navcard" href="../../index.html"><span class="nc-ico">🧭</span><b>Overview & Roadmap</b><span>The full L4/L5 plan and where behavioral fits the nine months.</span><span class="nc-more">Open →</span></a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/core.js"></script>
+  <script>
+    window.renderPage = function (H) {
+      // ---- The L4 -> L5 gap: closing callouts ----
+      document.getElementById("gap-note").innerHTML =
+        H.callout("tip", "The IBM services → product reframe:",
+          "Rewrite every bullet and every story from “tasks I was assigned and completed” to “ownership and quantified impact.” Mirror the exact language that defines L5 — <strong>ownership, influence without authority, drove technical direction</strong> — and put a number on the outcome. Same work; the framing is the leveling decision.") +
+        H.callout("warn", "Why this page matters as much as LeetCode:",
+          "Under-preparing the scope narrative is the <strong>#1 reason strong coders get downleveled</strong>. You can pass every coding round and still land L4 if your stories read like task reports instead of ownership.");
+
+      // ---- STAR beats (trackable) ----
+      var beats = [
+        "<strong>Situation, in one sentence.</strong> Set the stage and stop — context is not the story. “Our checkout service was dropping ~3% of orders during peak.”",
+        "<strong>Task, with the stakes.</strong> Say what was at risk and why it was hard or ambiguous — that's what makes it senior. “Revenue-impacting, no clear owner, root cause unknown.”",
+        "<strong>Your action, in “I” voice.</strong> Isolate what <em>you</em> did, not what the team did. “I” is the most important word in the room; “we” hides your contribution.",
+        "<strong>Tradeoff &amp; alternatives considered.</strong> Name what else you weighed and why you rejected it. Judgment lives in the roads not taken.",
+        "<strong>Result, with a metric.</strong> Quantify it — latency, cost, incidents, revenue, adoption. A story without a number reads as unfinished.",
+        "<strong>What changed afterward.</strong> The mechanism or behavior that persisted without you — the difference between a fix and a <em>senior</em> fix.",
+        "<strong>What you'd do differently.</strong> Reflection signals seniority; certainty that you were flawless signals the opposite."
+      ];
+      document.getElementById("star-track").innerHTML = beats.map(function (b, i) {
+        return H.track("bh-shape-" + (i + 1), b);
+      }).join("");
+
+      document.getElementById("star-code").innerHTML = H.code([
+        "S  — <one sentence: the situation>",
+        "T  — <the stakes: what was at risk / why it was hard>",
+        "A  — I <verb> ...            (your action, in \"I\" voice, not \"we\")",
+        "        ↳ considered <alternative>, rejected because <reason>",
+        "R  — <metric>: <before>  →  <after>",
+        "+  — what changed afterward (the mechanism that stuck)",
+        "Δ  — what I'd do differently"
+      ], "One blank per story — fill it, then say it out loud in under 3 minutes.");
+
+      document.getElementById("star-note").innerHTML =
+        H.callout("stick", "Rehearse the beats, not a script.",
+          "A memorized monologue collapses the moment an interviewer interrupts. Rehearse the <em>beats</em> so you can re-order them under questioning and still land the metric. Vague = unrehearsed; specific and metric'd = ready.");
+
+      // ---- The story bank (trackable) ----
+      var stories = [
+        ["Ownership, end-to-end", "You took a fuzzy goal all the way to production and stayed on the hook for its operation — not just the merge."],
+        ["An ambiguous problem", "Requirements were undefined; you framed the problem, made assumptions explicit, and drove to a decision anyway."],
+        ["A technical tradeoff you owned", "You chose between real options, can name the one you rejected and why, and still defend the call today."],
+        ["Disagreement with a senior engineer", "You challenged someone more senior with data and respect — and either changed the decision or committed fully to theirs."],
+        ["A production incident", "You led (or materially drove) the response, root-caused it, and made that class of failure less likely to recur."],
+        ["Mentorship", "You leveled up a teammate; the improvement outlived your direct involvement."],
+        ["Cross-team influence without authority", "You moved a decision or unblocked delivery across a team you didn't manage — using persuasion, not position."],
+        ["A failure + what you learned", "You owned a real miss without deflecting, and the lesson visibly changed how you work."],
+        ["A performance / reliability win", "You measurably improved latency, throughput, cost, or uptime — with before/after numbers you can defend."],
+        ["Customer impact", "You started from the customer's problem, not the technology, and can tie your work directly to their outcome."],
+        ["Driving a project end-to-end", "You set direction, sequenced the work, managed risk, and shipped — this is the L5 headline story."],
+        ["Improving a mechanism / process", "You changed how the team works (a guardrail, a review norm, an automation) so the win repeats without you."],
+        ["Bias for action under ambiguity", "You made a sound, reversible decision fast with incomplete information rather than waiting for certainty."],
+        ["Raising the bar / highest standards", "You introduced a standard — tests, design review, on-call hygiene — that the team kept after you."],
+        ["Dive deep / hard debugging", "You root-caused something others had given up on by going to the data, not the guesswork."]
+      ];
+      document.getElementById("bank-list").innerHTML = stories.map(function (s, i) {
+        return H.track("bh-story-" + (i + 1), "<strong>" + s[0] + "</strong> — " + s[1]);
+      }).join("");
+
+      // ---- Amazon Leadership Principles ----
+      var lps = [
+        ["Ownership", "You're on the hook past the merge — you fix root causes, not symptoms, and think beyond your own team.", "An end-to-end project you owned through production and on-call."],
+        ["Customer Obsession", "You start from the customer's problem, not the technology.", "A decision you made — or reversed — because of customer impact."],
+        ["Dive Deep", "You go to the data and the root cause; no hand-waving, no “the team looked into it.”", "A gnarly bug or incident you root-caused when others had stalled."],
+        ["Bias for Action", "You move fast on reversible (two-way-door) decisions under ambiguity.", "A sound call you made without complete information that shipped value."],
+        ["Deliver Results", "You hit the metric despite obstacles and shifting scope.", "A project delivered under real constraints with a quantified outcome."],
+        ["Have Backbone; Disagree and Commit", "You challenge respectfully with data, then commit fully to the decision.", "A disagreement with a senior engineer — you changed the call or committed to theirs."],
+        ["Earn Trust", "You're candid, you own mistakes, you treat others with respect.", "A failure you owned openly and the trust you rebuilt afterward."],
+        ["Insist on the Highest Standards", "You relentlessly raise the bar and refuse to normalize defects.", "A standard or mechanism you introduced (tests, reviews) that stuck."]
+      ];
+      var lpTable = '<div class="table-wrap"><table><thead><tr>' +
+        "<th>Leadership Principle</th><th>What the interviewer is probing</th><th>The story to bring</th>" +
+        "</tr></thead><tbody>" +
+        lps.map(function (r) {
+          return "<tr><td><strong>" + r[0] + "</strong></td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>";
+        }).join("") +
+        "</tbody></table></div>";
+      document.getElementById("lp-body").innerHTML =
+        lpTable +
+        '<div class="tag-row" style="margin-top:14px;"><a class="pill p" href="https://www.amazon.jobs/content/en/our-workplace/leadership-principles" target="_blank" rel="noopener" style="text-transform:none;letter-spacing:0;">All 16 Leadership Principles ↗</a></div>' +
+        H.callout("warn", "The Bar Raiser will camp on one story.",
+          "LPs are scored in <em>every</em> round, and a Bar Raiser will pull a single story apart for 15–20 minutes — “why, what else did you consider, what did you get wrong, what would you do differently.” Prepare <strong>2–3 stories per principle</strong> so you never repeat one, and calibrate every story to <strong>team scope (L5)</strong>, not org scope — org-level impact reads as L6 and invites a downlevel-to-fit. All 16 principles are live criteria; the eight above are just the ones to index on.");
+
+      // ---- Company mapping ----
+      document.getElementById("companies-acc").innerHTML = H.accordion([
+        { q: "Amazon — Leadership Principles, metrics, Bar Raiser",
+          a: "<p>LPs are scored in every round and carry equal weight to coding — strong code will not save weak stories. Metrics-heavy, “I” voice, <strong>team scope</strong>. The <strong>Bar Raiser</strong> deep-dives one story for 15–20 minutes. Index on Ownership, Customer Obsession, Dive Deep, Bias for Action, and Deliver Results; bring 2–3 stories per principle.</p>" },
+        { q: "Google — Googleyness + the project retrospective",
+          a: "<p><strong>Googleyness</strong> + leadership. The hiring committee reads your <em>narrative</em>, not just one interviewer's notes, so be crisp and specific. Expect a <strong>past-project retrospective</strong> folded into the design round: your engineering judgment, how you structured the work, and how you resolved disagreements. Don't treat behavioral as filler — it's a leveling decider.</p>" },
+        { q: "NVIDIA — behavioral is technical",
+          a: "<p>Behavioral here is <strong>technical</strong>: ownership, ambiguity, incident and performance-war-room stories, and cross-functional delivery. Reason out loud when you're unsure — they value intellectual honesty over a polished non-answer.</p>" },
+        { q: "Atlassian — the Values round is pass/fail",
+          a: "<p>Values-based, and the <strong>Values round is genuinely pass/fail</strong> — you can ace every technical round and still be rejected on values. Rehearse a story for each of the five:</p>" +
+             H.list([
+               "<strong>Open company, no bullshit</strong>",
+               "<strong>Build with heart and balance</strong>",
+               "<strong>Don't #@!% the customer</strong>",
+               "<strong>Play, as a team</strong>",
+               "<strong>Be the change you seek</strong>"
+             ]) }
+      ]);
+
+      // ---- Practice / make it stick ----
+      document.getElementById("practice-body").innerHTML =
+        H.callout("tip", "Keep a weekly brag doc — starting now.",
+          "Log every impactful thing at IBM as it happens: the number, your specific contribution, the tradeoff you made, who you influenced. Raw details are trivial to capture this week and nearly impossible to reconstruct honestly nine months from now. This one habit is the difference between <em>remembering</em> your impact and inventing it under pressure.") +
+        '<h4 class="mini">The loop that fixes vagueness</h4>' +
+        H.ol([
+          "<strong>Write it out.</strong> Full text, in the seven STAR beats above, one metric minimum, “I” voice throughout.",
+          "<strong>Record yourself telling it.</strong> Play it back. You'll hear the padding, the “we,” and the missing number instantly — this is the step everyone skips and the one that actually kills vagueness.",
+          "<strong>Mock it live.</strong> Have someone interrupt and probe. Rehearse the beats until you can re-order them on demand and still land the metric."
+        ]) +
+        '<h4 class="mini">Pre-answer the probes</h4>' +
+        H.list([
+          "<strong>Why?</strong> Why that approach, that technology, that sequencing?",
+          "<strong>What else?</strong> Which alternatives did you consider, and why did you reject them?",
+          "<strong>Where was the disagreement?</strong> Who pushed back, and how did you handle it?",
+          "<strong>What was the failure mode?</strong> What broke — or nearly did — and what was the blast radius?",
+          "<strong>What would you do differently?</strong> The single most senior-sounding answer you can prepare."
+        ]) +
+        H.callout("proof", "You're ready when:",
+          "You can tell any story in 2–3 minutes — with a metric and your isolated contribution clearly separated from the team's — and then survive 10 minutes of probing without the story falling apart or your numbers going soft.");
+
+      // ---- Wire up tracked checkboxes + any code blocks ----
+      window.PREP.initProgress();
+      window.PREP.initCodeCopy();
+    };
+  </script>
+</body>
+</html>

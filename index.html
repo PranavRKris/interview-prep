@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MAANG L4/L5 SWE Prep Wiki — Overview & Roadmap</title>
+  <meta name="description" content="An in-depth, interactive study wiki for cracking L4/L5 software engineering roles at Google, Amazon, NVIDIA and Atlassian: algorithmic thinking, DSA, system design, distributed systems, and behavioral scope.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>(function(){try{var t=localStorage.getItem('prepTheme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" class="page">
+
+    <section class="hero">
+      <div>
+        <span class="kicker">IBM cloud/full-stack → top-tech L4/L5 loops</span>
+        <h1>Your prep, turned into a system you can actually finish.</h1>
+        <p class="lede">
+          A deep, interactive wiki built from your own research — engineered around the two things that
+          actually decide senior loops: <strong>algorithmic thinking that transfers</strong> and
+          <strong>knowledge that doesn't fade</strong>. Every topic tells you what to master,
+          <em>why it works</em>, how to make it stick, and how to prove you're ready.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="assets/html/algorithmic-thinking.html">Fix algorithmic thinking →</a>
+          <a class="btn ghost" href="#roadmap">See the 9-month roadmap</a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="North star">
+        <div class="ring" aria-hidden="true"><span>L5</span></div>
+        <h3 style="text-align:center;margin:.2rem 0 0;">Prep for the ceiling</h3>
+        <p style="text-align:center;color:var(--muted);margin:.4rem 0 0;font-size:.92rem;">
+          If you're L5-ready, L4 / SDE-II loops feel controlled. You lose nothing by aiming high.
+        </p>
+        <dl>
+          <div><dt>Targets</dt><dd>Google · Amazon · NVIDIA · Atlassian</dd></div>
+          <div><dt>Apply window</dt><dd>Apr–May 2027</dd></div>
+          <div><dt>Weekly load</dt><dd>15–25 focused hrs</dd></div>
+          <div><dt>Readiness proof</dt><dd>Mock feedback at senior bar</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="section" style="margin-top:30px;">
+      <div class="stat-row">
+        <div class="stat"><div class="n">~300–450</div><div class="l">Quality DSA problems, re-solved on a schedule (not a raw count chase)</div></div>
+        <div class="stat"><div class="n">25–30</div><div class="l">Full system designs, timed to 45 min and written up</div></div>
+        <div class="stat"><div class="n">1</div><div class="l">Standout distributed project you can defend end-to-end</div></div>
+        <div class="stat"><div class="n">12–20</div><div class="l">Behavioral stories with metrics and your isolated contribution</div></div>
+      </div>
+    </section>
+
+    <!-- HOW TO USE -->
+    <section class="section" id="explore">
+      <span class="section-kicker">The wiki</span>
+      <h2>Where to go</h2>
+      <p class="sub">Each page is a self-contained deep dive. Start with algorithmic thinking (it fixes the "I forgot Two Sum" problem), then work down the roadmap.</p>
+      <div class="card-grid grid-3" id="navcards"></div>
+    </section>
+
+    <!-- INTERACTIVE ROADMAP -->
+    <section class="section" id="roadmap">
+      <span class="section-kicker">Interactive roadmap</span>
+      <h2>Follow phases, not mood</h2>
+      <p class="sub">Click a phase to see what to do, the weak-spot trap to avoid, and the concrete proof you're ready to move on. Prep is sequential for a reason: each phase makes the next one land.</p>
+      <div class="selector">
+        <div class="sel-list" id="phaseList" role="tablist" aria-label="Roadmap phases"></div>
+        <article class="sel-detail" id="phaseDetail" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- RETENTION OS -->
+    <section class="section" id="retention">
+      <span class="section-kicker">The part everyone skips</span>
+      <h2>The retention operating system</h2>
+      <p class="sub">You didn't forget Two Sum because you're not smart — you forgot it because you reviewed it zero times after "learning" it. This loop is applied to <em>everything</em> in this wiki. It is the single highest-leverage habit here.</p>
+      <div class="card-grid grid-3" id="retentionGrid"></div>
+      <div id="forgetting"></div>
+    </section>
+
+    <!-- WEEKLY -->
+    <section class="section" id="weekly">
+      <span class="section-kicker">Execution</span>
+      <h2>What a strong week looks like</h2>
+      <p class="sub">Defaults, not laws. Bias toward the weakest signal from your mocks and mistake log. A sustainable 15 hrs/week beats an unsustainable 30.</p>
+      <div class="card-grid grid-3" id="weeklyGrid"></div>
+    </section>
+
+    <!-- LEVELING -->
+    <section class="section" id="leveling">
+      <span class="section-kicker">Reality check</span>
+      <h2>Leveling reality at ~4.5 YOE</h2>
+      <p class="sub">Keep this in view so you target the right level and don't get surprised by downleveling. The prep is a superset — prepare for L5 and let leveling fall where it may.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Company</th><th>Realistic level</th><th>The leveling decider</th><th>Note</th></tr></thead>
+          <tbody id="levelBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SOURCES -->
+    <section class="section" id="sources">
+      <span class="section-kicker">Provenance</span>
+      <h2>Your original research</h2>
+      <p class="sub">This wiki distills and restructures the documents you wrote. The raw inputs are preserved in the <code class="inline">documentation/</code> folder.</p>
+      <div class="card-grid grid-3">
+        <a class="navcard" href="documentation/L5_Senior_SWE_Interview_Roadmap.md"><span class="nc-ico">📄</span><b>L5 Roadmap</b><span>The 9-month plan and topic playbooks.</span></a>
+        <a class="navcard" href="documentation/algo_thinking.md"><span class="nc-ico">📄</span><b>Algorithmic Thinking notes</b><span>The 10-month, research-backed method.</span></a>
+        <a class="navcard" href="documentation/required_learning.txt"><span class="nc-ico">📄</span><b>Required Learning</b><span>The full topic checklist by phase.</span></a>
+        <a class="navcard" href="documentation/project-ideas.txt"><span class="nc-ico">📄</span><b>Project Ideas</b><span>2026 pain points → buildable projects.</span></a>
+        <a class="navcard" href="documentation/prep-plan.pdf"><span class="nc-ico">📕</span><b>Prep Plan (PDF)</b><span>Original PDF.</span></a>
+        <a class="navcard" href="documentation/algo-thinking.pdf"><span class="nc-ico">📕</span><b>Algo Thinking (PDF)</b><span>Original PDF.</span></a>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="assets/js/core.js"></script>
+  <script>
+    window.renderPage = function (H) {
+      // ---- Nav cards ----
+      var cards = [
+        { href: "assets/html/algorithmic-thinking.html", ico: "🧠", t: "Algorithmic Thinking", d: "The meta-skill. Why you forget, and the derive-from-scratch method that makes patterns transfer." },
+        { href: "assets/html/dsa-patterns.html", ico: "🧩", t: "DSA Pattern Library", d: "14 patterns with the invariant, template, worked example, common bugs, and drills — not memorized solutions." },
+        { href: "assets/html/dynamic-programming.html", ico: "⚡", t: "Dynamic Programming", d: "The page for \"I can't understand DP at all.\" A repeatable framework and a family tree of every classic." },
+        { href: "assets/html/system-design.html", ico: "🏗️", t: "System Design", d: "The 45-min framework, building blocks, and worked designs. Where L5 is won or lost." },
+        { href: "assets/html/distributed-systems.html", ico: "🌐", t: "Distributed Systems", d: "Consensus, replication, consistency — your differentiator, grounded in the classic papers." },
+        { href: "assets/html/fundamentals.html", ico: "⚙️", t: "OS · Networking · DB", d: "Concurrency, memory, TCP, and storage engines — the vocabulary behind every design answer." },
+        { href: "assets/html/kubernetes-cloud.html", ico: "☸️", t: "Kubernetes & Cloud", d: "The control-plane mental model and the AWS map. Turn your cloud background into senior signal." },
+        { href: "assets/html/project.html", ico: "🚀", t: "The Standout Project", d: "One deep, benchmarked, chaos-tested system beats five tutorials. Choose and scope it here." },
+        { href: "assets/html/behavioral.html", ico: "🗣️", t: "Behavioral & Scope", d: "The actual L5 decider. STAR with metrics, LP mapping, and surviving the Bar Raiser." },
+        { href: "assets/html/companies.html", ico: "🏢", t: "Company Playbooks", d: "Same fundamentals, different signal. Loop structure, what wins, and downleveling risks." },
+        { href: "assets/html/resources.html", ico: "📚", t: "Resource Hub", d: "Every linked resource, filterable by free / paid / official, with a note on how to use each." }
+      ];
+      document.getElementById("navcards").innerHTML = cards.map(function (c) {
+        return '<a class="navcard" href="' + c.href + '"><span class="nc-ico">' + c.ico + '</span><b>' + c.t + '</b><span>' + c.d + '</span><span class="nc-more">Open →</span></a>';
+      }).join("");
+
+      // ---- Phases ----
+      var phases = [
+        {
+          id: "p1", n: "Phase 1", dates: "Jul–Sep 2026", title: "Foundations",
+          load: "DSA-heavy · fundamentals steady",
+          outcome: "You stop guessing patterns and start recognizing the property of the input that makes each pattern valid.",
+          focus: [
+            "<strong>Pick one coding language and commit.</strong> Default: Python for coding rounds, Go for the platform project. Use C++ only if NVIDIA systems is the primary target.",
+            "Build the DSA base from scratch: arrays/hashing, two pointers, sliding window, binary search, stacks, linked lists, trees, basic graphs, heaps, backtracking.",
+            "Start OSTEP (OS) and networking lightly — the goal is conceptual hooks, not mastery yet.",
+            "If taking the Raft route, start MIT 6.5840 labs. Begin the brag doc from your IBM work now.",
+            "Set up the machinery before week 1 ends: mistake log, re-solve tracker, Anki deck."
+          ],
+          proof: [
+            "Fresh easy problems are boring in under 15 minutes.",
+            "You can solve early-mediums by deriving the invariant <em>before</em> coding.",
+            "Every missed problem has a one-line cause and a scheduled re-solve date.",
+            "You can explain Two Sum, sliding window, and BFS without saying \"I memorized it.\""
+          ],
+          avoid: "Grinding random LeetCode. It feels productive while hiding the fact that your pattern triggers are still weak."
+        },
+        {
+          id: "p2", n: "Phase 2", dates: "Oct–Dec 2026", title: "Depth",
+          load: "System design + project ramp",
+          outcome: "You move from naming components to defending an architecture under load and failure.",
+          focus: [
+            "Finish NeetCode 150 as the spine; use Striver A2Z only to drill weak areas (DP, graphs, advanced trees).",
+            "Read DDIA slowly. For each chapter, make cards for the idea, its failure mode, and one real system it appears in.",
+            "One full system design per week, ramping to two by the end of the phase.",
+            "Build the platform project's core (Raft KV, K8s operator, LLM gateway, GPU scheduler, durable workflow engine, or CDC pipeline).",
+            "Begin light mocks — early mocks are for finding blind spots, not ego."
+          ],
+          proof: [
+            "You solve unseen mediums in 25–30 minutes with clean narration.",
+            "Your designs include requirements, API, data model, high-level, deep-dives, bottlenecks, and failure modes.",
+            "Your project produces at least one measurable behavior: throughput, p95, recovery time, or a correctness test.",
+            "You answer \"why this database/cache/queue?\" instead of just naming tech."
+          ],
+          avoid: "Chasing breadth. One project with benchmarks, failure tests, and docs beats five shallow demos."
+        },
+        {
+          id: "p3", n: "Phase 3", dates: "Jan–Feb 2027", title: "Integration & Mocks",
+          load: "Perform under pressure",
+          outcome: "Prep converts into interview performance: timed, verbalized, calibrated.",
+          focus: [
+            "Weekly coding, system design, and behavioral mocks. Peers for volume; expert mocks for calibration.",
+            "Company-specific coding: Google ambiguity, Amazon working-first + LLD, NVIDIA concurrency/perf, Atlassian values + craft.",
+            "Harden the project: observability, load test, chaos test, architecture write-up, a README that explains tradeoffs.",
+            "Build 12–20 STAR stories with metrics. Amazon needs deep LP coverage; Google needs narrative clarity; NVIDIA needs technical ownership."
+          ],
+          proof: [
+            "A fresh medium is ~20 minutes; hards are approachable with structured exploration.",
+            "You deliver a 45-minute design and proactively pick the two deepest components.",
+            "You tell any story in 2–3 minutes (I-voice, metric, conflict, decision, result) and survive 10 min of probing.",
+            "Your project works as reverse-system-design material."
+          ],
+          avoid: "Learning major new tracks. Only add material if mock feedback repeatedly exposes the same gap."
+        },
+        {
+          id: "p4", n: "Phase 4", dates: "Mar–May 2027", title: "Polish & Apply",
+          load: "Mocks · referrals · retention",
+          outcome: "You apply when your mock evidence says you're ready — not because the calendar got loud.",
+          focus: [
+            "Resume becomes impact + scope: scale, latency, reliability, cost, adoption, incidents prevented, teams influenced.",
+            "Referrals first — IBM alumni, ex-colleagues, role-specific LinkedIn asks, project/blog links.",
+            "Company-tagged LeetCode only <em>after</em> pattern mastery — to tune, not to learn from scratch.",
+            "Final expert mocks. Ask: \"What would prevent you from hiring me at L5 today?\"",
+            "Maintain Anki, re-solve schedule, and story bank. No frantic new material."
+          ],
+          proof: [
+            "Expert mock feedback is at or near the senior bar for coding and system design.",
+            "Stories survive probing: why, tradeoff, alternatives, conflict, result, what changed after.",
+            "Your project has a public narrative: design doc, diagram, benchmark, failure-mode note.",
+            "You have a prioritized company list and a warm referral path."
+          ],
+          avoid: "Treating applications as lottery tickets. Sequence practice companies before dream targets."
+        }
+      ];
+
+      var phaseState = phases[0].id;
+      function renderPhaseList() {
+        document.getElementById("phaseList").innerHTML = phases.map(function (p) {
+          return '<button class="sel-btn ' + (p.id === phaseState ? "active" : "") + '" data-phase="' + p.id + '" role="tab" aria-selected="' + (p.id === phaseState) + '">' +
+                 '<b>' + p.n + ' · ' + p.title + '</b><small>' + p.dates + ' — ' + p.load + '</small></button>';
+        }).join("");
+        document.querySelectorAll("[data-phase]").forEach(function (b) {
+          b.addEventListener("click", function () { phaseState = b.dataset.phase; renderPhaseList(); renderPhaseDetail(); });
+        });
+      }
+      function renderPhaseDetail() {
+        var p = phases.find(function (x) { return x.id === phaseState; });
+        document.getElementById("phaseDetail").innerHTML =
+          '<span class="kicker">' + p.n + ' · ' + p.dates + '</span>' +
+          '<h3>' + p.title + '</h3>' +
+          '<p class="lede" style="font-size:1.02rem;">' + p.outcome + '</p>' +
+          '<h4 class="mini">Focus</h4>' + H.list(p.focus) +
+          '<h4 class="mini">Proof you can move on</h4>' + H.list(p.proof) +
+          H.callout("warn", "Weak-spot trap:", p.avoid);
+      }
+      renderPhaseList(); renderPhaseDetail();
+
+      // ---- Retention ----
+      var retention = [
+        { t: "Active recall", d: "Never re-read a solution and feel good. Close it, blank page, re-derive it. If you can't reproduce it, you don't know it — you recognize it." },
+        { t: "Spaced re-solving", d: "For every problem you struggled with: solve today → +1 day → +7 days → +30 days. If you have to peek, the interval resets." },
+        { t: "Mistake log", d: "One row per miss: problem, wrong assumption, the correct insight, the trigger you missed. Re-read weekly. Your mistakes are your syllabus." },
+        { t: "Interleave, don't block", d: "Don't do 40 DP problems in a row. Mix arrays / graphs / DP in a session. It feels harder and builds the recognition ambiguous interviews test." },
+        { t: "Feynman pass", d: "Explain the topic aloud to an imaginary junior. The moment you say \"basically\" or \"somehow,\" you've found the exact gap in your understanding." },
+        { t: "Anki / FSRS", d: "Cards for concepts, not full code. Front: the trigger. Back: approach + key data structure + complexity + the gotcha. 15 min/day." }
+      ];
+      document.getElementById("retentionGrid").innerHTML = retention.map(function (r) {
+        return '<div class="card"><h3>' + r.t + '</h3><p>' + r.d + '</p></div>';
+      }).join("");
+      document.getElementById("forgetting").innerHTML = H.callout("stick",
+        "Why this is non-negotiable:",
+        "Per the Ebbinghaus forgetting curve, you lose roughly 50% of new material within an hour, ~70% within a day, and ~80% within a month <em>unless you review</em>. Spaced repetition is the counter-move. The weekly ritual (every Sunday, 45 min: clear Anki, re-read mistakes, pick the week's focus, schedule re-solves) is worth more than five extra problems.");
+
+      // ---- Weekly ----
+      var weekly = [
+        { t: "Early phase", s: "Weeks 1–8", a: ["DSA new + patterns: 10–14 hrs", "Anki / re-solves: 2–3 hrs", "Fundamentals reading: 3–4 hrs", "Feynman notes: 1–2 hrs"], rule: "Every session must produce a solved problem, a mistake-log entry, or a note you can recall from memory." },
+        { t: "Middle phase", s: "Weeks 9–26", a: ["DSA maintenance: 7–9 hrs", "System design: 5–6 hrs", "Project build: 6–8 hrs", "Distributed/OS/networking: 3–4 hrs"], rule: "One full design and one project milestone per week. If the project isn't producing measurable behavior, cut feature work." },
+        { t: "Final phase", s: "Weeks 27–44", a: ["Mocks: 5–6 hrs", "System design deep practice: 5 hrs", "DSA weak areas: 6 hrs", "Behavioral + project polish: 4–5 hrs"], rule: "New material only if mocks repeatedly expose the same gap. Otherwise preserve energy for performance and review." }
+      ];
+      document.getElementById("weeklyGrid").innerHTML = weekly.map(function (w) {
+        return '<div class="card accent-top"><span class="kicker">' + w.s + '</span><h3>' + w.t + '</h3>' + H.list(w.a) + H.callout("proof", "Rule:", w.rule) + '</div>';
+      }).join("");
+
+      // ---- Leveling table ----
+      var levels = [
+        ["Google", "L4 target · L5 stretch", "Behavioral (Googleyness) + system design", "L5 usually wants 5+ yrs + senior scope; downleveling to L4 is common."],
+        ["Amazon", "L5 / SDE II achievable", "Ownership + system design + LP depth (Bar Raiser)", "LPs scored in every round; L5 story = team scope, not org scope."],
+        ["NVIDIA", "Team-dependent", "Domain deep-dive + performance intuition", "Everything flows from the specific team's stack — ask the recruiter."],
+        ["Atlassian", "Senior possible", "Values + craft + system design", "Values round is genuinely pass/fail even if you ace the technical."]
+      ];
+      document.getElementById("levelBody").innerHTML = levels.map(function (r) {
+        return "<tr><td><strong>" + r[0] + "</strong></td><td>" + r[1] + "</td><td>" + r[2] + "</td><td>" + r[3] + "</td></tr>";
+      }).join("");
+    };
+  </script>
+</body>
+</html>

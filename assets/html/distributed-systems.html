@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Distributed Systems — MAANG Prep Wiki</title>
+  <meta name="description" content="The L5 differentiator: consistency models, replication & quorums, Raft consensus in depth, partitioning, distributed transactions, logical clocks, storage-engine internals, and the classic papers — taught to make uncertainty explicit and to be ingrained by building the MIT 6.5840 labs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>(function(){try{var t=localStorage.getItem('prepTheme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body data-page="distributed">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" class="page">
+    <p class="crumbs"><a href="../../index.html">Home</a> → Distributed Systems</p>
+    <header class="page-head">
+      <span class="kicker">Design & systems · your L5 differentiator</span>
+      <h1>Distributed Systems</h1>
+      <p class="lede">
+        This is where backend/cloud candidates separate from CRUD candidates. Every technique below is one answer to a
+        single, uncomfortable idea: <strong>a distributed system is a set of machines that fail independently and
+        communicate over a network you cannot trust</strong>. Messages may duplicate, delay, drop, reorder, or arrive
+        long after you gave up on them. Senior engineering is making that uncertainty <em>explicit</em> — and then
+        choosing, deliberately, what you'll trade to tame it.
+      </p>
+      <nav class="jump" aria-label="On this page">
+        <a href="#consistency">Consistency models</a>
+        <a href="#replication">Replication & quorums</a>
+        <a href="#raft">Raft in depth</a>
+        <a href="#ordering">Partitioning · txns · ordering</a>
+        <a href="#storage">Storage internals</a>
+        <a href="#papers">The classic papers</a>
+        <a href="#ingrain">How to ingrain</a>
+      </nav>
+    </header>
+
+    <section class="section" id="consistency">
+      <span class="section-kicker">The core tradeoff</span>
+      <h2>Consistency models</h2>
+      <p class="sub">A consistency model is a contract: given concurrent operations across replicas, what is a reader allowed to observe? Stronger models are easier to reason about and more expensive to provide. Know the guarantee, the cost, and when you'd pay it.</p>
+      <div class="card-grid grid-2" id="consistencyCards"></div>
+      <div id="capCallout"></div>
+    </section>
+
+    <section class="section" id="replication">
+      <span class="section-kicker">Copies, and who's allowed to write</span>
+      <h2>Replication & quorums</h2>
+      <p class="sub">Replication buys availability, read scaling, and durability — and forces the question of how copies stay in agreement. The three topologies below differ almost entirely in <em>where writes are allowed</em>.</p>
+      <div class="card-grid grid-3" id="replicationCards"></div>
+      <div id="quorumCallout"></div>
+      <div id="replicationExtra"></div>
+    </section>
+
+    <section class="section" id="raft">
+      <span class="section-kicker">Consensus you can actually build</span>
+      <h2>Consensus — Raft in depth</h2>
+      <p class="sub">Consensus is getting a set of unreliable machines to agree on a single, ordered sequence of decisions — a replicated log. Raft is the algorithm you should be able to explain end-to-end, because you'll build it.</p>
+      <div id="raftBody"></div>
+    </section>
+
+    <section class="section" id="ordering">
+      <span class="section-kicker">Splitting data, coordinating change, ordering events</span>
+      <h2>Partitioning, transactions & ordering</h2>
+      <p class="sub">Once data outgrows one node you must split it, sometimes change several pieces atomically, and reason about the order of events without a trustworthy clock. Open each one.</p>
+      <div id="orderingAcc"></div>
+    </section>
+
+    <section class="section" id="storage">
+      <span class="section-kicker">What's under the database</span>
+      <h2>Storage engine internals</h2>
+      <p class="sub">Every distributed database is a storage engine wrapped in a replication protocol. The engine decision is essentially one dial: optimize for writes or for reads.</p>
+      <div class="card-grid grid-2" id="storageCards"></div>
+      <div id="storageExtra"></div>
+      <div id="storageCallout"></div>
+    </section>
+
+    <section class="section" id="papers">
+      <span class="section-kicker">The canon</span>
+      <h2>The classic papers</h2>
+      <p class="sub">These seven papers are the vocabulary of the field. For each: the one problem it solves, the key abstraction it introduced, and the tradeoff you must be able to defend. Pick one.</p>
+      <div id="paperHowto"></div>
+      <div class="selector">
+        <div class="sel-list" id="paperList" role="tablist" aria-label="Papers"></div>
+        <article class="sel-detail" id="paperDetail" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <section class="section" id="ingrain">
+      <span class="section-kicker">Theory doesn't stick — building does</span>
+      <h2>How to ingrain it</h2>
+      <p class="sub">You will forget a paper you only read. You will never forget a bug you spent a weekend chasing. The MIT 6.5840 labs are the single best ingraining mechanism on earth — and they double as your standout project.</p>
+      <div id="ingrainBody"></div>
+      <h4 class="mini">The four lab milestones</h4>
+      <div id="labTracks"></div>
+      <div id="ingrainProof"></div>
+    </section>
+
+    <section class="section" id="resources">
+      <span class="section-kicker">Go deeper</span>
+      <h2>Resources</h2>
+      <div class="card-grid grid-2" id="resourceCards"></div>
+    </section>
+
+    <section class="section">
+      <span class="section-kicker">Where next</span>
+      <h2>Keep going</h2>
+      <div class="card-grid grid-3">
+        <a class="navcard" href="system-design.html"><span class="nc-ico">🏗️</span><b>System Design</b><span>Assemble these primitives into full designs — YouTube, Kafka, Uber, and the rest.</span><span class="nc-more">Open →</span></a>
+        <a class="navcard" href="fundamentals.html"><span class="nc-ico">⚙️</span><b>OS · Networking · DB</b><span>The layer below: the unreliable network and the disks these systems are built on.</span><span class="nc-more">Open →</span></a>
+        <a class="navcard" href="project.html"><span class="nc-ico">🚀</span><b>The Standout Project</b><span>Turn the 6.5840 labs and a Raft-backed platform into the project recruiters remember.</span><span class="nc-more">Open →</span></a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/data/distributed.js"></script>
+  <script src="../js/core.js"></script>
+  <script>
+    window.renderPage = function (H) {
+
+      /* ---------- Consistency models ---------- */
+      var consistency = [
+        {
+          title: "Strong / linearizable",
+          tag: "strongest",
+          guarantees: "Reads always see the most recent completed write. The system behaves as if there is a <strong>single copy</strong> and every operation takes effect instantaneously at some point between its call and its response — a real-time total order.",
+          cost: "Requires coordination (consensus) on the critical path of every operation, so higher latency; under a partition you must reject requests to preserve it — this is the C in CAP.",
+          when: "Leader election, distributed locks, unique-constraint enforcement, config that must never be stale, a financial ledger. Anything where a stale read is a correctness bug."
+        },
+        {
+          title: "Sequential",
+          tag: "strong",
+          guarantees: "All nodes observe operations in the <strong>same total order</strong>, and each process's own operations appear in program order — but that global order need not match real (wall-clock) time.",
+          cost: "Cheaper than linearizable because there's no real-time constraint, yet you still need global agreement on a single order.",
+          when: "Replicated state machines where everyone must agree on <em>an</em> order, and you don't care that it matches the exact real-time order across clients."
+        },
+        {
+          title: "Causal",
+          tag: "strong-ish",
+          guarantees: "Operations that are causally related (happens-before) are seen in that order by everyone; operations that are concurrent may be seen in different orders on different nodes.",
+          cost: "No global coordination — you track causality with vector clocks / dependency metadata. It is the <strong>strongest model still available under a network partition</strong>.",
+          when: "Collaborative editing, comment threads (a reply never shows before its parent), chat and messaging — where causal order is what users perceive as \"correct.\""
+        },
+        {
+          title: "Eventual",
+          tag: "weakest",
+          guarantees: "Only that <strong>if writes stop, all replicas eventually converge</strong> to the same value. It says nothing about when, or about what you read in the meantime.",
+          cost: "Reads can be stale or see updates out of order; you must handle conflicts explicitly — last-write-wins, CRDTs, or application-level merge.",
+          when: "High-availability, latency-critical stores where being available beats being fresh: shopping carts, DNS, caches, view/like counters."
+        }
+      ];
+      document.getElementById("consistencyCards").innerHTML = consistency.map(function (c) {
+        return '<div class="card accent-top">' +
+          '<div class="tag-row"><span class="pill p">' + H.esc(c.tag) + '</span></div>' +
+          '<h3>' + c.title + '</h3>' +
+          '<h4 class="mini">Guarantees</h4><p>' + c.guarantees + '</p>' +
+          '<h4 class="mini">The cost</h4><p>' + c.cost + '</p>' +
+          '<h4 class="mini">When you\'d choose it</h4><p>' + c.when + '</p>' +
+          '</div>';
+      }).join("");
+
+      document.getElementById("capCallout").innerHTML = H.callout("click",
+        "CAP is the headline; PACELC is the reality:",
+        [
+          "<strong>CAP:</strong> during a network <em>Partition</em> you must choose between <strong>C</strong>onsistency and <strong>A</strong>vailability — you cannot have both while nodes can't talk. But partitions are rare, so CAP describes an exceptional case.",
+          "<strong>PACELC</strong> completes the picture: if Partitioned, choose A or C — <em>Else</em> (normal operation), you still trade <strong>L</strong>atency vs <strong>C</strong>onsistency. Strong consistency costs a coordination round-trip <em>even with no partition</em>. So the everyday tradeoff you'll actually defend in an interview is latency vs consistency, not the once-a-year partition."
+        ]);
+
+      /* ---------- Replication & quorums ---------- */
+      var replication = [
+        {
+          title: "Leader–follower",
+          sub: "single-leader",
+          body: "All writes go to one leader, which streams a replication log to followers; followers can serve reads (read scaling). <strong>Pro:</strong> simple, and there's a natural linearizable path — route reads through the leader. <strong>Con:</strong> the leader is a write bottleneck, and failover needs an election, which risks split-brain and, with async replication, losing the last un-replicated writes."
+        },
+        {
+          title: "Multi-leader",
+          sub: "multi-master",
+          body: "Several leaders accept writes (often one per region) and replicate to each other asynchronously. <strong>Pro:</strong> local write latency per region and tolerance for offline clients. <strong>Con:</strong> you inherit write–write conflicts and must resolve them — the unavoidable price of accepting writes in more than one place at once."
+        },
+        {
+          title: "Leaderless",
+          sub: "Dynamo-style",
+          body: "Any replica takes reads and writes; a client (or coordinator) writes to N replicas and waits for W acks, reads from R. <strong>Pro:</strong> no failover step — availability is built in, and it degrades gracefully. <strong>Con:</strong> consistency becomes <em>your</em> job, enforced through quorums, read repair, and anti-entropy."
+        }
+      ];
+      document.getElementById("replicationCards").innerHTML = replication.map(function (r) {
+        return '<div class="card accent-top">' +
+          '<div class="tag-row"><span class="tag">' + H.esc(r.sub) + '</span></div>' +
+          '<h3>' + r.title + '</h3><p>' + r.body + '</p></div>';
+      }).join("");
+
+      document.getElementById("quorumCallout").innerHTML = H.callout("proof",
+        "The quorum intuition — R + W > N:",
+        [
+          "With N replicas, if every write must reach <strong>W</strong> of them and every read must consult <strong>R</strong> of them, then whenever <strong>R + W > N</strong> the read set and the latest write set are forced to <em>overlap in at least one node</em> — so a read is guaranteed to touch at least one replica that saw the newest write. That single overlapping node is the whole trick.",
+          "Example: N = 3, W = 2, R = 2 → 2 + 2 > 3, overlap guaranteed. Slide the dial: W = N gives durable writes but no write availability if any node is down; W = 1 is fast but fragile. Tuning R and W moves you along the latency / consistency / durability curve without changing the code."
+        ]);
+
+      document.getElementById("replicationExtra").innerHTML =
+        '<h4 class="mini">Read repair, anti-entropy & the sync/async dial</h4>' +
+        H.list([
+          "<strong>Read repair:</strong> when a quorum read finds replicas disagree, the coordinator writes the freshest value back to the stale ones — replicas heal on the read path.",
+          "<strong>Anti-entropy:</strong> a background process (often Merkle-tree comparison) repairs replicas that are rarely read, so cold data still converges.",
+          "<strong>Synchronous replication</strong> waits for a follower's ack before confirming a write: no data loss on leader failure, but every write pays the slowest follower's latency and a stalled follower stalls writes.",
+          "<strong>Asynchronous replication</strong> confirms immediately: low latency and it stays up while followers lag, but a leader crash can lose the last un-replicated writes. This is the durability-vs-latency dial — <strong>semi-synchronous</strong> (wait for exactly one follower) is the common compromise."
+        ]);
+
+      /* ---------- Raft ---------- */
+      var raftCode = H.code([
+        "# --- RequestVote (receiver decides whether to grant its vote) ---",
+        "on RequestVote(term, candidateId, lastLogIndex, lastLogTerm):",
+        "    if term < currentTerm:                       # stale candidate",
+        "        return (currentTerm, voteGranted=False)",
+        "    if term > currentTerm:                       # newer term seen",
+        "        currentTerm = term; votedFor = None; role = FOLLOWER",
+        "    upToDate = (lastLogTerm  > myLastLogTerm) or \\",
+        "               (lastLogTerm == myLastLogTerm and lastLogIndex >= myLastLogIndex)",
+        "    if votedFor in (None, candidateId) and upToDate:",
+        "        votedFor = candidateId; resetElectionTimer()",
+        "        return (currentTerm, voteGranted=True)    # log at least as fresh -> vote",
+        "    return (currentTerm, voteGranted=False)",
+        "",
+        "# --- AppendEntries (heartbeat + log replication + commit) ---",
+        "on AppendEntries(term, prevLogIndex, prevLogTerm, entries[], leaderCommit):",
+        "    if term < currentTerm:",
+        "        return (currentTerm, success=False)       # reject stale leader",
+        "    resetElectionTimer(); role = FOLLOWER         # a valid leader exists this term",
+        "    if log[prevLogIndex].term != prevLogTerm:     # LOG-MATCHING check",
+        "        return (currentTerm, success=False)       # -> leader decrements nextIndex, retries",
+        "    appendOrOverwrite(entries, at = prevLogIndex + 1)",
+        "    if leaderCommit > commitIndex:",
+        "        commitIndex = min(leaderCommit, indexOfLastNewEntry)",
+        "    return (currentTerm, success=True)"
+      ], "The two RPCs are the whole protocol: RequestVote gates leadership on log freshness; AppendEntries enforces log matching and advances the commit index.");
+
+      document.getElementById("raftBody").innerHTML =
+        '<h4 class="mini">1 · Leader election</h4>' +
+        '<p class="prose">Time is divided into <strong>terms</strong> — a logical clock that only increases; each term has at most one leader. Every server is a follower, candidate, or leader. If a follower hears nothing from a leader within its <strong>randomized</strong> election timeout (e.g. 150–300 ms — randomization is what breaks symmetry and makes split votes rare), it increments its term, becomes a candidate, votes for itself, and sends <code class="inline">RequestVote</code> RPCs. A server grants its vote <em>at most once per term</em>, and only to a candidate whose log is at least as up-to-date as its own. Win a majority → become leader and start sending heartbeats. A split vote just triggers new randomized timeouts and resolves itself.</p>' +
+        '<h4 class="mini">2 · Log replication</h4>' +
+        '<p class="prose">The leader appends each client command to its log (every entry carries a <strong>term</strong> and an <strong>index</strong>) and ships it via <code class="inline">AppendEntries</code>. Each RPC includes <code class="inline">prevLogIndex/prevLogTerm</code>; a follower rejects it unless it has a matching entry there. That check enforces the <strong>Log Matching Property</strong>: if two logs share an entry with the same index and term, every preceding entry is identical too. On rejection the leader walks <code class="inline">nextIndex</code> backward until the logs converge. An entry is <strong>committed</strong> once it is stored on a majority; the leader then advances <code class="inline">commitIndex</code> and applies it to the state machine.</p>' +
+        '<h4 class="mini">3 · Safety — why a committed entry is never lost</h4>' +
+        '<p class="prose">Two rules do the work. <strong>(a) Election restriction:</strong> a candidate cannot win unless its log is at least as up-to-date as a majority — so any server that <em>could</em> become the next leader already holds every committed entry. <strong>(b) Commit rule:</strong> a leader only counts an entry committed by replica-count for entries <em>from its own current term</em>; older entries are committed indirectly, by committing a current-term entry on top of them. Together they guarantee the committed prefix survives every leader change — the safety property that makes Raft usable as a replicated state machine.</p>' +
+        raftCode +
+        H.callout("click", "Where does Paxos fit?",
+          "Paxos (Lamport) is the foundational, provably-correct consensus algorithm — but its single-decree form and the leap to Multi-Paxos are famously hard to derive and to implement correctly. Raft targets the <em>same</em> guarantees while treating <strong>understandability as a first-class design goal</strong>: it decomposes consensus into election, replication, and safety, and uses a strong leader so an engineer can build it right. That's why etcd, Consul, and TiKV are built on Raft, not Paxos.") +
+        H.callout("tip", "Reading it is easy. Building it is the point.",
+          "Raft <em>feels</em> obvious on paper — that's the trap. You only truly ingrain it when the <strong>MIT 6.5840</strong> Raft lab's test suite catches your own liveness bug (two candidates splitting the vote forever) or a safety violation (a committed entry disappearing after a partition heals). Implementing it is the only thing that makes it stick.");
+
+      /* ---------- Partitioning, transactions & ordering ---------- */
+      document.getElementById("orderingAcc").innerHTML = H.accordion([
+        {
+          q: "Partitioning: hash vs range — and the hot-partition trap",
+          a: "<p><strong>Range</strong> partitioning keeps keys sorted, so range scans are cheap — but sequential keys (timestamps, auto-increment IDs) pile onto one partition and create a hot spot. <strong>Hash</strong> partitioning spreads load evenly and kills hot spots, but destroys range-scan locality: adjacent keys land on different nodes.</p>" +
+             "<p>Hot partitions also come from skewed <em>keys</em> — a celebrity user everyone reads. Mitigations: split the hot key with a random or compound suffix, and use <strong>consistent hashing</strong> so adding a node remaps only ~1/N of keys instead of reshuffling everything.</p>"
+        },
+        {
+          q: "Distributed transactions: 2PC, 3PC, and the Saga escape hatch",
+          a: "<p><strong>Two-phase commit (2PC):</strong> a coordinator asks all participants to <em>prepare</em> (vote), then tells them to commit or abort. It delivers atomicity but is <strong>blocking</strong>: if the coordinator crashes after prepare, participants hold their locks indefinitely, unsure of the outcome.</p>" +
+             "<p><strong>3PC</strong> adds a pre-commit phase to become non-blocking under a fail-stop model — but it's fragile under network partitions and rarely used in practice.</p>" +
+             "<p><strong>Saga:</strong> the modern answer for long-lived, cross-service work — a sequence of local transactions, each with a <em>compensating action</em> that undoes it. You trade atomic isolation for availability and eventual consistency, and you design the rollbacks explicitly.</p>"
+        },
+        {
+          q: "Time & ordering: Lamport clocks vs vector clocks",
+          a: "<p>You cannot trust wall clocks across machines, so you use <strong>logical clocks</strong>. A <strong>Lamport clock</strong> is a single counter giving a total order consistent with causality: if A happened-before B then <code class='inline'>LC(A) &lt; LC(B)</code>. But the converse fails — <code class='inline'>LC(A) &lt; LC(B)</code> does <em>not</em> prove A caused B; they may be concurrent.</p>" +
+             "<p>A <strong>vector clock</strong> keeps one counter per node, so comparing two vectors tells you exactly whether one happened-before the other <em>or</em> they are concurrent (neither dominates). The rule of thumb: <strong>Lamport = cheap total order but can't detect concurrency; vector = detects causality and concurrency, at O(N) space per event.</strong></p>"
+        },
+        {
+          q: "Idempotency & exactly-once vs at-least-once",
+          a: "<p>Because messages can be lost, duplicated, delayed, or reordered, you pick a delivery guarantee. <strong>At-most-once</strong> (fire and forget) may drop messages. <strong>At-least-once</strong> (retry until acked) never drops but can duplicate.</p>" +
+             "<p><strong>Exactly-once <em>delivery</em> is essentially impossible</strong> over an unreliable network. What teams actually build is exactly-once <em>processing</em>: at-least-once delivery plus <strong>idempotent</strong> handlers or a dedup key, so a replayed message has no additional effect. Practical rule: assume duplicates, and make every mutating operation idempotent (idempotency keys, upserts, conditional writes).</p>"
+        }
+      ]);
+
+      /* ---------- Storage engine internals ---------- */
+      var storage = [
+        {
+          title: "LSM-tree + SSTables",
+          tag: "write-optimized",
+          body: "Writes hit an in-memory <strong>memtable</strong> (protected by a WAL) and are flushed as immutable, sorted <strong>SSTables</strong>. Writes are pure sequential appends → excellent write throughput. Reads may probe several SSTables — mitigated by <strong>bloom filters</strong> and per-file indexes — and background <strong>compaction</strong> merges SSTables to reclaim space and bound read amplification. Powers Cassandra, RocksDB, LevelDB, Bigtable.",
+          note: "Cheap writes; you pay in read amplification and compaction (write-amplification) work."
+        },
+        {
+          title: "B-tree",
+          tag: "read-optimized",
+          body: "The default for relational engines (Postgres, InnoDB). Data lives in a balanced tree of fixed-size <strong>pages updated in place</strong>; a lookup is a logarithmic number of page seeks. Reads are predictable and point lookups are fast — but every write may do a random page write, protected by a WAL for crash safety.",
+          note: "Predictable, fast reads; writes do more random I/O than an append-only log."
+        }
+      ];
+      document.getElementById("storageCards").innerHTML = storage.map(function (s) {
+        return '<div class="card accent-top">' +
+          '<div class="tag-row"><span class="pill b">' + H.esc(s.tag) + '</span></div>' +
+          '<h3>' + s.title + '</h3><p>' + s.body + '</p>' +
+          '<p class="note-inline">' + s.note + '</p></div>';
+      }).join("");
+
+      document.getElementById("storageExtra").innerHTML =
+        '<h4 class="mini">Write-ahead log & snapshotting — the same idea everywhere</h4>' +
+        H.list([
+          "<strong>Write-ahead log (WAL):</strong> before mutating the real structure (a B-tree page, an LSM memtable), append the change to a sequential on-disk log and fsync. On crash you replay the log to recover a consistent state. This is the exact same idea as Raft's replicated log and a database's redo log — <em>durability is an append-only log you can replay</em>.",
+          "<strong>Snapshotting:</strong> a log grows forever, so you periodically snapshot the current state and truncate the log before it. Raft compacts its log via snapshots; databases checkpoint. The snapshot is the log's compaction story — and it's why the consensus log, the WAL, and the LSM commit log are the same primitive wearing three hats."
+        ]);
+
+      document.getElementById("storageCallout").innerHTML = H.callout("click",
+        "The whole engine decision is one dial:",
+        "<strong>Write-optimized (LSM)</strong> turns random writes into sequential appends and defers the merge cost to background compaction. <strong>Read-optimized (B-tree)</strong> pays at write time to keep reads a tight, in-place tree walk. Choose based on your read/write ratio and whether you need cheap range scans — that single tradeoff explains why Cassandra and Postgres store bytes so differently.");
+
+      /* ---------- The classic papers (interactive) ---------- */
+      document.getElementById("paperHowto").innerHTML = H.callout("tip",
+        "How to read a paper actively (don't just read it):",
+        [
+          "<strong>1. Summarize</strong> it in three sentences in your own words. <strong>2. Draw the architecture</strong> / data flow on paper — boxes, arrows, where writes and reads go.",
+          "<strong>3. Name the ONE problem</strong> it solves and the single key abstraction it introduced. <strong>4. List its assumptions</strong> — failure model, workload shape, consistency target. The assumptions are where the tradeoffs hide, and exactly where an interviewer will push."
+        ]);
+
+      var papers = window.DS_PAPERS;
+      var currentPaper = papers[0].id;
+
+      function renderPaperList() {
+        document.getElementById("paperList").innerHTML = papers.map(function (p) {
+          return '<button class="sel-btn ' + (p.id === currentPaper ? "active" : "") + '" data-paper="' + p.id + '">' +
+                 '<b>' + H.esc(p.title) + '</b><small>' + p.year + '</small></button>';
+        }).join("");
+        document.querySelectorAll("[data-paper]").forEach(function (b) {
+          b.addEventListener("click", function () { currentPaper = b.dataset.paper; renderPaperList(); renderPaperDetail(); });
+        });
+      }
+
+      function renderPaperDetail() {
+        var p = papers.find(function (x) { return x.id === currentPaper; });
+        document.getElementById("paperDetail").innerHTML =
+          '<span class="kicker">' + p.year + '</span>' +
+          '<h3>' + H.esc(p.title) + '</h3>' +
+          '<h4 class="mini">The problem it solves</h4><p class="prose">' + p.problem + '</p>' +
+          H.callout("click", "Key abstraction / idea:", p.idea) +
+          '<h4 class="mini">The main tradeoff</h4><p class="prose">' + p.tradeoff + '</p>' +
+          '<div class="tag-row" style="margin-top:16px;">' +
+            '<a class="pill p" href="' + p.url + '" target="_blank" rel="noopener" style="text-transform:none;letter-spacing:0;">Read the paper ↗</a>' +
+          '</div>';
+      }
+
+      renderPaperList();
+      renderPaperDetail();
+
+      /* ---------- How to ingrain ---------- */
+      document.getElementById("ingrainBody").innerHTML =
+        '<p class="prose">The <strong>MIT 6.5840</strong> labs are the learning vehicle: they build on each other into a real, fault-tolerant, sharded system. Do them in order, and <strong>read the matching paper the same week you build the lab</strong> so theory and practice reinforce — MapReduce paper with Lab 1, Raft paper with Lab 2, and so on. Then <strong>turn every bug into an interview story</strong>: "I had a liveness bug where two candidates kept splitting the vote until I randomized the election timeout" is the kind of concrete, earned answer that lands at L5.</p>' +
+        H.ol([
+          "<strong>Lab 1 — MapReduce:</strong> a coordinator hands map/reduce tasks to workers and re-issues tasks when a worker crashes or stalls.",
+          "<strong>Lab 2 — Raft:</strong> leader election, log replication, persistence, and snapshots — the hard one, and the core of everything after.",
+          "<strong>Lab 3 — Fault-tolerant KV store:</strong> a linearizable key/value service built <em>on top of</em> your Raft, surviving leader crashes.",
+          "<strong>Lab 4 — Sharded KV store:</strong> a shard controller plus live shard migration — real horizontal scaling with correctness under reconfiguration."
+        ]);
+
+      document.getElementById("labTracks").innerHTML =
+        H.track("ds-lab-1", "Lab 1 — MapReduce: coordinator + workers, survives worker crashes") +
+        H.track("ds-lab-2", "Lab 2 — Raft: election, log replication, persistence & snapshots (passes the test suite)") +
+        H.track("ds-lab-3", "Lab 3 — Fault-tolerant key/value store layered on my Raft") +
+        H.track("ds-lab-4", "Lab 4 — Sharded key/value store with a shard controller & live migration");
+
+      document.getElementById("ingrainProof").innerHTML = H.callout("proof",
+        "Your proof — and your differentiator:",
+        "It isn't \"I read the Raft paper.\" It's \"I <strong>built</strong> Raft, my KV store survives leader crashes and partitions, and I can reason about a consistency/availability tradeoff because I actually hit it.\" That sentence — theory you earned by building — is exactly what separates the senior backend candidate from everyone who only read about it.");
+
+      /* ---------- Resources ---------- */
+      var resources = [
+        { ico: "🎓", title: "MIT 6.5840", desc: "Free lectures + the MapReduce → Raft → fault-tolerant KV → sharded KV labs. The best distributed-systems learning there is.", url: "https://pdos.csail.mit.edu/6.824/" },
+        { ico: "📕", title: "Designing Data-Intensive Applications", desc: "DDIA — the book that ties replication, partitioning, consistency, and storage engines into one coherent mental model.", url: "https://dataintensive.net/" },
+        { ico: "📺", title: "Jordan Has No Life (YouTube)", desc: "Paper walkthroughs and distributed-systems deep dives that pair well with the 6.5840 reading list.", url: "https://www.youtube.com/@jordanhasnolife5163" },
+        { ico: "📄", title: "The Raft site", desc: "The paper, an interactive visualization, and links to dozens of implementations — the fastest way to build intuition before Lab 2.", url: "https://raft.github.io/" }
+      ];
+      document.getElementById("resourceCards").innerHTML = resources.map(function (r) {
+        return '<a class="navcard" href="' + r.url + '" target="_blank" rel="noopener">' +
+          '<span class="nc-ico">' + r.ico + '</span><b>' + H.esc(r.title) + '</b>' +
+          '<span>' + H.esc(r.desc) + '</span><span class="nc-more">Open ↗</span></a>';
+      }).join("");
+
+      /* ---------- Re-init behaviors for dynamically rendered content ---------- */
+      window.PREP.initCodeCopy();
+      window.PREP.initProgress();
+    };
+  </script>
+</body>
+</html>

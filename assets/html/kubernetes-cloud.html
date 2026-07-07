@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kubernetes & Cloud — MAANG Prep Wiki</title>
+  <meta name="description" content="Don't just use Kubernetes — understand how it works. The reconciliation model, control-plane internals, workloads/networking/storage, CRDs & operators, an AWS service reference, the honest cert verdict, and how to turn cloud experience into senior platform signal.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>(function(){try{var t=localStorage.getItem('prepTheme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body data-page="k8s">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" class="page">
+    <p class="crumbs"><a href="../../index.html">Home</a> → Kubernetes & Cloud</p>
+    <header class="page-head">
+      <span class="kicker">Design & systems · platform depth</span>
+      <h1>Kubernetes &amp; Cloud</h1>
+      <p class="lede">
+        <strong>Don't just use Kubernetes — understand how it works.</strong> The load-bearing idea is the
+        <em>control-plane / reconciliation model</em>: you declare a desired state, and controllers relentlessly
+        drive reality toward it. Internalize that one loop and every feature — self-healing, autoscaling, rollouts,
+        operators — becomes obvious. This page turns your cloud/full-stack background into senior <em>platform</em> signal.
+      </p>
+      <div class="jump">
+        <a href="#model">The mental model</a>
+        <a href="#control">Control plane internals</a>
+        <a href="#objects">Workloads · networking · config</a>
+        <a href="#extend">Extending Kubernetes</a>
+        <a href="#cloud">Cloud (AWS-leaning)</a>
+        <a href="#certs">Certifications</a>
+        <a href="#stick">Make it stick</a>
+      </div>
+    </header>
+
+    <!-- MODEL -->
+    <section class="section" id="model">
+      <span class="section-kicker">The load-bearing idea</span>
+      <h2>The reconciliation loop is the whole game</h2>
+      <p class="sub">Three ideas are the entire mental model. Get these and Kubernetes stops being a pile of nouns to memorize.</p>
+      <div class="card-grid grid-3">
+        <div class="card accent-top"><h3>Desired state</h3><p>You declare intent in YAML — "I want 3 replicas of this image." You never issue imperative commands like "start a container on node 4." The desired state is persisted in etcd.</p></div>
+        <div class="card accent-top"><h3>Observed state</h3><p>What's actually running right now, reported by kubelets and reflected back through the API server. Reality drifts constantly: nodes die, pods crash, traffic spikes.</p></div>
+        <div class="card accent-top"><h3>Controllers close the gap</h3><p>A controller is an infinite loop: read desired, read observed, compute the diff, take the smallest action to converge, repeat — forever. That's the entire machine.</p></div>
+      </div>
+      <div id="model-note"></div>
+    </section>
+
+    <!-- CONTROL -->
+    <section class="section" id="control">
+      <span class="section-kicker">Under the hood</span>
+      <h2>Control plane internals</h2>
+      <p class="sub">What's actually running in a cluster, what each piece does, and the one detail per component that interviewers reach for. Open each.</p>
+      <div id="controlAcc"></div>
+
+      <h3 class="block-title">What happens when a pod dies? (a classic question)</h3>
+      <p class="sub">The single most common Kubernetes interview question. The point isn't a component that "handles failure" — it's that self-healing <em>emerges</em> from independent loops.</p>
+      <div id="podDies"></div>
+      <div id="control-note"></div>
+    </section>
+
+    <!-- OBJECTS -->
+    <section class="section" id="objects">
+      <span class="section-kicker">The building blocks</span>
+      <h2>Workloads, networking, config &amp; storage</h2>
+      <p class="sub">The objects you'll actually declare. Learn when to reach for each — especially why stateful workloads need a StatefulSet.</p>
+
+      <h3 class="block-title">Workload objects — when to use each</h3>
+      <div id="workloadTable"></div>
+      <div id="objects-note1"></div>
+
+      <h3 class="block-title">Services, discovery &amp; networking</h3>
+      <div id="netAcc"></div>
+
+      <h3 class="block-title">Config, storage, access &amp; scaling</h3>
+      <div id="opsTable"></div>
+      <div id="objects-note2"></div>
+    </section>
+
+    <!-- EXTEND -->
+    <section class="section" id="extend">
+      <span class="section-kicker">Where senior signal lives</span>
+      <h2>Extending Kubernetes: CRDs &amp; Operators</h2>
+      <p class="sub">The reconciliation loop applied to <em>your own</em> resources. You'll build an operator for your project — this is where platform depth becomes L5 signal.</p>
+      <div class="card-grid grid-2">
+        <div class="card"><h3>CRDs — teach the API new nouns</h3><p>A <code class="inline">CustomResourceDefinition</code> registers a new object type (e.g. <code class="inline">kind: KVCluster</code>) into the API server. Now <code class="inline">kubectl get kvclusters</code> just works, stored in etcd like any built-in. A CRD alone is inert data — it does nothing until a controller watches it.</p></div>
+        <div class="card"><h3>Operators — your controller for your resource</h3><p>An Operator = CRD + a custom controller running the reconciliation loop for it. You declare <code class="inline">KVCluster{replicas: 5}</code>; your controller watches for drift and converges — creating StatefulSets, handling failover, resizing. It encodes operational knowledge as code.</p></div>
+        <div class="card"><h3>Build it with kubebuilder / operator-sdk</h3><p>Scaffolding frameworks (built on controller-runtime) generate the CRD, the controller skeleton, and the reconcile loop. You fill in <code class="inline">Reconcile()</code>: read desired spec, read observed, converge, requeue. It must be <strong>idempotent</strong> — safe to call repeatedly with the same result.</p></div>
+        <div class="card"><h3>Admission controllers</h3><p>Interceptors in the API-server request path, after authN/authZ and before persistence. <em>Validating</em> webhooks accept/reject (policy gates); <em>Mutating</em> webhooks modify (inject a sidecar). This is how Istio auto-injects proxies and how OPA/Gatekeeper enforces policy.</p></div>
+        <div class="card"><h3>Istio (service mesh) basics</h3><p>Injects an Envoy sidecar next to each pod (via a mutating webhook) to handle mTLS, traffic routing, retries, and telemetry — moving that logic out of app code into the mesh. Real added complexity; reach for it only when cross-cutting L7 concerns justify it.</p></div>
+      </div>
+      <div id="extend-note"></div>
+    </section>
+
+    <!-- CLOUD -->
+    <section class="section" id="cloud">
+      <span class="section-kicker">Know one cloud deeply</span>
+      <h2>Cloud, AWS-leaning</h2>
+      <p class="sub">AWS is a target, so go deep on one provider. Filter by category, then read what each service is, when to reach for it, and why it matters in interviews.</p>
+      <div class="chips" id="cloudChips" role="tablist" aria-label="AWS service categories"></div>
+      <div id="cloudTable"></div>
+    </section>
+
+    <!-- CERTS -->
+    <section class="section" id="certs">
+      <span class="section-kicker">The honest verdict</span>
+      <h2>Certifications — worth it?</h2>
+      <p class="sub">Short version: one cert has a real case as a forcing function; the rest are low priority for product-company L5 SWE loops.</p>
+      <div class="card-grid grid-2">
+        <div class="card accent-top"><h3>CKA — arguably worth it</h3><p>The one cert with a genuine case, as a <em>forcing function</em> to learn Kubernetes deeply for your project. It's hands-on (a live cluster, no multiple choice), so it drives exactly the internals on this page. Credible if you want a checkable milestone — but the operator you build is stronger signal than the badge.</p></div>
+        <div class="card accent-top"><h3>AWS certs — low priority</h3><p>For product-company L5 SWE loops, AWS certs (SAA and friends) are low priority. They filter for DevOps/SRE/platform roles, not SWE loops, and with ~4.5 years of hands-on cloud experience your <em>project evidence signals more than a badge</em>. Skip unless you're targeting an AWS-specific team.</p></div>
+      </div>
+      <div id="certs-note"></div>
+    </section>
+
+    <!-- STICK -->
+    <section class="section" id="stick">
+      <span class="section-kicker">Make it stick</span>
+      <h2>Turn this into senior platform signal</h2>
+      <p class="sub">Reading is not knowing. These four milestones — built on your project — are what convert "I used Kubernetes" into "I understand and extend the control plane." Check them off as you land them.</p>
+      <div id="stickTrack"></div>
+      <div id="stick-note"></div>
+
+      <h3 class="block-title">Resources</h3>
+      <div class="tag-row">
+        <a class="pill p" href="https://kubernetes.io/docs/home/" target="_blank" rel="noopener" style="text-transform:none;letter-spacing:0;">Kubernetes docs ↗</a>
+        <a class="pill p" href="https://github.com/kelseyhightower/kubernetes-the-hard-way" target="_blank" rel="noopener" style="text-transform:none;letter-spacing:0;">Kubernetes The Hard Way ↗</a>
+        <a class="pill p" href="https://kodekloud.com/courses/certified-kubernetes-administrator-cka/" target="_blank" rel="noopener" style="text-transform:none;letter-spacing:0;">CKA course (KodeKloud) ↗</a>
+        <a class="pill p" href="https://developer.hashicorp.com/terraform/docs" target="_blank" rel="noopener" style="text-transform:none;letter-spacing:0;">Terraform docs ↗</a>
+      </div>
+
+      <div class="card-grid grid-3" style="margin-top:26px;">
+        <a class="navcard" href="project.html"><span class="nc-ico">🚀</span><b>The Standout Project</b><span>Build the operator + sharded KV store this page keeps pointing at.</span><span class="nc-more">Open →</span></a>
+        <a class="navcard" href="system-design.html"><span class="nc-ico">🏗️</span><b>System Design</b><span>Where these building blocks — load balancers, caches, queues — become designs.</span><span class="nc-more">Open →</span></a>
+        <a class="navcard" href="distributed-systems.html"><span class="nc-ico">🌐</span><b>Distributed Systems</b><span>Raft, replication, consensus — the theory under etcd and DynamoDB.</span><span class="nc-more">Open →</span></a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/data/platform.js"></script>
+  <script src="../js/core.js"></script>
+  <script>
+    window.renderPage = function (H) {
+      // ---- MODEL ----
+      document.getElementById("model-note").innerHTML = H.callout("click",
+        "Say this until it's reflex:",
+        "Kubernetes is not a thing that \"runs your containers\" — it's a set of control loops that continuously drive <em>observed</em> state toward <em>desired</em> state. You declare what you want; controllers relentlessly make reality match. <strong>Declarative, not imperative</strong> — which is exactly why <code class='inline'>kubectl apply</code> is idempotent and why a killed pod simply comes back. Once this clicks, every other feature is just another loop reconciling another kind of desired state.");
+
+      // ---- CONTROL: component accordion ----
+      document.getElementById("controlAcc").innerHTML = H.accordion([
+        { q: "API server (kube-apiserver)",
+          a: "The front door, and the only component that talks to etcd. Everything — <code class='inline'>kubectl</code>, controllers, kubelets — goes through its REST API. It authenticates, authorizes (RBAC), validates, runs admission controllers, then persists to etcd. <strong>Interview detail:</strong> it's stateless and horizontally scalable — etcd holds the state, so you run several API servers behind a load balancer." },
+        { q: "etcd — the source of truth",
+          a: "A distributed, strongly-consistent key-value store (Raft-backed) that holds <em>all</em> cluster state: every object's spec and status. <strong>Interview detail:</strong> it's the one thing you must back up — lose etcd and you lose the cluster. Its Raft consensus is why you run 3 or 5 members (odd counts, for quorum) and why it's sensitive to disk and network latency." },
+        { q: "Scheduler (kube-scheduler)",
+          a: "Watches for Pods with no assigned node and picks one in two phases: <em>filtering</em> (which nodes can even fit — resource requests, taints/tolerations, affinity) then <em>scoring</em> (which is best — spread, least-loaded). It only writes the binding; it doesn't start anything. <strong>Interview detail:</strong> requests (not limits) drive placement." },
+        { q: "Controller manager (kube-controller-manager)",
+          a: "Bundles the built-in controllers — Deployment, ReplicaSet, Node, Job, endpoints — each running the reconciliation loop for its object type. The ReplicaSet controller is the one that notices \"2 running, 3 desired\" and creates one. <strong>Interview detail:</strong> this is where the reconciliation model lives in practice; every built-in behavior is one of these loops." },
+        { q: "kubelet — the node agent",
+          a: "Runs on every node. Watches the API server for pods bound to its node, tells the container runtime to start them, and continuously reports pod/node health back. Runs liveness / readiness / startup probes. <strong>Interview detail:</strong> the kubelet — not the control plane — is what actually makes containers run and what detects a dead container locally." },
+        { q: "Container runtime (CRI)",
+          a: "The software that actually runs containers (containerd, CRI-O). The kubelet talks to it through the <strong>Container Runtime Interface (CRI)</strong>, a pluggable gRPC contract. <strong>Interview detail:</strong> this is why Docker-the-daemon was removed as a runtime (dockershim) in 1.24 — Kubernetes standardized on CRI. Your images are still OCI (\"Docker\") images." },
+        { q: "kube-proxy — Service networking",
+          a: "Runs on every node and implements Services by programming iptables/IPVS rules so traffic to a Service's stable virtual IP is load-balanced across the current healthy pod IPs. <strong>Interview detail:</strong> it doesn't proxy most traffic itself — it writes kernel rules. Newer setups replace it with eBPF (Cilium) for performance." }
+      ]);
+
+      // ---- CONTROL: pod-death walkthrough ----
+      document.getElementById("podDies").innerHTML = H.ol([
+        "<strong>The container fails.</strong> The <code class='inline'>kubelet</code> on that node — running the pod's liveness probe and watching the runtime — detects the container has exited or failed its probe.",
+        "<strong>The kubelet acts locally first.</strong> Per the pod's <code class='inline'>restartPolicy</code>, it restarts the container in place with exponential backoff (the <code class='inline'>CrashLoopBackOff</code> you've seen), and patches the pod's status back to the API server.",
+        "<strong>If the whole node is lost</strong> (crash, eviction), that pod's status stops updating. The node controller sees the node go <code class='inline'>NotReady</code> and, after a grace period, marks its pods for deletion.",
+        "<strong>The ReplicaSet controller notices the mismatch.</strong> Its loop reads desired (3 replicas) vs. observed (2 healthy), sees the gap, and creates a new Pod object to close it.",
+        "<strong>The scheduler places the new pod.</strong> It's unscheduled, so the scheduler filters and scores nodes, then binds it to one.",
+        "<strong>That node's kubelet starts it</strong> via the CRI; probes go green, kube-proxy updates the Service endpoints, and traffic flows again. Desired state is restored — with no human involved."
+      ]);
+      document.getElementById("control-note").innerHTML = H.callout("tip",
+        "The point of the walkthrough:",
+        "No single component \"handles the failure.\" Each just keeps reconciling its own slice of desired vs. observed, and self-healing <em>emerges</em> from those independent loops. If you can narrate this end-to-end — kubelet → node controller → ReplicaSet controller → scheduler → kubelet again — you've shown you understand Kubernetes, not just <code class='inline'>kubectl</code>.");
+
+      // ---- OBJECTS: workload table ----
+      var workloads = [
+        ["Pod", "The smallest deployable unit — one or more co-located containers sharing network and storage. You rarely create these directly; something manages them for you."],
+        ["ReplicaSet", "Keeps N identical pod replicas running. You almost never touch it directly — Deployments own it."],
+        ["Deployment", "The default for <strong>stateless</strong> apps. Manages ReplicaSets to give you rolling updates, rollbacks, and scaling. This is what you deploy 99% of the time."],
+        ["StatefulSet", "For <strong>stateful, ordered</strong> workloads (databases, your KV store). Stable network identities (<code class='inline'>pod-0</code>, <code class='inline'>pod-1</code>…), ordered startup/shutdown, and stable per-pod storage. Use when identity and order matter."],
+        ["DaemonSet", "Runs exactly one pod per node — log shippers, node exporters, CNI agents. Scales with the cluster, not with load."],
+        ["Job / CronJob", "Run-to-completion (Job) and scheduled (CronJob) work — batch processing, migrations, backups. Not long-running services."]
+      ];
+      document.getElementById("workloadTable").innerHTML = tableHTML(
+        ["Object", "When to use it"],
+        workloads.map(function (r) { return ["<strong>" + r[0] + "</strong>", r[1]]; })
+      );
+      document.getElementById("objects-note1").innerHTML = H.callout("stick",
+        "Why StatefulSet matters for your project:",
+        "Your sharded KV store needs each replica to keep a <em>stable identity</em> and its <em>own</em> persistent volume across restarts, and to roll out in order so quorum is never lost. That's precisely what a StatefulSet provides and a Deployment does not. Being able to say \"Deployment for stateless, StatefulSet when identity and storage must survive rescheduling\" is a clean senior distinction.");
+
+      // ---- OBJECTS: networking accordion ----
+      document.getElementById("netAcc").innerHTML = H.accordion([
+        { q: "ClusterIP (default)",
+          a: "A stable virtual IP reachable only inside the cluster. This <em>is</em> service discovery: pods come and go with ephemeral IPs, but the Service IP (and its DNS name) is stable, and kube-proxy load-balances to the currently healthy pods." },
+        { q: "NodePort",
+          a: "Exposes the Service on a static port on every node's IP. Crude external access — mostly a building block for LoadBalancer, or for dev." },
+        { q: "LoadBalancer",
+          a: "Provisions an external cloud load balancer (an AWS NLB/ALB) pointing at the Service. The standard way to expose a service to the internet on a cloud provider." },
+        { q: "Ingress",
+          a: "L7 HTTP routing — host/path rules and TLS termination — handled by an ingress controller (nginx, the ALB controller). One load balancer fronts many services, instead of one LB per service." },
+        { q: "Service discovery & DNS",
+          a: "CoreDNS gives every Service a DNS name (<code class='inline'>svc.namespace.svc.cluster.local</code>). Apps resolve by name, never by pod IP — which is how the reconciliation-driven, ever-changing pod set stays addressable." },
+        { q: "CNI & NetworkPolicy",
+          a: "The <strong>CNI</strong> plugin (Calico, Cilium) gives every pod a routable IP on a flat network. By default all pods can talk to all pods; a <code class='inline'>NetworkPolicy</code> is a firewall that restricts pod-to-pod traffic — default-deny plus explicit allow is the secure baseline." }
+      ]);
+
+      // ---- OBJECTS: config/storage/access/scaling table ----
+      var ops = [
+        ["ConfigMaps / Secrets", "Externalize config from images. ConfigMaps for non-sensitive key/values, Secrets for sensitive data (base64, <em>not</em> encrypted by default — enable encryption-at-rest in etcd and gate with RBAC). Injected as env vars or mounted files."],
+        ["PV / PVC / StorageClass", "PersistentVolume = a piece of storage; PersistentVolumeClaim = a pod's request for storage; StorageClass = a template for dynamic provisioning. A PVC binds to a PV, often auto-created via the StorageClass and a CSI driver (e.g. an EBS volume)."],
+        ["CSI", "Container Storage Interface — the pluggable contract (like CRI for runtime, CNI for network) that lets any storage vendor supply volumes. The EBS/EFS CSI drivers are how AWS storage becomes a PV."],
+        ["RBAC", "Role-Based Access Control — Roles/ClusterRoles grant verbs on resources; RoleBindings attach them to users, groups, or ServiceAccounts. Least privilege for both humans and pods."],
+        ["HPA / autoscaling", "The HorizontalPodAutoscaler scales replica count on CPU/memory/custom metrics — itself a reconciliation loop on \"desired = observed metric ÷ target.\" Cluster Autoscaler adds/removes nodes; VPA right-sizes requests."],
+        ["Helm", "The package manager — templated, versioned, parameterized manifests (\"charts\") with install/upgrade/rollback. How you ship and version a whole app's YAML instead of hand-editing dozens of files."]
+      ];
+      document.getElementById("opsTable").innerHTML = tableHTML(
+        ["Concept", "What it is"],
+        ops.map(function (r) { return ["<strong>" + r[0] + "</strong>", r[1]]; })
+      );
+      document.getElementById("objects-note2").innerHTML = H.callout("tip",
+        "A pattern worth naming:",
+        "Kubernetes standardizes its boundaries as pluggable interfaces — <strong>CRI</strong> (runtime), <strong>CNI</strong> (network), <strong>CSI</strong> (storage). Same design move each time: define a contract, let vendors implement it. Spotting this trio signals you understand K8s <em>architecture</em>, not just its objects.");
+
+      // ---- EXTEND ----
+      document.getElementById("extend-note").innerHTML = H.callout("stick",
+        "The reconciliation loop only truly clicks once you've written a controller:",
+        "You can read about desired-vs-observed all day, but building an Operator for your KV store is what burns it in. The moment you have to make <code class='inline'>Reconcile()</code> idempotent — handle it running twice, a pod half-created, the spec changing mid-loop — you <em>feel</em> why Kubernetes is built this way. It's also premium L5 signal: \"I built a Kubernetes operator with idempotent drift handling\" maps straight onto real senior platform-engineering JDs.");
+
+      // ---- CLOUD: chips + filterable table ----
+      var svcs = window.PLATFORM.aws;
+      var cats = [{ id: "all", label: "All" }].concat(window.PLATFORM.categories);
+      var catLabel = {};
+      cats.forEach(function (c) { catLabel[c.id] = c.label; });
+      var cloudFilter = "all";
+
+      function renderCloudChips() {
+        document.getElementById("cloudChips").innerHTML = cats.map(function (c) {
+          return '<button class="chip ' + (c.id === cloudFilter ? "active" : "") + '" data-cat="' + c.id + '">' + H.esc(c.label) + "</button>";
+        }).join("");
+        document.querySelectorAll("[data-cat]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            cloudFilter = b.dataset.cat;
+            renderCloudChips(); renderCloudTable();
+          });
+        });
+      }
+      function renderCloudTable() {
+        var rows = svcs.filter(function (s) { return cloudFilter === "all" || s.category === cloudFilter; })
+          .map(function (s) {
+            return "<tr><td><strong>" + H.esc(s.svc) + "</strong><br><span style=\"font-size:.78rem;color:var(--faint);font-weight:600;\">" + H.esc(catLabel[s.category] || s.category) + "</span></td>" +
+                   "<td>" + s.what + "</td><td>" + s.whenToUse + "</td><td>" + s.interview + "</td></tr>";
+          }).join("");
+        document.getElementById("cloudTable").innerHTML =
+          '<div class="table-wrap"><table><thead><tr>' +
+          "<th>Service</th><th>What it is</th><th>When to reach for it</th><th>Interview relevance</th>" +
+          "</tr></thead><tbody>" + rows + "</tbody></table></div>";
+      }
+      renderCloudChips(); renderCloudTable();
+
+      // ---- CERTS ----
+      document.getElementById("certs-note").innerHTML = H.callout("warn",
+        "The trap to avoid:",
+        "Do not let cert-chasing displace <strong>DSA and system design</strong> — those decide the loop. A cert is a study aid, not a deliverable. If time gets tight, cut certs (and open source) first and protect coding, system design, and the one deep project. For a product-company SWE role, hands-on project evidence beats a certificate on the résumé.");
+
+      // ---- STICK: milestones + proof ----
+      document.getElementById("stickTrack").innerHTML =
+        H.track("kc-operator", "Build a Kubernetes <strong>operator</strong> for the project (CRD + controller via kubebuilder): declare a <code class='inline'>KVCluster</code>, reconcile membership, scaling, and failover with <strong>idempotent drift handling</strong>.") +
+        H.track("kc-terraform", "Deploy the project on <strong>EKS/GKE via Terraform</strong> with CI/CD (GitHub Actions) — reproducible infrastructure from code, not clicks.") +
+        H.track("kc-observability", "Add <strong>Prometheus + Grafana</strong> (and OpenTelemetry): golden-signal dashboards and SLOs on the running cluster.") +
+        H.track("kc-chaos", "Deliberately <strong>break things</strong> — kill pods, cordon nodes, corrupt/partition state — and document the end-to-end recovery behavior.");
+      document.getElementById("stick-note").innerHTML = H.callout("proof",
+        "You'll know Kubernetes when:",
+        "you can point at a running operator you wrote and narrate the reconcile loop it runs, explain what etcd stores and why it's the source of truth, and walk through exactly what happens when a pod dies — without notes. At that point Kubernetes isn't a tool you use; it's a system whose design you can defend. That's the gap between an L4 \"I deployed on K8s\" and an L5 \"I understand and extend the control plane.\"");
+
+      // small local table helper (uses only allowed table-wrap/table markup)
+      function tableHTML(headers, rows) {
+        var head = "<thead><tr>" + headers.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead>";
+        var body = "<tbody>" + rows.map(function (r) {
+          return "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>";
+        }).join("") + "</tbody>";
+        return '<div class="table-wrap"><table>' + head + body + "</table></div>";
+      }
+
+      // ---- re-init shared behaviors after dynamic render ----
+      window.PREP.initCodeCopy();
+      window.PREP.initProgress();
+    };
+  </script>
+</body>
+</html>
