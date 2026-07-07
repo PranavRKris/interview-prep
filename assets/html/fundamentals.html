@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OS · Networking · Database Internals — MAANG Prep Wiki</title>
+  <meta name="description" content="The systems fundamentals L5 interviews probe: operating systems (page faults, concurrency, deadlock, epoll), networking (TCP handshake, congestion control, HTTP/3, TLS), and database internals (B+ tree vs LSM, MVCC, isolation levels) — every concept tied to observable machine behavior.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>(function(){try{var t=localStorage.getItem('prepTheme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body data-page="fundamentals">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" class="page">
+    <p class="crumbs"><a href="../../index.html">Home</a> → OS · Networking · Databases</p>
+    <header class="page-head">
+      <span class="kicker">Systems fluency · NVIDIA & Google probe this directly</span>
+      <h1>Fundamentals: OS, networking, and database internals</h1>
+      <p class="lede">
+        These three topics separate people who <em>use</em> systems from people who can <em>reason about</em> them under
+        load. The trick to making them stick is the same everywhere on this page: tie every concept to
+        <strong>observable machine behavior</strong> — what the kernel saves on a context switch, what the TCP sender does
+        when a segment is lost, what the storage engine writes before it acknowledges your commit. Learn the behavior and
+        the definition becomes obvious.
+      </p>
+      <div class="jump">
+        <a href="#os">Operating systems</a>
+        <a href="#pagefault">Page fault walk</a>
+        <a href="#concurrency">Concurrency</a>
+        <a href="#net">Networking</a>
+        <a href="#tcp">TCP handshake</a>
+        <a href="#congestion">Flow vs congestion</a>
+        <a href="#db">Databases</a>
+        <a href="#isolation">Isolation levels</a>
+      </div>
+    </header>
+
+    <!-- Domain switcher chips -->
+    <div class="chips" role="navigation" aria-label="Jump to a domain">
+      <a class="chip active" href="#os">⚙️ Operating Systems</a>
+      <a class="chip" href="#net">🌐 Networking</a>
+      <a class="chip" href="#db">🗄️ Database Internals</a>
+    </div>
+
+    <!-- ============================ SECTION 1 — OS ============================ -->
+    <section class="section" id="os">
+      <span class="section-kicker">Domain 1 · what the kernel is doing on your behalf</span>
+      <h2>Operating systems</h2>
+      <p class="sub">
+        The kernel multiplexes finite hardware (CPUs, RAM, disks) across many processes and lies convincingly about it:
+        every process thinks it owns the machine. Concurrency is where NVIDIA-style systems interviews live, so this
+        section goes deepest there. Book: <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/" target="_blank" rel="noopener">OSTEP — Operating Systems: Three Easy Pieces</a> (free, and genuinely readable).
+      </p>
+
+      <div class="card-grid grid-3">
+        <div class="card accent-top"><h3>Virtualization</h3><p>The CPU and memory are shared but each process sees a private virtual CPU and a private virtual address space. Scheduling + paging are how that illusion is maintained.</p></div>
+        <div class="card accent-top"><h3>Concurrency</h3><p>Once state is shared between threads, correctness depends on <em>ordering</em> you don't control. Locks, condition variables, and memory ordering exist to reclaim it.</p></div>
+        <div class="card accent-top"><h3>Persistence</h3><p>RAM is fast and volatile; disks are slow and durable. File systems + write-ahead logging bridge the gap and survive a crash mid-write.</p></div>
+      </div>
+
+      <h3 class="block-title">Processes vs threads, scheduling, context switching</h3>
+      <p class="sub">Start with what actually gets scheduled and what it costs to switch.</p>
+      <div class="acc" id="osCore"></div>
+
+      <h3 class="block-title" id="pagefault">Virtual memory &amp; paging — walk a page fault out loud</h3>
+      <p class="sub">"What exactly happens on a page fault?" is a classic. Here is the whole sequence; being able to narrate it is the proof you understand virtual memory.</p>
+      <div id="pageFaultWalk"></div>
+      <div id="pageFaultNote"></div>
+
+      <h3 class="block-title" id="concurrency">Concurrency primitives — and what each is actually for</h3>
+      <p class="sub">These aren't interchangeable. Each one answers a different question.</p>
+      <div class="card-grid grid-3" id="primitives"></div>
+      <div id="raceNote"></div>
+
+      <h3 class="block-title">Deadlock: the 4 conditions, and how to break each</h3>
+      <p class="sub">Deadlock needs all four at once (Coffman conditions) — remove any one and it cannot happen. That is your whole toolbox for prevention.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Condition (all 4 required)</th><th>What it means</th><th>How you break it</th></tr></thead>
+          <tbody id="deadlockBody"></tbody>
+        </table>
+      </div>
+
+      <h3 class="block-title" id="io-mux">I/O multiplexing: select vs poll vs epoll (why epoll scales)</h3>
+      <p class="sub">One thread, thousands of sockets — the c10k problem. The difference is where the O(n) lives.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Model</th><th>Cost per wait</th><th>Scale limit</th><th>Kernel copy</th><th>Verdict</th></tr></thead>
+          <tbody id="ioBody"></tbody>
+        </table>
+      </div>
+      <div id="mmapNote"></div>
+
+      <h3 class="block-title">Concurrency in practice: a bounded blocking queue + thread pool</h3>
+      <p class="sub">Implementing this from scratch is the single best way to internalize locks and condition variables — and it's frequent LLD fodder. Read it, then rebuild it blank-page and name every race you prevented.</p>
+      <div id="poolCode"></div>
+      <div id="stickCallout"></div>
+
+      <h3 class="block-title" id="nvidia-stretch">NVIDIA stretch: locks, caches, and memory ordering</h3>
+      <p class="sub">Systems roles (and any GPU/kernel-adjacent team) push into what happens <em>below</em> the mutex. This is where "it works on my machine" bugs are born.</p>
+      <div class="acc" id="nvidiaAcc"></div>
+      <div id="osProof"></div>
+
+      <h3 class="block-title">Can you explain these cold?</h3>
+      <div id="osTrack"></div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============================ SECTION 2 — NET ============================ -->
+    <section class="section" id="net">
+      <span class="section-kicker">Domain 2 · what physically happens when a request leaves the box</span>
+      <h2>Networking</h2>
+      <p class="sub">
+        The senior bar: explain what happens on the wire when a request crosses your distributed system, and name the
+        tradeoffs. Books: <a href="https://beej.us/guide/bgnet/" target="_blank" rel="noopener">Beej's Guide to Network Programming</a>
+        (sockets, hands-on), Kurose &amp; Ross <em>Top-Down Approach</em> (the standard), and
+        <a href="https://hpbn.co/" target="_blank" rel="noopener">High Performance Browser Networking</a> (free, latency-focused).
+      </p>
+
+      <h3 class="block-title">The layered model (and where each thing lives)</h3>
+      <p class="sub">You mostly work at L4 (TCP/UDP) and L7 (HTTP/TLS). Knowing the layer of a problem tells you which tool touches it.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>TCP/IP layer</th><th>OSI ≈</th><th>Unit</th><th>You see it as</th></tr></thead>
+          <tbody id="layerBody"></tbody>
+        </table>
+      </div>
+
+      <h3 class="block-title" id="tcp">The TCP 3-way handshake, walked</h3>
+      <p class="sub">Two peers must agree on starting sequence numbers before any data flows. Watch the state each side is in.</p>
+      <div id="tcpWalk"></div>
+      <div id="tcpNote"></div>
+
+      <h3 class="block-title" id="congestion">Flow control vs congestion control — do not conflate them</h3>
+      <p class="sub">Both throttle the sender, but they protect different things. This distinction is a favorite probe.</p>
+      <div class="card-grid grid-2" id="flowVsCong"></div>
+      <div id="aimdNote"></div>
+
+      <h3 class="block-title">TCP vs UDP</h3>
+      <p class="sub">TCP gives you a reliable ordered byte stream; UDP gives you datagrams and gets out of the way.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Dimension</th><th>TCP</th><th>UDP</th></tr></thead>
+          <tbody id="tcpUdpBody"></tbody>
+        </table>
+      </div>
+
+      <h3 class="block-title" id="dns">DNS resolution, end to end</h3>
+      <p class="sub">Before the TCP handshake can even start, the name has to become an IP. Trace it once and it sticks.</p>
+      <div id="dnsWalk"></div>
+
+      <h3 class="block-title" id="http">HTTP/1.1 vs HTTP/2 vs HTTP/3 (QUIC)</h3>
+      <p class="sub">The story is head-of-line blocking: each version moves the bottleneck down a layer until HTTP/3 leaves TCP entirely.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Version</th><th>Transport</th><th>Concurrency</th><th>Head-of-line blocking</th><th>What it buys</th></tr></thead>
+          <tbody id="httpBody"></tbody>
+        </table>
+      </div>
+      <div id="quicNote"></div>
+
+      <h3 class="block-title" id="tls">TLS handshake — what it actually establishes</h3>
+      <p class="sub">TLS isn't just "encryption." It settles four things before the first byte of your request.</p>
+      <div id="tlsBlock"></div>
+
+      <h3 class="block-title">Sockets, load balancing, and the shape of latency</h3>
+      <div class="acc" id="netAcc"></div>
+      <div id="latencyCallout"></div>
+
+      <h3 class="block-title">Pushing to the client: long-poll vs SSE vs WebSocket</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Technique</th><th>Direction</th><th>Connection</th><th>Reach for it when…</th></tr></thead>
+          <tbody id="pushBody"></tbody>
+        </table>
+      </div>
+      <div id="netStick"></div>
+
+      <h3 class="block-title">Can you explain these cold?</h3>
+      <div id="netTrack"></div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============================ SECTION 3 — DB ============================ -->
+    <section class="section" id="db">
+      <span class="section-kicker">Domain 3 · what the storage engine writes before it says "committed"</span>
+      <h2>Database internals</h2>
+      <p class="sub">
+        Interviewers use these to check whether you understand the machinery under an ORM: how a read gets fast, what a
+        write actually costs, and how the database keeps its promises across a crash. Depth on replication/partitioning
+        lives on <a href="distributed-systems.html">distributed-systems.html</a> — here we cover the single-node engine.
+      </p>
+
+      <h3 class="block-title" id="lsm">B+ tree vs LSM tree — read-optimized vs write-optimized</h3>
+      <p class="sub">One data-structure choice explains why Postgres and Cassandra feel so different under load.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Engine family</th><th>Writes</th><th>Reads</th><th>Shape</th><th>Seen in</th></tr></thead>
+          <tbody id="engineBody"></tbody>
+        </table>
+      </div>
+      <div id="engineNote"></div>
+
+      <h3 class="block-title">Indexing, MVCC, and locking</h3>
+      <div class="acc" id="dbCore"></div>
+
+      <h3 class="block-title" id="isolation">Isolation levels &amp; the anomalies each prevents</h3>
+      <p class="sub">Isolation is a spectrum of "how much can concurrent transactions surprise me?" Each level bans one more anomaly and costs more to enforce.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Level</th><th>Dirty read</th><th>Non-repeatable read</th><th>Phantom</th><th>How / notes</th></tr></thead>
+          <tbody id="isoBody"></tbody>
+        </table>
+      </div>
+      <div id="anomalyNote"></div>
+
+      <h3 class="block-title">Durability &amp; housekeeping: WAL, checkpoints, VACUUM/compaction</h3>
+      <div class="acc" id="durabilityAcc"></div>
+
+      <h3 class="block-title">The query optimizer &amp; execution plans</h3>
+      <div id="optimizerBlock"></div>
+      <div id="replNote"></div>
+
+      <h3 class="block-title">Can you explain these cold?</h3>
+      <div id="dbTrack"></div>
+    </section>
+
+    <!-- ============================ WHERE NEXT ============================ -->
+    <section class="section">
+      <span class="section-kicker">Where next</span>
+      <h2>Take the fundamentals up a level</h2>
+      <div class="card-grid grid-3">
+        <a class="navcard" href="system-design.html"><span class="nc-ico">🏗️</span><b>System Design</b><span>Compose these primitives into caches, queues, and services under real load.</span><span class="nc-more">Open →</span></a>
+        <a class="navcard" href="distributed-systems.html"><span class="nc-ico">🌐</span><b>Distributed Systems</b><span>Where LSM/SSTables, replication, and consensus get the deep treatment.</span><span class="nc-more">Open →</span></a>
+        <a class="navcard" href="kubernetes-cloud.html"><span class="nc-ico">☸️</span><b>Kubernetes &amp; Cloud</b><span>How these OS/networking concepts show up in pods, CNI, and load balancers.</span><span class="nc-more">Open →</span></a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/data/fundamentals.js"></script>
+  <script src="../js/core.js"></script>
+  <script>
+    window.renderPage = function (H) {
+      var D = window.FN_DATA || {};
+
+      /* =================== OS =================== */
+
+      document.getElementById("osCore").innerHTML = H.accordion([
+        { q: "Process vs thread — what actually gets scheduled?",
+          a: "<p>A <strong>process</strong> owns an isolated virtual address space, file descriptors, and PID; a <strong>thread</strong> is the unit the scheduler runs and shares its process's address space with sibling threads. Modern Linux schedules threads (kernel tasks) — a single-threaded process is just one task.</p>" +
+             "<p><strong>Observable difference:</strong> two threads can corrupt a shared counter because they share memory; two processes cannot touch each other's heap and must use IPC (pipes, shared memory, sockets). That isolation is why a crashed browser tab (process) doesn't take the whole browser down.</p>" +
+             "<p>Threads are cheaper to create and switch between (no page-table swap); processes are safer by construction. That tradeoff — isolation vs. shared-memory speed — is the whole reason both exist.</p>" },
+        { q: "CPU scheduling — how does the OS decide who runs?",
+          a: "<p>On a preemptive OS a timer interrupt fires every few milliseconds; the scheduler picks the next runnable task. Goals fight each other: throughput, low latency, and fairness.</p>" +
+             "<ul class='clean'><li><strong>Round-robin</strong>: each task gets a time slice; simple, fair, ignores priority.</li>" +
+             "<li><strong>Priority / MLFQ</strong> (multi-level feedback queue): interactive tasks that sleep a lot get boosted; CPU hogs sink to lower-priority queues. Approximates \"run short/interactive jobs first\" without knowing job length in advance.</li>" +
+             "<li><strong>Linux CFS</strong>: tracks per-task <em>virtual runtime</em> and always runs the task that has run least, weighted by nice value — fairness as an invariant.</li></ul>" +
+             "<p><strong>Observable:</strong> a CPU-bound loop feels laggy on an interactive box precisely because MLFQ/CFS demote it so your keystrokes stay responsive.</p>" },
+        { q: "Context switch — what state is saved, and what does it cost?",
+          a: "<p>On a switch the kernel saves the outgoing task's <strong>CPU registers, program counter, and stack pointer</strong> into its kernel stack / task struct, then loads the incoming task's. If the switch crosses processes, it also swaps the <strong>page-table base register</strong> (CR3 on x86), which flushes much of the TLB.</p>" +
+             "<p><strong>The real cost is indirect:</strong> the direct register save/restore is ~1µs, but the cold TLB and cold CPU caches afterward make the next task run slower until they refill. That's why thrashing between many threads destroys throughput, and why thread-per-request at massive scale loses to event loops.</p>" },
+        { q: "File systems & persistence — how does a write survive a crash?",
+          a: "<p>A file is metadata (an <strong>inode</strong>: size, permissions, block pointers) plus data blocks. A directory is just a file mapping names → inode numbers. Writes are buffered in the page cache and flushed later — which is exactly the danger.</p>" +
+             "<p><strong>Journaling</strong> (ext4) or <strong>copy-on-write</strong> (ZFS/btrfs) makes crash recovery possible: the FS records its intent before mutating live structures, so after a crash it can replay or roll back and never leave a half-updated inode. This is the same write-ahead idea databases use — see the WAL section below. <code class='inline'>fsync()</code> is what actually forces durability; forgetting it is the classic \"my data vanished on power loss\" bug.</p>" }
+      ]);
+
+      document.getElementById("pageFaultWalk").innerHTML = H.ol([
+        "The CPU issues a virtual address. The <strong>MMU</strong> walks the page table (via the TLB first) to translate it to a physical frame.",
+        "The page-table entry is <strong>not present</strong> (never loaded, swapped out, or a lazy/copy-on-write mapping). The MMU raises a <strong>page-fault trap</strong> — a hardware exception.",
+        "Control transfers to the kernel's page-fault handler. It inspects the faulting address against the process's virtual memory areas (VMAs).",
+        "<strong>Invalid address</strong> (not in any VMA) → the kernel delivers <code class='inline'>SIGSEGV</code> — that's your segfault. Otherwise it's a legitimate fault to service.",
+        "<strong>Minor fault:</strong> the page is already in RAM (shared library, page cache, zero page) — the kernel just adds the mapping. Cheap.",
+        "<strong>Major fault:</strong> the data must be read from disk/swap. The kernel finds a free frame (evicting another page, writing it to swap first if dirty), issues the I/O, and <strong>blocks the process</strong> meanwhile.",
+        "The kernel fills the page table entry, flushes the stale TLB entry, and returns from the trap. The CPU <strong>re-executes the same instruction</strong> — this time the translation succeeds and the program never knew it stalled."
+      ]);
+      document.getElementById("pageFaultNote").innerHTML = H.callout("click",
+        "Why this is the whole model:",
+        "Demand paging means memory is allocated lazily and backed by disk on pressure. <code class='inline'>malloc</code> succeeding doesn't mean physical RAM exists yet — the first <em>touch</em> of each page is a minor fault that wires it in. Watch it live: <code class='inline'>/usr/bin/time -v ./prog</code> reports \"minor\" vs \"major\" page faults, and thrashing (constant major faults) is what a machine \"swapping to death\" actually is.");
+
+      document.getElementById("primitives").innerHTML = [
+        { t: "Mutex", d: "<strong>Mutual exclusion.</strong> One owner at a time for a critical section. Ownership matters: only the locker may unlock. Answers \"protect this shared data.\"" },
+        { t: "Semaphore", d: "<strong>A counter of permits.</strong> Guards N interchangeable resources (connection pool of size N) or signals across threads. A binary semaphore ≈ lock, but has no owner — anyone can post()." },
+        { t: "Condition variable", d: "<strong>Wait for a predicate to become true.</strong> Always paired with a mutex; <code class='inline'>wait()</code> atomically releases the lock and sleeps, then reacquires on wake. Answers \"sleep until the queue is non-empty\" without busy-waiting." }
+      ].map(function (p) {
+        return '<div class="card"><h3>' + p.t + '</h3><p>' + p.d + '</p></div>';
+      }).join("");
+      document.getElementById("raceNote").innerHTML = H.callout("warn",
+        "Race condition, defined by its symptom:",
+        "A race is when correctness depends on the <em>timing</em> of threads you don't control — <code class='inline'>count++</code> is read-modify-write, so two threads can both read 5 and both write 6, losing an increment. It's non-deterministic and often invisible in testing. The fix is to make the operation atomic (a lock, or a hardware atomic) so no other thread can observe the half-done state.");
+
+      document.getElementById("deadlockBody").innerHTML = [
+        ["Mutual exclusion", "A resource is held exclusively; others must wait.", "Use lock-free / shareable resources where possible (rarely removable)."],
+        ["Hold and wait", "A thread holds one lock while blocking for another.", "Acquire all locks at once, or release held locks before requesting more."],
+        ["No preemption", "A lock can't be forcibly taken from its holder.", "Allow timeout/rollback — <code class='inline'>try_lock</code> and back off if it fails."],
+        ["Circular wait", "A cycle of threads each waiting on the next.", "Impose a <strong>global lock ordering</strong> — always acquire in the same order. The most practical fix."]
+      ].map(function (r) {
+        return "<tr><td><strong>" + r[0] + "</strong></td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>";
+      }).join("");
+
+      document.getElementById("ioBody").innerHTML = (D.ioModels || []).map(function (m) {
+        return "<tr><td><strong>" + m.name + "</strong></td><td>" + m.cost + "</td><td>" + m.limit + "</td><td>" + m.copy + "</td><td>" + m.verdict + "</td></tr>";
+      }).join("");
+      document.getElementById("mmapNote").innerHTML = H.callout("tip",
+        "mmap — memory that is really a file:",
+        "<code class='inline'>mmap</code> maps a file (or anonymous pages) straight into your address space, so reads/writes are just loads/stores backed by the page cache — no <code class='inline'>read()</code>/<code class='inline'>write()</code> syscalls and no double copy. It's how dynamic libraries load and how databases (and RocksDB) touch big files. The catch: you now get page faults instead of syscalls, and durability still needs <code class='inline'>msync</code>.");
+
+      document.getElementById("poolCode").innerHTML = H.code([
+        "import threading",
+        "from collections import deque",
+        "",
+        "class BoundedBlockingQueue:",
+        "    def __init__(self, capacity):",
+        "        self.q = deque()",
+        "        self.cap = capacity",
+        "        self.lock = threading.Lock()",
+        "        self.not_full  = threading.Condition(self.lock)  # share ONE lock",
+        "        self.not_empty = threading.Condition(self.lock)",
+        "",
+        "    def put(self, item):",
+        "        with self.not_full:",
+        "            while len(self.q) >= self.cap:   # while, not if -- recheck after waking",
+        "                self.not_full.wait()          # atomically releases lock + sleeps",
+        "            self.q.append(item)",
+        "            self.not_empty.notify()           # wake exactly one consumer",
+        "",
+        "    def get(self):",
+        "        with self.not_empty:",
+        "            while not self.q:                 # guard against spurious/lost wakeups",
+        "                self.not_empty.wait()",
+        "            item = self.q.popleft()",
+        "            self.not_full.notify()            # a slot freed -> wake one producer",
+        "            return item",
+        "",
+        "class ThreadPool:",
+        "    def __init__(self, n_workers, queue_cap=1024):",
+        "        self.tasks = BoundedBlockingQueue(queue_cap)",
+        "        for _ in range(n_workers):",
+        "            threading.Thread(target=self._run, daemon=True).start()",
+        "",
+        "    def submit(self, fn, *args):",
+        "        self.tasks.put((fn, args))            # blocks = back-pressure when full",
+        "",
+        "    def _run(self):",
+        "        while True:",
+        "            fn, args = self.tasks.get()       # blocks until work arrives",
+        "            try:",
+        "                fn(*args)",
+        "            except Exception as e:            # a worker must NEVER die on a task error",
+        "                report(e)"
+      ], "A fixed pool of workers pulling from a capacity-bounded queue. The queue does the synchronization; the pool is just workers looping on get().");
+
+      document.getElementById("stickCallout").innerHTML = H.callout("stick",
+        "How to make it stick — build it, then name the races you prevented:",
+        [
+          "<strong>while, not if</strong> around every <code class='inline'>wait()</code>: on wake the predicate may already be false again (another consumer grabbed the item, or it's a spurious wakeup). An <code class='inline'>if</code> here is the classic \"pop from empty queue\" crash.",
+          "<strong>One shared lock, two condition variables</strong>: <code class='inline'>wait()</code> atomically releases the lock and sleeps, so a notifier can acquire it and change state — that atomicity is exactly what a raw boolean flag can't give you and why you don't busy-wait.",
+          "<strong>notify(), not notify_all()</strong> where one slot freed: waking all waiters just to have all-but-one lose the race is the thundering-herd waste.",
+          "<strong>Back-pressure</strong>: a bounded queue makes <code class='inline'>submit()</code> block when full instead of letting an unbounded queue grow until OOM — a real production failure mode."
+        ]);
+
+      document.getElementById("nvidiaAcc").innerHTML = H.accordion([
+        { q: "Mutex vs spinlock — when is burning CPU the right call?",
+          a: "<p>A <strong>mutex</strong> that can't acquire puts the thread to sleep (a syscall + context switch). A <strong>spinlock</strong> loops, re-checking the lock, burning CPU while it waits.</p>" +
+             "<p><strong>The tradeoff is the expected wait vs. the cost of a context switch.</strong> If the critical section is a few nanoseconds and you're on a multicore box, spinning is cheaper than a ~1µs sleep/wake round-trip. If the wait could be long, or you might get preempted while holding it, spinning wastes a whole core. That's why kernels spin on short locks and user code mostly uses mutexes — and why an adaptive mutex spins briefly, then sleeps.</p>" },
+        { q: "Cache coherence — why a shared variable isn't free",
+          a: "<p>Each core has private L1/L2 caches. Hardware runs a protocol (MESI: Modified/Exclusive/Shared/Invalid) so cores agree on the value of a line. When one core writes a cache line, it must <strong>invalidate</strong> every other core's copy; they then take a cache miss to re-read.</p>" +
+             "<p><strong>Observable:</strong> a counter hammered by many cores is slow not from locking but from the cache line ping-ponging between cores' caches — every write forces a coherence round-trip across the interconnect.</p>" },
+        { q: "False sharing — the bug where independent variables collide",
+          a: "<p>Coherence works on <strong>64-byte cache lines</strong>, not individual variables. If thread A's counter and thread B's counter sit on the same line, A's write invalidates B's cached copy even though they never share data. Throughput craters for no logical reason.</p>" +
+             "<p><strong>The fix</strong> is to pad/align hot per-thread data to its own cache line (e.g., <code class='inline'>alignas(64)</code>). Interviewers love this because it shows you reason about hardware, not just code.</p>" },
+        { q: "Memory ordering — why your writes appear out of order",
+          a: "<p>Compilers and CPUs reorder loads/stores for speed, as long as <em>single-threaded</em> behavior is preserved. Across threads, another core can observe your writes in a different order than you issued them. That's why lock-free code needs <strong>memory barriers</strong> / acquire-release semantics (C++ <code class='inline'>std::memory_order</code>) to pin down what's visible when.</p>" +
+             "<p>You rarely hand-write this, but you must know it exists: it's why \"I set the flag after writing the data\" can still let another thread see the flag before the data without a release barrier. Locks insert the right barriers for you — which is a good reason to use them.</p>" }
+      ]);
+      document.getElementById("osProof").innerHTML = H.callout("proof",
+        "Your proof you own OS fundamentals:",
+        "You can (1) narrate a page fault end to end, (2) reason about a concurrency bug and name the race, (3) implement a thread pool + bounded blocking queue and defend every <code class='inline'>while</code>/<code class='inline'>notify</code>, and (4) for NVIDIA, discuss mutex-vs-spinlock and false sharing in terms of cache lines and context-switch cost.");
+
+      renderTrack("osTrack", [
+        ["fn-pagefault", "I can walk a <strong>page fault</strong> from MMU trap to instruction re-execution, and distinguish minor vs major faults."],
+        ["fn-threadpool", "I can build a <strong>thread pool + bounded blocking queue</strong> and explain why each <code class='inline'>wait</code> is a <code class='inline'>while</code> loop."],
+        ["fn-deadlock", "I can state the <strong>4 deadlock conditions</strong> and how breaking each one prevents it."]
+      ]);
+
+      /* =================== NETWORKING =================== */
+
+      document.getElementById("layerBody").innerHTML = [
+        ["Link", "L1–L2 (Physical/Data-link)", "Frame", "Ethernet/Wi-Fi, MAC addresses, ARP resolves IP→MAC on the LAN"],
+        ["Internet", "L3 (Network)", "Packet", "IP addressing + routing hop to hop; best-effort, no reliability"],
+        ["Transport", "L4", "Segment / Datagram", "TCP (reliable stream) or UDP (datagrams); ports identify the app"],
+        ["Application", "L5–L7", "Message", "HTTP, TLS, DNS, gRPC — what your code speaks"]
+      ].map(function (r) {
+        return "<tr><td><strong>" + r[0] + "</strong></td><td>" + r[1] + "</td><td>" + r[2] + "</td><td>" + r[3] + "</td></tr>";
+      }).join("");
+
+      document.getElementById("tcpWalk").innerHTML = H.ol([
+        "<strong>Client → SYN</strong> (seq = x). Client picks a random initial sequence number, advertises options (MSS, window scale, SACK) and enters <code class='inline'>SYN_SENT</code>.",
+        "<strong>Server → SYN-ACK</strong> (seq = y, ack = x+1). Server acknowledges the client's ISN, sends its own, and enters <code class='inline'>SYN_RCVD</code>. It allocates connection state here — or a <em>SYN cookie</em> to resist SYN-flood attacks that never send step 3.",
+        "<strong>Client → ACK</strong> (ack = y+1). Both sides are now <code class='inline'>ESTABLISHED</code>. Data can piggyback on this ACK, and TCP Fast Open can even carry data in the initial SYN."
+      ]);
+      document.getElementById("tcpNote").innerHTML = H.callout("proof",
+        "See it yourself:",
+        "In <code class='inline'>tcpdump</code> the three packets show as <code class='inline'>[S]</code>, <code class='inline'>[S.]</code>, <code class='inline'>[.]</code>. A connection stuck in <code class='inline'>SYN_RCVD</code> (visible via <code class='inline'>ss -t state syn-recv</code>) is a half-open connection — the exact state a SYN flood exhausts. The handshake costs <strong>one full round trip</strong> before any data, which is why connection reuse and TLS 1.3's merged setup matter so much.");
+
+      document.getElementById("flowVsCong").innerHTML = [
+        { t: "Flow control — protect the <em>receiver</em>",
+          d: "Stops a fast sender from overrunning a slow receiver's buffer. The receiver advertises a <strong>receive window (rwnd)</strong> in every ACK — \"I have room for N more bytes.\" End-to-end, receiver-driven. If rwnd hits 0, the sender stops until the receiver opens it again." },
+        { t: "Congestion control — protect the <em>network</em>",
+          d: "Stops senders from overrunning the routers and links between them. The sender maintains a <strong>congestion window (cwnd)</strong> inferred from loss/delay signals — the network never tells you directly. Sender-driven, reacts to the path. Effective send rate = <code class='inline'>min(rwnd, cwnd)</code>." }
+      ].map(function (p) {
+        return '<div class="card accent-top"><h3>' + p.t + '</h3><p>' + p.d + '</p></div>';
+      }).join("");
+      document.getElementById("aimdNote").innerHTML = H.callout("click",
+        "Slow start &amp; AIMD — the sawtooth you can draw:",
+        [
+          "<strong>Slow start:</strong> cwnd begins tiny (~10 segments) and <em>doubles every RTT</em> — exponential — to find the pipe's capacity fast, until it hits a threshold or sees loss.",
+          "<strong>Congestion avoidance (AIMD):</strong> then <strong>additive increase</strong> (+1 segment/RTT) probes gently; on loss, <strong>multiplicative decrease</strong> halves cwnd. Additive-up, multiplicative-down draws the classic sawtooth and is what makes TCP fair when flows share a link.",
+          "Modern Linux defaults to <strong>CUBIC</strong> (a smoother curve for high-bandwidth links); <strong>BBR</strong> models bottleneck bandwidth + RTT instead of treating loss as the only congestion signal."
+        ]);
+
+      document.getElementById("tcpUdpBody").innerHTML = (D.tcpVsUdp || []).map(function (r) {
+        return "<tr><td><strong>" + r.dim + "</strong></td><td>" + r.tcp + "</td><td>" + r.udp + "</td></tr>";
+      }).join("");
+
+      document.getElementById("dnsWalk").innerHTML = H.ol([
+        "Browser checks its own cache, then the OS <strong>stub resolver</strong> cache and <code class='inline'>/etc/hosts</code>. A hit ends here.",
+        "On a miss the stub asks its configured <strong>recursive resolver</strong> (your ISP's, or 8.8.8.8 / 1.1.1.1).",
+        "If the resolver hasn't cached it, it asks a <strong>root</strong> server, which refers it to the <strong>.com TLD</strong> nameservers.",
+        "It asks the TLD server, which refers it to <code class='inline'>example.com</code>'s <strong>authoritative</strong> nameservers.",
+        "It asks the authoritative server, which returns the <strong>A/AAAA record</strong> (the IP).",
+        "The resolver <strong>caches per the record's TTL</strong> and returns the IP to the stub; only now can the browser open a TCP connection. <code class='inline'>dig +trace example.com</code> shows every referral, and TTL is exactly why a DNS change takes time to propagate."
+      ]);
+
+      document.getElementById("httpBody").innerHTML = (D.httpVersions || []).map(function (h) {
+        return "<tr><td><strong>" + h.v + "</strong></td><td>" + h.transport + "</td><td>" + h.concurrency + "</td><td>" + h.hol + "</td><td>" + h.wins + "</td></tr>";
+      }).join("");
+      document.getElementById("quicNote").innerHTML = H.callout("click",
+        "Why HTTP/3 runs over UDP:",
+        "HTTP/2 multiplexes many streams over one TCP connection, but TCP delivers a single ordered byte stream — so one lost packet stalls <em>every</em> stream (transport-level head-of-line blocking). QUIC rebuilds streams, loss recovery, congestion control, and TLS 1.3 <strong>on top of UDP in user space</strong>, so streams are truly independent and a loss stalls only its own stream. Building on UDP (not a new IP protocol) lets it deploy through existing kernels and middleboxes that have ossified around TCP/UDP, and it upgrades without waiting years for OS rollouts. Bonus: connection IDs let a connection survive a network change (Wi-Fi → cellular).");
+
+      document.getElementById("tlsBlock").innerHTML =
+        H.list([
+          "<strong>Authentication</strong> — the server proves its identity with a certificate chained to a CA your system trusts (mutual TLS authenticates the client too).",
+          "<strong>A shared session key</strong> — via ephemeral (EC)DHE key exchange, giving <em>forward secrecy</em>: capturing traffic + later stealing the private key still can't decrypt past sessions.",
+          "<strong>Negotiated parameters</strong> — protocol version and cipher suite (AEAD for confidentiality + integrity together).",
+          "<strong>ALPN</strong> — which application protocol to speak next (e.g. <code class='inline'>h2</code>), avoiding an extra round trip."
+        ]) +
+        H.callout("tip", "The cost that drives design:",
+          "TLS 1.2 added ~2 RTTs on top of the TCP handshake; <strong>TLS 1.3 is 1-RTT</strong> (0-RTT on resumption). That handshake tax is why you pool/keep-alive connections and why CDNs terminate TLS close to the user.");
+
+      document.getElementById("netAcc").innerHTML = H.accordion([
+        { q: "Sockets — the actual API under everything",
+          a: "<p>A connected socket is identified by a <strong>4-tuple</strong>: (src IP, src port, dst IP, dst port). Server flow: <code class='inline'>socket → bind → listen → accept</code>; <code class='inline'>accept()</code> returns a <em>new</em> socket per client so the listener keeps listening. Client flow: <code class='inline'>socket → connect</code>.</p>" +
+             "<p><strong>Gotcha that trips everyone:</strong> TCP is a byte stream with <em>no message boundaries</em> — one <code class='inline'>send()</code> may arrive as two <code class='inline'>recv()</code>s or vice-versa. You must frame messages yourself (length prefix or delimiter). This is the #1 sockets bug and Beej's Guide hammers it.</p>" },
+        { q: "L4 vs L7 load balancing",
+          a: "<p><strong>L4</strong> balances on IP/port only — it forwards TCP/UDP without reading the payload. Fast, cheap, can do direct server return; can't route by URL. (AWS NLB.)</p>" +
+             "<p><strong>L7</strong> terminates the connection and parses HTTP, so it can route by host/path/header/cookie, do TLS termination, retries, sticky sessions, and act as a WAF. More CPU per request. (AWS ALB, nginx, Envoy.) Rule of thumb: L4 for raw throughput and non-HTTP; L7 when routing decisions depend on <em>what</em> the request is.</p>" },
+        { q: "Keep-alive, connection pooling, and CDNs",
+          a: "<p>TCP + TLS setup costs round trips, so throwing the connection away after one request is wasteful. <strong>HTTP keep-alive</strong> reuses a warm connection; clients and proxies keep a <strong>connection pool</strong> (this is why gRPC channels and DB connection pools exist).</p>" +
+             "<p>A <strong>CDN</strong> pushes cached content to edge PoPs near users, so the propagation distance — and often the TLS handshake — shrinks dramatically. It cuts the two latency terms you can't otherwise beat: speed-of-light distance and per-connection setup.</p>" }
+      ]);
+      document.getElementById("latencyCallout").innerHTML = H.callout("warn",
+        "Latency is a STACK — and you can't buy it back with bandwidth:",
+        [
+          "Bandwidth is bits/second; <strong>latency is the time for one bit to make the trip</strong>. A fatter pipe doesn't shorten the trip. For a small request the total is a sum: <strong>propagation</strong> (speed of light × distance) + <strong>serialization</strong> (size ÷ bandwidth) + <strong>queuing</strong> (buffering under load) + <strong>handshakes</strong> (TCP + TLS RTTs before byte one) + <strong>server + DB processing</strong> + <strong>retries/retransmits</strong>.",
+          "This is why a CDN edge (kills propagation + handshake) beats a bigger uplink for tiny requests, and why chatty protocols that need many round trips feel slow on high-latency links no matter the bandwidth."
+        ]);
+
+      document.getElementById("pushBody").innerHTML = (D.pushModels || []).map(function (p) {
+        return "<tr><td><strong>" + p.name + "</strong></td><td>" + p.dir + "</td><td>" + p.conn + "</td><td>" + p.use + "</td></tr>";
+      }).join("");
+      document.getElementById("netStick").innerHTML = H.callout("stick",
+        "How to make it stick — trace a real request:",
+        "Run <code class='inline'>dig +trace example.com</code> to watch DNS descend root → TLD → authoritative, then <code class='inline'>curl -v https://example.com</code> to watch DNS → TCP handshake → TLS handshake → request → response headers in order. Then narrate the <strong>full path of one API call</strong>: browser → DNS → L7 load balancer (TLS terminate) → service → connection-pooled query → DB (index seek, WAL) → serialize response → back. If you can say that end to end, you've got networking.");
+
+      renderTrack("netTrack", [
+        ["fn-tcp-handshake", "I can walk the <strong>TCP 3-way handshake</strong> with the state each side is in and why it costs one RTT."],
+        ["fn-congestion", "I can explain <strong>flow control vs congestion control</strong> without conflating them, plus slow start + AIMD."],
+        ["fn-http3", "I can explain <strong>why HTTP/3 uses QUIC over UDP</strong> in terms of head-of-line blocking."]
+      ]);
+
+      /* =================== DATABASES =================== */
+
+      document.getElementById("engineBody").innerHTML = (D.storageEngines || []).map(function (e) {
+        return "<tr><td><strong>" + e.family + "</strong></td><td>" + e.writes + "</td><td>" + e.reads + "</td><td>" + e.shape + "</td><td>" + e.seen + "</td></tr>";
+      }).join("");
+      document.getElementById("engineNote").innerHTML = H.callout("click",
+        "The one-sentence intuition:",
+        "B+ trees pay at <em>write</em> time to keep data sorted in place so reads are cheap; LSM trees pay at <em>read</em> time (and in background compaction) so writes can be pure sequential appends. Write-heavy ingest (time-series, event logs) leans LSM; read-heavy transactional workloads with range scans lean B+ tree. The distributed stores on <a href='distributed-systems.html'>distributed-systems.html</a> are mostly LSM for exactly this reason.");
+
+      document.getElementById("dbCore").innerHTML = H.accordion([
+        { q: "Indexing — why it speeds reads and taxes writes",
+          a: "<p>An index is a secondary sorted structure (usually a B+ tree) mapping a column value → row location. It turns a full <code class='inline'>O(n)</code> table scan into an <code class='inline'>O(log n)</code> seek plus an ordered range walk — that's the read win.</p>" +
+             "<p><strong>The cost is symmetric:</strong> every <code class='inline'>INSERT/UPDATE/DELETE</code> must also update <em>every</em> index on the table (extra random I/O + WAL), and indexes consume space. So indexes trade write throughput and storage for read latency. A <strong>covering index</strong> answers a query from the index alone (no heap fetch); a low-<em>selectivity</em> index (e.g. a boolean) the optimizer will often ignore because a scan is cheaper.</p>" },
+        { q: "MVCC — how readers don't block writers",
+          a: "<p>Multi-Version Concurrency Control: each write creates a <strong>new version</strong> of the row tagged with the transaction's id/timestamp, instead of overwriting in place. A reader sees the snapshot consistent with <em>its</em> start time, so it never waits on a writer and a writer never waits on readers.</p>" +
+             "<p>That snapshot is exactly how <em>repeatable read</em> is implemented. The tradeoff is garbage: old versions pile up until no live transaction can see them, then must be reclaimed — Postgres <code class='inline'>VACUUM</code>, InnoDB undo-log purge. Long-running transactions are dangerous precisely because they pin old versions and bloat the store.</p>" },
+        { q: "Locking — shared/exclusive locks and 2PL",
+          a: "<p><strong>Shared (S)</strong> locks for reads, <strong>Exclusive (X)</strong> for writes: many S can coexist, X is compatible with nothing. <strong>Two-phase locking (2PL)</strong> guarantees serializability with two phases — a <em>growing</em> phase that only acquires locks and a <em>shrinking</em> phase that only releases them.</p>" +
+             "<p><strong>Strict 2PL</strong> holds every lock until commit, which prevents cascading aborts. The price is deadlocks (two txns grabbing the same rows in opposite order); the DB runs a <strong>wait-for graph</strong> cycle detector and aborts a victim — your app must be ready to retry. MVCC engines avoid most read locks entirely, which is why Postgres readers rarely block.</p>" }
+      ]);
+
+      document.getElementById("isoBody").innerHTML = (D.isolation || []).map(function (r) {
+        function cell(v) {
+          var cls = /Prevented/.test(v) ? "pill p" : (/Allowed\*/.test(v) ? "pill" : "pill d");
+          return '<span class="' + cls + '" style="text-transform:none;letter-spacing:0;">' + v + '</span>';
+        }
+        return "<tr><td><strong>" + r.level + "</strong></td><td>" + cell(r.dirty) + "</td><td>" + cell(r.nonrep) + "</td><td>" + cell(r.phantom) + "</td><td>" + r.note + "</td></tr>";
+      }).join("");
+      document.getElementById("anomalyNote").innerHTML = H.callout("click",
+        "The three anomalies, by what you'd observe:",
+        [
+          "<strong>Dirty read:</strong> you read a value another transaction wrote but hasn't committed — it may roll back and your read was of data that never existed.",
+          "<strong>Non-repeatable read:</strong> you read a row twice in one transaction and get different values because another txn committed an <em>update</em> in between.",
+          "<strong>Phantom:</strong> you run the same range query twice and new <em>rows</em> appear because another txn <em>inserted</em> matching data. Preventing phantoms needs range/predicate locks or snapshot isolation — the reason serializable is expensive."
+        ]);
+
+      document.getElementById("durabilityAcc").innerHTML = H.accordion([
+        { q: "Write-Ahead Logging (WAL) — durability + crash recovery",
+          a: "<p>The rule: <strong>log the change to durable storage before mutating the data pages</strong> (write-ahead). On <code class='inline'>COMMIT</code> the WAL record must be <code class='inline'>fsync</code>'d — that's the durability guarantee. Data pages can be flushed lazily afterward.</p>" +
+             "<p>Two payoffs: after a crash the engine <strong>redoes</strong> committed changes and <strong>undoes</strong> uncommitted ones by replaying the log; and it turns scattered random data-page writes into a <strong>sequential log append</strong>, which is faster. This is the exact same idea as a journaling file system.</p>" },
+        { q: "Checkpointing — so recovery isn't replaying all of history",
+          a: "<p>Left alone, the WAL grows forever and crash recovery would replay everything. A <strong>checkpoint</strong> periodically flushes dirty pages to disk and records \"the log up to here is durably applied,\" so recovery only replays from the last checkpoint and older WAL can be recycled. It bounds recovery time at the cost of a periodic I/O burst.</p>" },
+        { q: "VACUUM / compaction — garbage collection for the storage engine",
+          a: "<p>Both reclaim the debris that MVCC and immutable writes leave behind. <strong>VACUUM</strong> (Postgres) frees space from dead tuples, refreshes planner statistics, and prevents transaction-id wraparound. <strong>Compaction</strong> (LSM engines) merges SSTables, discards overwritten keys and tombstones, and reduces read + space amplification. Skip it and reads slow down and disk balloons — a real ops failure mode.</p>" }
+      ]);
+
+      document.getElementById("optimizerBlock").innerHTML =
+        "<p class='sub'>SQL is <strong>declarative</strong> — you say <em>what</em> you want, the optimizer decides <em>how</em>. That decision is where indexes pay off or get ignored.</p>" +
+        H.list([
+          "The <strong>cost-based optimizer</strong> uses table statistics (row counts, histograms, selectivity) to choose the scan type (sequential vs index), the <strong>join order</strong>, and the join algorithm — <em>nested-loop</em> (small inputs), <em>hash join</em> (large unsorted), or <em>merge join</em> (sorted inputs).",
+          "<code class='inline'>EXPLAIN</code> shows the estimated plan; <code class='inline'>EXPLAIN ANALYZE</code> runs it and shows <em>estimated vs actual</em> rows. A big gap between the two means <strong>stale statistics</strong> — the usual root cause of a suddenly-slow query after a data-distribution shift.",
+          "This is why <code class='inline'>ANALYZE</code> / auto-vacuum matters and why adding an index doesn't help if the optimizer judges a scan cheaper."
+        ]);
+      document.getElementById("replNote").innerHTML = H.callout("tip",
+        "Replication &amp; partitioning — the one-liner, depth lives elsewhere:",
+        "<strong>Replication</strong> keeps copies of data on multiple nodes for availability and read scaling (leader–follower, multi-leader, or leaderless; sync trades latency for durability). <strong>Partitioning/sharding</strong> splits data by key (hash or range) for write + storage scaling, where hotspots and rebalancing are the hard parts. Both get the full treatment — quorums, consistency, consensus — on <a href='distributed-systems.html'>distributed-systems.html</a>.");
+
+      renderTrack("dbTrack", [
+        ["fn-lsm", "I can contrast <strong>B+ tree vs LSM tree</strong> and say which workload each wins and why."],
+        ["fn-isolation", "I can name each <strong>isolation level</strong> and the exact anomaly (dirty / non-repeatable / phantom) it prevents."],
+        ["fn-mvcc", "I can explain how <strong>MVCC</strong> lets readers not block writers, and what VACUUM has to clean up."]
+      ]);
+
+      /* ---- helper: render a list of [key,label] as trackable checkboxes ---- */
+      function renderTrack(id, items) {
+        document.getElementById(id).innerHTML = items.map(function (it) {
+          return H.track(it[0], it[1]);
+        }).join("");
+      }
+
+      // Re-render dynamic code blocks + progress checkboxes after injection.
+      window.PREP.initCodeCopy();
+      window.PREP.initProgress();
+    };
+  </script>
+</body>
+</html>

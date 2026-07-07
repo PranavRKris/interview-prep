@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System Design — MAANG Prep Wiki</title>
+  <meta name="description" content="System design for the L5 round: the L4→L5 gap, a timed 45-minute framework, an interactive library of building blocks with tradeoffs and gotchas, a worked TinyURL design, latency numbers, and a practice prompt bank.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>(function(){try{var t=localStorage.getItem('prepTheme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body data-page="sysdesign">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" class="page">
+    <p class="crumbs"><a href="../../index.html">Home</a> → System Design</p>
+    <header class="page-head">
+      <span class="kicker">Design & systems · the co-decider for L5</span>
+      <h1>System Design</h1>
+      <p class="lede">
+        This is the make-or-break senior round. The whole game is one sentence:
+        <strong>L4 describes an architecture; L5 defends it</strong> — with tradeoffs, failure modes, and operational
+        reasoning. Below: the gap you're graded on, a timed 45-minute framework, an interactive library of building
+        blocks, a worked design, the numbers to memorize, and a prompt bank to drill.
+      </p>
+      <div class="jump">
+        <a href="#gap">The L4→L5 gap</a>
+        <a href="#framework">45-minute framework</a>
+        <a href="#blocks">Building blocks</a>
+        <a href="#tinyurl">Worked design: TinyURL</a>
+        <a href="#numbers">Numbers to know</a>
+        <a href="#practice">Practice & prompts</a>
+        <a href="#resources">Resources</a>
+      </div>
+    </header>
+
+    <section class="section" id="gap" style="margin-top:8px;">
+      <span class="section-kicker">What you're actually graded on</span>
+      <h2>The L4 → L5 gap</h2>
+      <p class="sub">Same whiteboard, same boxes and arrows. The difference is entirely in the <em>reasoning</em> you volunteer around them.</p>
+      <div class="card-grid grid-2">
+        <div class="card accent-top">
+          <h3>L4 · describes</h3>
+          <p>States decisions. Draws the architecture, names components, gets a working design on the board — and waits for the interviewer to probe.</p>
+          <ul class="clean">
+            <li>"We'll put a cache in front of the DB."</li>
+            <li>"Use a message queue between the services."</li>
+            <li>"We can shard the database."</li>
+            <li>Answers questions when asked.</li>
+          </ul>
+        </div>
+        <div class="card accent-top">
+          <h3>L5 · defends</h3>
+          <p>Reasons about decisions. Names the <em>specific</em> tech, justifies it against alternatives, and volunteers what breaks and how the system degrades.</p>
+          <ul class="clean">
+            <li>"Cache-aside in Redis; reads are ~100:1, and we accept short staleness — TTL 60s plus invalidate on write."</li>
+            <li>"Kafka, not SQS — we need replay and three independent consumer groups."</li>
+            <li>"Shard by <code class='inline'>user_id</code> hash; the risk is a celebrity hot partition, so we salt it."</li>
+            <li>Drives the conversation; surfaces the hard part unprompted.</li>
+          </ul>
+        </div>
+      </div>
+      <div id="gapGrade"></div>
+    </section>
+
+    <section class="section" id="framework">
+      <span class="section-kicker">Own the clock</span>
+      <h2>The 45-minute framework</h2>
+      <p class="sub">
+        A repeatable spine so you never freeze on a blank prompt. Time-box it, narrate every step, and spend the bulk of
+        the clock going deep on 2–3 components — not spreading thin. Check each step off once you can run it from memory.
+      </p>
+      <div id="fwList"></div>
+      <div id="fwNote"></div>
+    </section>
+
+    <section class="section" id="blocks">
+      <span class="section-kicker">The vocabulary of design</span>
+      <h2>Building blocks</h2>
+      <p class="sub">
+        Filter by family, then open one. For each: what it is, why/when you'd reach for it, and the gotchas that separate
+        "I've heard of it" from "I can defend it." Check a block off when you can explain its tradeoff aloud without notes.
+      </p>
+      <div class="chips" id="blockChips" role="tablist" aria-label="Building-block families"></div>
+      <div class="selector">
+        <div class="sel-list" id="blockList" role="tablist" aria-label="Building blocks"></div>
+        <article class="sel-detail" id="blockDetail" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <section class="section" id="tinyurl">
+      <span class="section-kicker">The framework, end to end</span>
+      <h2>A worked design: TinyURL</h2>
+      <p class="sub">
+        Deliberately simple so the <em>method</em> shows through. Watch how each step feeds the next and how two component
+        deep-dives (key generation, read path) carry the round.
+      </p>
+      <div id="tinyBody"></div>
+    </section>
+
+    <section class="section" id="numbers">
+      <span class="section-kicker">Back-of-envelope fluency</span>
+      <h2>Numbers you should know</h2>
+      <p class="sub">
+        You can't estimate capacity or justify a cache if you don't know the orders of magnitude. Memorize the shape, not
+        the exact figures — the point is to reason "memory is ~100× faster than SSD, SSD ~100× faster than a disk seek."
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Operation</th><th>Latency (approx)</th><th>Rule of thumb</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>L1 cache reference</td><td><code>~1 ns</code></td><td>Baseline; a single CPU cycle is ~0.3 ns.</td></tr>
+            <tr><td>L2 cache reference</td><td><code>~4 ns</code></td><td>~4× L1.</td></tr>
+            <tr><td>Main memory (RAM) reference</td><td><code>~100 ns</code></td><td>~100× L1. "RAM is fast, but not free."</td></tr>
+            <tr><td>Read 1 MB sequentially from RAM</td><td><code>~3–10 µs</code></td><td>Memory bandwidth, not per-access latency.</td></tr>
+            <tr><td>SSD random read</td><td><code>~16–150 µs</code></td><td>~1000× RAM. NVMe near the low end.</td></tr>
+            <tr><td>Read 1 MB from SSD</td><td><code>~0.1–1 ms</code></td><td>Sequential SSD ≫ random.</td></tr>
+            <tr><td>Disk (HDD) seek</td><td><code>~2–10 ms</code></td><td>~100× SSD. Avoid random disk I/O on the hot path.</td></tr>
+            <tr><td>Round trip within one datacenter</td><td><code>~0.5 ms</code></td><td>Cheap, but not zero — batch chatty calls.</td></tr>
+            <tr><td>Round trip cross-region / intercontinental</td><td><code>~50–150 ms</code></td><td>Bounded by the speed of light — no cache fixes geography.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="numCheat"></div>
+    </section>
+
+    <section class="section" id="practice">
+      <span class="section-kicker">How to ingrain it</span>
+      <h2>Practice &amp; prompt bank</h2>
+      <p class="sub">
+        You don't get good at system design by reading — you get good by doing 25–30 full designs, timed and verbalized,
+        and writing each up afterward to close the gaps you glossed over.
+      </p>
+      <div id="practiceHow"></div>
+
+      <h3 class="block-title">Prompt bank — drill these to 45 minutes</h3>
+      <p class="note-inline">Pick one, set a 45-minute timer, whiteboard it out loud, then write it up. Rotate so you don't memorize a single canned answer.</p>
+      <div class="tag-row" style="margin-top:12px;">
+        <span class="tag">YouTube</span>
+        <span class="tag">Uber</span>
+        <span class="tag">Slack</span>
+        <span class="tag">WhatsApp</span>
+        <span class="tag">Kafka</span>
+        <span class="tag">Dropbox / Google Drive</span>
+        <span class="tag">Discord</span>
+        <span class="tag">Google Docs</span>
+        <span class="tag">Instagram</span>
+        <span class="tag">Netflix</span>
+        <span class="tag">Rate limiter</span>
+        <span class="tag">Payment system</span>
+        <span class="tag">Ticket inventory</span>
+        <span class="tag">Package tracking</span>
+      </div>
+      <div id="practiceBias"></div>
+    </section>
+
+    <section class="section" id="resources">
+      <span class="section-kicker">Go deeper</span>
+      <h2>Canonical resources</h2>
+      <p class="sub">The short, high-signal list. Read DDIA for the fundamentals that let you <em>defend</em> designs; use the interview-focused ones to calibrate to the actual round.</p>
+      <div class="tag-row">
+        <a class="pill p" href="https://dataintensive.net/" target="_blank" rel="noopener" style="text-transform:none;letter-spacing:0;">DDIA — Designing Data-Intensive Applications ↗</a>
+        <a class="pill p" href="https://www.hellointerview.com/" target="_blank" rel="noopener" style="text-transform:none;letter-spacing:0;">Hello Interview ↗</a>
+        <a class="pill p" href="https://bytebytego.com/" target="_blank" rel="noopener" style="text-transform:none;letter-spacing:0;">Alex Xu · ByteByteGo ↗</a>
+        <a class="pill p" href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noopener" style="text-transform:none;letter-spacing:0;">System Design Primer ↗</a>
+        <a class="pill p" href="https://www.youtube.com/results?search_query=jordan+has+no+life+system+design" target="_blank" rel="noopener" style="text-transform:none;letter-spacing:0;">Jordan Has No Life (YouTube) ↗</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="section-kicker">Where next</span>
+      <h2>Keep going</h2>
+      <div class="card-grid grid-3">
+        <a class="navcard" href="distributed-systems.html"><span class="nc-ico">🌐</span><b>Distributed Systems</b><span>The depth layer — consensus, replication, and consistency that let you defend a design at L5.</span><span class="nc-more">Open →</span></a>
+        <a class="navcard" href="fundamentals.html"><span class="nc-ico">⚙️</span><b>OS · Networking · DB</b><span>The internals under the boxes: paging, TCP, indexes, and storage engines.</span><span class="nc-more">Open →</span></a>
+        <a class="navcard" href="resources.html"><span class="nc-ico">📚</span><b>Resource Hub</b><span>DDIA, Hello Interview, and the spaced-repetition tooling to retain it.</span><span class="nc-more">Open →</span></a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/data/systemDesign.js"></script>
+  <script src="../js/core.js"></script>
+  <script>
+    window.renderPage = function (H) {
+      /* ---------- The L4→L5 gap: what interviewers grade ---------- */
+      document.getElementById("gapGrade").innerHTML = H.callout("proof",
+        "What senior interviewers actually reward:",
+        [
+          "<strong>Proactively find the hardest part</strong> of the system and say so — then go there instead of designing the easy CRUD path.",
+          "<strong>Go deep on 2–3 components unprompted.</strong> Breadth is table stakes; depth is the signal.",
+          "<strong>Name specific technologies and justify them</strong> against the alternative (\"Cassandra over DynamoDB because writes are append-heavy and we want tunable quorum consistency\").",
+          "<strong>Discuss failure modes and blast radius</strong> — what breaks first under load, how it degrades, how you contain it.",
+          "<strong>Own the conversation.</strong> Drive the clock and structure; don't wait to be interrogated."
+        ]);
+
+      /* ---------- The 45-minute framework (trackable checklist) ---------- */
+      var steps = [
+        { key: "sd-fw-1", label: "<strong>1 · Requirements &amp; scale</strong> <span class='note-inline'>(~5 min)</span> — Nail <em>functional</em> requirements (what it must do) and <em>non-functional</em> ones (latency, availability, consistency, durability). Then quantify scale: DAU, read/write ratio, peak QPS. Write them on the board; every later choice traces back here." },
+        { key: "sd-fw-2", label: "<strong>2 · Capacity estimation</strong> <span class='note-inline'>(~3 min)</span> — Back-of-envelope QPS, storage/year, and bandwidth. You're not chasing precision, you're deciding whether one box suffices or you need sharding + a cache." },
+        { key: "sd-fw-3", label: "<strong>3 · API design</strong> <span class='note-inline'>(~3 min)</span> — Sketch the handful of endpoints (or RPCs). This pins down the contract and often reveals the data model and the read/write split." },
+        { key: "sd-fw-4", label: "<strong>4 · Data model</strong> <span class='note-inline'>(~4 min)</span> — Core entities and access patterns. Choose SQL vs NoSQL <em>because of</em> those patterns, and call out the shard key here." },
+        { key: "sd-fw-5", label: "<strong>5 · High-level design</strong> <span class='note-inline'>(~7 min)</span> — Draw the boxes: clients → LB → services → cache → datastore, plus async paths (queues). Get an end-to-end request flowing before you zoom in." },
+        { key: "sd-fw-6", label: "<strong>6 · Deep-dive 2–3 components</strong> <span class='note-inline'>(~15 min)</span> — The heart of the round. Pick the hard parts and go deep: the storage/index choice, the caching strategy, the fan-out, the consistency model. This is where L5 is won." },
+        { key: "sd-fw-7", label: "<strong>7 · Bottlenecks, tradeoffs &amp; failure modes</strong> <span class='note-inline'>(~6 min)</span> — Where does it break first? Single points of failure, hot partitions, thundering herds. Name the tradeoff you took and what you'd monitor (SLOs, golden signals)." },
+        { key: "sd-fw-8", label: "<strong>8 · Recap &amp; scale</strong> <span class='note-inline'>(~2 min)</span> — Summarize the design in three sentences and note how it scales 10×: what you'd add (read replicas, more shards, a CDN) and what would need a rethink." }
+      ];
+      document.getElementById("fwList").innerHTML =
+        steps.map(function (s) { return H.track(s.key, s.label); }).join("");
+
+      document.getElementById("fwNote").innerHTML = H.callout("tip",
+        "Also drill reverse system design.",
+        "Amazon (and Google's project-retrospective round) will ask you to <strong>defend a system you actually built</strong>, not design a toy. Prep your standout project the same way: what were the requirements and scale, what did you choose and why, what breaks first under load, and what you'd do differently. Being able to reason about your own tradeoffs is the purest L5 signal there is.");
+
+      /* ---------- Building blocks: chips + selector ---------- */
+      var blocks = window.SD_BLOCKS;
+      var families = [
+        { id: "all", label: "All" },
+        { id: "data", label: "Data" },
+        { id: "traffic", label: "Traffic" },
+        { id: "messaging", label: "Messaging" },
+        { id: "patterns", label: "Patterns" },
+        { id: "ops", label: "Ops" }
+      ];
+      var filter = "all";
+      var current = blocks[0].id;
+
+      function visible() { return blocks.filter(function (b) { return filter === "all" || b.group === filter; }); }
+
+      function renderChips() {
+        document.getElementById("blockChips").innerHTML = families.map(function (f) {
+          return '<button class="chip ' + (f.id === filter ? "active" : "") + '" data-fam="' + f.id + '">' + f.label + '</button>';
+        }).join("");
+        document.querySelectorAll("[data-fam]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            filter = b.dataset.fam;
+            var vis = visible();
+            if (!vis.some(function (x) { return x.id === current; })) current = vis[0].id;
+            renderChips(); renderList(); renderDetail();
+          });
+        });
+      }
+
+      function renderList() {
+        document.getElementById("blockList").innerHTML = visible().map(function (b) {
+          return '<button class="sel-btn ' + (b.id === current ? "active" : "") + '" data-block="' + b.id + '">' +
+                 '<b>' + b.title + '</b><small>' + b.summary + '</small></button>';
+        }).join("");
+        document.querySelectorAll("[data-block]").forEach(function (btn) {
+          btn.addEventListener("click", function () { current = btn.dataset.block; renderList(); renderDetail(); });
+        });
+      }
+
+      function renderDetail() {
+        var b = blocks.find(function (x) { return x.id === current; });
+        var resource = '<div class="tag-row" style="margin-top:6px;">' +
+          '<a class="pill p" href="' + b.link.u + '" target="_blank" rel="noopener" style="text-transform:none;letter-spacing:0;">' + H.esc(b.link.n) + ' ↗</a></div>';
+        document.getElementById("blockDetail").innerHTML =
+          '<span class="kicker">Building block</span>' +
+          '<h3>' + b.title + '</h3>' +
+          '<p class="lede" style="font-size:1.02rem;">' + b.summary + '</p>' +
+          '<h4 class="mini">What it is</h4>' + H.list(b.what) +
+          '<h4 class="mini">Why / when</h4>' + H.list(b.why) +
+          H.callout("warn", "Gotchas", b.gotchas) +
+          '<h4 class="mini">Go deeper</h4>' + resource +
+          '<div style="margin-top:16px;">' + H.track("sd-block-" + b.id, "I can explain <strong>" + H.esc(b.title) + "</strong> and defend its main tradeoff out loud") + '</div>';
+        window.PREP.initProgress();
+        window.PREP.initCodeCopy();
+      }
+
+      /* ---------- Worked design: TinyURL ---------- */
+      document.getElementById("tinyBody").innerHTML =
+        '<h4 class="mini">1–2 · Requirements &amp; scale</h4>' +
+        '<p class="prose"><strong>Functional:</strong> shorten a long URL to a short one; redirect a short URL to the original; optional custom alias and expiry. ' +
+        '<strong>Non-functional:</strong> redirects must be low-latency and highly available; the short code must be unique and hard to guess-enumerate. ' +
+        'Assume it’s <em>extremely</em> read-heavy — say ~100 reads per write. At 100M new URLs/day that’s ~1.2K writes/s and ~120K reads/s at peak.</p>' +
+
+        '<h4 class="mini">3 · API</h4>' +
+        H.code([
+          "POST /urls        { url, alias?, ttl? }   -> 201 { short }",
+          "GET  /{short}                             -> 302 Location: <long url>",
+          "                                              (404 if unknown, 410 if expired)"
+        ], "Two endpoints. The redirect is a 302 (or 301 if you never expire); the create is the only write.") +
+
+        '<h4 class="mini">4 · Data model</h4>' +
+        '<p class="prose">This is essentially a <strong>key→value</strong> store: <code class="inline">short_code → { long_url, created_at, expiry, owner }</code>. ' +
+        'The only access pattern is a point lookup by <code class="inline">short_code</code>, so a KV store or a single indexed table is ideal — no joins, no scans. Partition by hash of <code class="inline">short_code</code>.</p>' +
+
+        '<h4 class="mini">5 · High-level design</h4>' +
+        '<p class="prose">Client → L7 load balancer → stateless app tier → <strong>Redis cache</strong> (hot short→long) → KV datastore. ' +
+        'A read checks the cache first (cache-aside) and falls back to the store; a write generates a code, persists it, and returns. ' +
+        'Fronting redirects with a CDN/edge cache is a further win since the mapping is immutable once created.</p>' +
+
+        '<h4 class="mini">6 · Deep-dive — key generation</h4>' +
+        '<p class="prose">The whole design hinges on how you mint the short code. The clean approach is a <strong>global counter + base62</strong>:</p>' +
+        H.code([
+          'BASE62 = "0-9A-Za-z"   # 62 symbols; 62^7 ≈ 3.5 trillion codes',
+          "",
+          "def encode(n):          # integer id -> short string",
+          "    s = []",
+          "    while n:",
+          "        n, r = divmod(n, 62)",
+          "        s.append(BASE62[r])",
+          '    return "".join(reversed(s)) or "0"',
+          "",
+          "# id source options:",
+          "#   - Redis INCR (simple, but a single hot counter)",
+          "#   - range-leased blocks per app server (each leases 1..1000, no per-write RTT)",
+          "#   - a Snowflake-style 64-bit id (no central counter at all)"
+        ], "7 base62 chars comfortably covers trillions of URLs — plenty of headroom.") +
+
+        H.callout("click", "The core tradeoff to state out loud:",
+          [
+            "<strong>Counter + base62</strong> gives short, collision-free codes with no retry loop, but the ids are sequential (guessable/enumerable) and need a scalable id source — solve that with per-server range leases so there’s no per-write round trip to a single counter.",
+            "<strong>Hashing the long URL</strong> (e.g. MD5 → base62, take a prefix) is stateless and naturally de-dupes identical URLs, but you must detect and resolve prefix collisions — extra reads on the write path.",
+            "Because the workload is ~100:1 read-heavy and mappings are immutable, the real scaling story is the <strong>read path</strong>: cache aggressively (Redis + CDN), and the datastore becomes a simple, shardable KV lookup."
+          ]);
+
+      /* ---------- Numbers: capacity cheat ---------- */
+      document.getElementById("numCheat").innerHTML =
+        '<h4 class="mini">Back-of-envelope cheat</h4>' +
+        H.list([
+          "<strong>Seconds/day ≈ 86,400</strong> (≈10<sup>5</sup>). Memorize it — it turns “per day” into “per second” instantly.",
+          "<strong>QPS from DAU:</strong> avg QPS ≈ DAU × actions-per-user-per-day ÷ 86,400. Peak ≈ 2–3× average — always size for peak.",
+          "<strong>Storage/year:</strong> writes/day × bytes/item × 365. (1M writes/day × 1 KB ≈ 1 GB/day ≈ ~365 GB/yr.)",
+          "<strong>Bandwidth:</strong> QPS × payload size. 10K QPS × 10 KB ≈ 100 MB/s.",
+          "<strong>Powers of 10:</strong> KB=10<sup>3</sup>, MB=10<sup>6</sup>, GB=10<sup>9</sup>, TB=10<sup>12</sup>; and 2<sup>10</sup> ≈ 10<sup>3</sup>, so a 64-bit id ≈ 8 bytes."
+        ]) +
+        H.callout("stick", "Make it stick:",
+          "Before any design, blurt the three numbers that decide the architecture: <em>peak QPS</em>, <em>storage/year</em>, and <em>read:write ratio</em>. Those three alone tell you whether you need sharding, a cache, and async processing. Practice deriving them in under two minutes.");
+
+      /* ---------- Practice: how to ingrain + company bias ---------- */
+      document.getElementById("practiceHow").innerHTML =
+        H.ol([
+          "<strong>Do 25–30 full designs end-to-end</strong>, on a whiteboard or Excalidraw, verbalized, strictly timed to 45 minutes.",
+          "<strong>Write each one up afterward.</strong> The write-up forces you to close the gaps you hand-waved past under time pressure — that’s where the learning is.",
+          "<strong>Reverse-design your own project.</strong> Defend its requirements, choices, and failure modes as if it were the prompt (Amazon’s format).",
+          "<strong>Tie every abstract block to something concrete you built.</strong> You’ll remember replication because you debugged lag at 2am, not because you flashcarded it.",
+          "<strong>Get expert-reviewed mocks.</strong> Peers can’t calibrate senior system design — use Hello Interview / interviewing.io for the final few."
+        ]);
+
+      document.getElementById("practiceBias").innerHTML = H.callout("warn",
+        "Calibrate to the company:",
+        [
+          "<strong>Google</strong> — scale, reliability, and explicit tradeoffs; may fold in a past-project retrospective and AI-infra components (model serving, data pipelines).",
+          "<strong>Amazon</strong> — design-for-failure and resiliency weighted over raw scale (redundancy, circuit breakers, idempotency); knowing DynamoDB / SQS / CloudFront by name helps, and expect reverse design.",
+          "<strong>NVIDIA</strong> — throughput- and hardware-aware; performance intuition and the specific team’s stack matter more than generic web-scale patterns."
+        ]);
+
+      /* ---------- boot the interactive block library ---------- */
+      renderChips(); renderList(); renderDetail();
+
+      /* code + progress for everything rendered above */
+      window.PREP.initCodeCopy();
+      window.PREP.initProgress();
+    };
+  </script>
+</body>
+</html>

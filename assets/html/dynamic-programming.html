@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dynamic Programming, Made to Click — MAANG Prep Wiki</title>
+  <meta name="description" content="DP without the fear: the mental model (cached decision-making), a repeatable 5-step recipe, a fully worked derivation from brute force to optimized, and an interactive DP family tree.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>(function(){try{var t=localStorage.getItem('prepTheme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body data-page="dp">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" class="page">
+    <p class="crumbs"><a href="../../index.html">Home</a> → Dynamic Programming</p>
+    <header class="page-head">
+      <span class="kicker">The pattern you said you can't understand</span>
+      <h1>Dynamic Programming, made to click</h1>
+      <p class="lede">
+        DP feels impossible when you hunt for clever formulas. It becomes routine when you realize it's just
+        <strong>recursion with a memory</strong> — you define a subproblem as a <em>question</em>, try the legal
+        choices, and cache the answer so you never re-ask it. This page builds that intuition from the ground up,
+        derives a real problem end-to-end, and gives you a family tree so you can recognize which DP you're facing.
+      </p>
+      <div class="jump">
+        <a href="#model">The mental model</a>
+        <a href="#recipe">The 5-step recipe</a>
+        <a href="#worked">Worked example</a>
+        <a href="#grid">A 2D example</a>
+        <a href="#families">DP family tree</a>
+        <a href="#recognize">How to recognize DP</a>
+        <a href="#stick">Make it stick</a>
+      </div>
+    </header>
+
+    <!-- MODEL -->
+    <section class="section" id="model">
+      <span class="section-kicker">Reframe</span>
+      <h2>DP is cached decision-making</h2>
+      <p class="sub">Three ideas are the whole subject. Internalize these and DP stops being magic.</p>
+      <div class="card-grid grid-3">
+        <div class="card accent-top"><h3>State = a question</h3><p>A subproblem is a precise question with a reusable answer. "What's the max loot from house <em>i</em> onward?" The variables in the question are your state.</p></div>
+        <div class="card accent-top"><h3>Transition = the choices</h3><p>From a state, what are the legal next moves? Usually just: take/skip, split here, extend/end, match/mismatch. The transition tries them and combines.</p></div>
+        <div class="card accent-top"><h3>Memo = reuse</h3><p>If two different paths reach the same state, compute it once and cache it. That single step collapses exponential recursion into polynomial time.</p></div>
+      </div>
+      <div id="model-note"></div>
+    </section>
+
+    <!-- RECIPE -->
+    <section class="section" id="recipe">
+      <span class="section-kicker">Do this every time</span>
+      <h2>The 5-step DP recipe</h2>
+      <p class="sub">You don't invent a recurrence by staring. You run these five steps in order. Check them off as you make them automatic.</p>
+      <div id="recipeList"></div>
+      <div id="recipe-note"></div>
+    </section>
+
+    <!-- WORKED -->
+    <section class="section" id="worked">
+      <span class="section-kicker">Watch it happen</span>
+      <h2>Worked example: House Robber, from brute force to O(1) space</h2>
+      <p class="sub">Rob houses along a street to maximize money, but you can't rob two adjacent houses. We'll derive the DP instead of pulling it out of a hat — this is the exact thought process to imitate.</p>
+
+      <h3 class="block-title">Step 1 — Brute force: try every choice</h3>
+      <p class="prose">At each house you have two options: rob it (then you must skip the next) or skip it. Write the obvious recursion — no cleverness yet.</p>
+      <pre><code>def rob(nums):
+    def best(i):                 # max money from house i onward
+        if i >= len(nums):
+            return 0
+        rob_it  = nums[i] + best(i + 2)   # take i, jump over i+1
+        skip_it = best(i + 1)             # leave i
+        return max(rob_it, skip_it)
+    return best(0)</code></pre>
+      <p class="prose">Correct, but exponential — <code class="inline">best(i)</code> branches into two calls, and the same <code class="inline">i</code> gets recomputed through many paths.</p>
+
+      <h3 class="block-title">Step 2 — Spot the overlap → the state</h3>
+      <div id="worked-insight"></div>
+      <p class="prose"><code class="inline">best(3)</code> is asked by both <code class="inline">best(1)</code> and <code class="inline">best(2)</code>. The answer only depends on <strong>one variable, <code class="inline">i</code></strong> — that's the state. So: <em>dp[i] = the max money obtainable from house i to the end.</em></p>
+
+      <h3 class="block-title">Step 3 — Top-down: add a memo (this is already DP)</h3>
+      <p class="prose">Cache each state the first time you compute it. One line of change turns exponential into linear.</p>
+      <pre><code>from functools import lru_cache
+def rob(nums):
+    @lru_cache(None)
+    def best(i):
+        if i >= len(nums): return 0
+        return max(nums[i] + best(i + 2), best(i + 1))
+    return best(0)
+# Now O(n) time, O(n) memo. Memoization = top-down DP.</code></pre>
+
+      <h3 class="block-title">Step 4 — Bottom-up: turn the recursion into a table</h3>
+      <p class="prose">The base case is "past the end = 0." Fill the table from the end backward, so each <code class="inline">dp[i]</code> reads values already computed.</p>
+      <pre><code>def rob(nums):
+    n = len(nums)
+    dp = [0] * (n + 2)               # dp[n], dp[n+1] = 0  (base cases)
+    for i in range(n - 1, -1, -1):
+        dp[i] = max(nums[i] + dp[i + 2], dp[i + 1])
+    return dp[0]</code></pre>
+
+      <h3 class="block-title">Step 5 — Optimize space: you only look back two</h3>
+      <p class="prose">Each step needs only <code class="inline">dp[i+1]</code> and <code class="inline">dp[i+2]</code>, so keep two variables instead of a whole array.</p>
+      <pre><code>def rob(nums):
+    ahead1 = ahead2 = 0              # dp[i+1], dp[i+2]
+    for x in reversed(nums):
+        cur = max(x + ahead2, ahead1)
+        ahead2 = ahead1
+        ahead1 = cur
+    return ahead1
+# O(n) time, O(1) space.</code></pre>
+      <div id="worked-note"></div>
+    </section>
+
+    <!-- GRID -->
+    <section class="section" id="grid">
+      <span class="section-kicker">A second shape</span>
+      <h2>A 2D example: Unique Paths</h2>
+      <p class="sub">Same recipe, two-index state. A robot at the top-left of an m×n grid moves only right or down; count the paths to the bottom-right.</p>
+      <p class="prose"><strong>State:</strong> <code class="inline">dp[i][j]</code> = number of ways to reach cell (i, j). <strong>Transition:</strong> you can only arrive from above or from the left, so <code class="inline">dp[i][j] = dp[i-1][j] + dp[i][j-1]</code>. <strong>Base case:</strong> the first row and first column each have exactly one path.</p>
+      <pre><code>def unique_paths(m, n):
+    dp = [[1] * n for _ in range(m)]      # first row/col = 1
+    for i in range(1, m):
+        for j in range(1, n):
+            dp[i][j] = dp[i-1][j] + dp[i][j-1]
+    return dp[m-1][n-1]</code></pre>
+      <div id="grid-note"></div>
+    </section>
+
+    <!-- FAMILIES -->
+    <section class="section" id="families">
+      <span class="section-kicker">Recognition</span>
+      <h2>The DP family tree</h2>
+      <p class="sub">Most DP problems are one of eight shapes. Learn to recognize the family and the state definition writes itself. Open one to see how to spot it, the state template, the recurrence shape, and linked problems.</p>
+      <div class="selector">
+        <div class="sel-list" id="famList" role="tablist" aria-label="DP families"></div>
+        <article class="sel-detail" id="famDetail" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- RECOGNIZE -->
+    <section class="section" id="recognize">
+      <span class="section-kicker">Is this even DP?</span>
+      <h2>How to know a problem is DP</h2>
+      <div class="card-grid grid-2">
+        <div class="card">
+          <h4 class="mini" style="margin-top:0;">Signals it's DP</h4>
+          <ul class="clean">
+            <li>"Count the number of ways…" or "how many distinct…"</li>
+            <li>"Find the min/max cost/length/value" over a sequence of choices</li>
+            <li>"Is it possible to reach / partition / make…"</li>
+            <li>Your brute-force recursion re-computes the same arguments (overlapping subproblems)</li>
+            <li>A greedy attempt has an obvious counterexample</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4 class="mini" style="margin-top:0;">The two required properties</h4>
+          <p class="prose"><strong>Optimal substructure:</strong> the best answer is built from best answers to subproblems.</p>
+          <p class="prose"><strong>Overlapping subproblems:</strong> the same subproblem recurs many times (otherwise plain divide-and-conquer is enough).</p>
+          <p class="prose">If both hold, memoize. If only optimal substructure holds and subproblems don't repeat, it's divide-and-conquer, not DP.</p>
+        </div>
+      </div>
+      <div id="recognize-note"></div>
+    </section>
+
+    <!-- STICK -->
+    <section class="section" id="stick">
+      <span class="section-kicker">Make it stick</span>
+      <h2>How to stop DP from fading</h2>
+      <div class="card-grid grid-2">
+        <div class="card"><h3>Always write the state in English first</h3><p>Before any code: "dp[i] means ___." If you can't finish that sentence, you don't understand the problem yet — and no formula will save you.</p></div>
+        <div class="card"><h3>Derive; never memorize the recurrence</h3><p>Start from brute-force recursion every time (steps 1→3). The recurrence <em>falls out</em> of the choices. Memorized recurrences are exactly what you forget.</p></div>
+        <div class="card"><h3>Fill a tiny table by hand</h3><p>If you can't manually fill a 3×3 or length-4 table, you don't understand the transition. Do it on paper first; the code is a transcription.</p></div>
+        <div class="card"><h3>Build families, not one-offs</h3><p>Fibonacci → Climbing Stairs → House Robber → Decode Ways. Grid paths → Min Path → Obstacles. Seeing the shared skeleton is what makes new DP problems feel familiar.</p></div>
+      </div>
+      <div id="stick-note"></div>
+      <div class="card-grid grid-3" style="margin-top:26px;">
+        <a class="navcard" href="algorithmic-thinking.html"><span class="nc-ico">🧠</span><b>Algorithmic Thinking</b><span>The general method behind this page.</span><span class="nc-more">Open →</span></a>
+        <a class="navcard" href="dsa-patterns.html"><span class="nc-ico">🧩</span><b>Pattern Library</b><span>The other 13 patterns.</span><span class="nc-more">Open →</span></a>
+        <a class="navcard" href="https://neetcode.io/roadmap" target="_blank" rel="noopener"><span class="nc-ico">▶️</span><b>NeetCode DP videos</b><span>Free walkthroughs when you're truly stuck.</span><span class="nc-more">Open ↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/data/dp.js"></script>
+  <script src="../js/core.js"></script>
+  <script>
+    window.renderPage = function (H) {
+      document.getElementById("model-note").innerHTML = H.callout("click",
+        "Say this until you believe it:",
+        "\"DP is not inventing magic — it's naming a repeated subquestion and making future-me reuse the answer.\" Every DP problem is a recursion you got tired of recomputing.");
+
+      // Recipe checklist
+      var recipe = [
+        ["Define the state in plain English", "Write \"dp[…] = the answer to the question ___.\" Nail down exactly which variables the answer depends on. This is 80% of the work."],
+        ["Write the transition (the choices)", "From a state, what legal moves exist, and how do their sub-answers combine? Usually take/skip, split at k, extend/end, or match/mismatch."],
+        ["Set the base cases", "The smallest states with known answers — empty string, index past the end, capacity 0. These stop the recursion."],
+        ["Decide the computation order", "Top-down (memoized recursion) mirrors your brute force and is easiest to derive. Bottom-up needs an order where every dependency is ready before you use it."],
+        ["Extract the answer", "Which state holds the final answer? dp[0], dp[n], dp[m][n], or a max over all states? State it explicitly — it's a common source of off-by-one bugs."]
+      ];
+      document.getElementById("recipeList").innerHTML = recipe.map(function (p, i) {
+        return '<div class="track-item"><input type="checkbox" id="dp-recipe-' + i + '" data-key="dp-recipe-' + i + '"><label for="dp-recipe-' + i + '"><strong>' + (i + 1) + '. ' + p[0] + ':</strong> ' + p[1] + '</label></div>';
+      }).join("");
+      document.getElementById("recipe-note").innerHTML = H.callout("tip",
+        "Which direction should you start with?",
+        "Start <strong>top-down (memoization)</strong>. It's just your brute-force recursion plus a cache, so the recurrence is easiest to discover. Convert to bottom-up only when you need the speed or want to optimize space.");
+
+      document.getElementById("worked-insight").innerHTML = H.callout("click",
+        "The move that turns recursion into DP:",
+        "Notice that <code class='inline'>best(i)</code> is called with the same <code class='inline'>i</code> over and over. \"Same arguments, recomputed\" = overlapping subproblems = memoize it. That observation is the entire leap.");
+
+      document.getElementById("worked-note").innerHTML = H.callout("proof",
+        "What just happened:",
+        "You went brute force → spotted overlap → added a cache (top-down DP) → rewrote as a table (bottom-up) → shrank the memory. You will run this exact ladder on every DP problem. The recurrence was never memorized — it was <em>derived</em> from the choices.");
+
+      document.getElementById("grid-note").innerHTML = H.callout("stick",
+        "The pattern to feel:",
+        "1D used one index and looked back 1–2 cells; 2D uses two indices and looks back at the cells you could have come from. Same recipe, more dimensions. If you can articulate \"what can I arrive from?\", the transition is done.");
+
+      document.getElementById("recognize-note").innerHTML = H.callout("warn",
+        "Greedy vs DP — the tell:",
+        "If a locally-best choice can be proven globally optimal, it's greedy (fast). If a choice's value depends on the answers to future subproblems, it's DP. When unsure, try to break greedy with a small counterexample — if you can, it's DP.");
+
+      document.getElementById("stick-note").innerHTML = H.callout("proof",
+        "You've got DP when:",
+        "you can take an unseen easy/medium DP problem and, out loud, define the state, state the transition from the choices, and name the base case — even if the final code takes a few tries. That's the interview-grade skill.");
+
+      // Families selector
+      var fams = window.DP_FAMILIES;
+      var cur = fams[0].id;
+      function renderFamList() {
+        document.getElementById("famList").innerHTML = fams.map(function (f) {
+          return '<button class="sel-btn ' + (f.id === cur ? "active" : "") + '" data-fam="' + f.id + '"><b>' + f.title + '</b><small>' + f.recognize.slice(0, 72) + '…</small></button>';
+        }).join("");
+        document.querySelectorAll("[data-fam]").forEach(function (b) {
+          b.addEventListener("click", function () { cur = b.dataset.fam; renderFamList(); renderFamDetail(); });
+        });
+      }
+      function renderFamDetail() {
+        var f = fams.find(function (x) { return x.id === cur; });
+        var ex = '<div class="tag-row">' + f.examples.map(function (d) {
+          return '<a class="pill p" href="' + d.u + '" target="_blank" rel="noopener" style="text-transform:none;letter-spacing:0;">' + H.esc(d.n) + ' ↗</a>';
+        }).join("") + "</div>";
+        document.getElementById("famDetail").innerHTML =
+          '<span class="kicker">DP family</span><h3>' + f.title + '</h3>' +
+          H.callout("tip", "Recognize it when:", f.recognize) +
+          '<h4 class="mini">State (the question)</h4><p class="prose"><code class="inline">' + H.esc(f.state) + '</code></p>' +
+          '<h4 class="mini">Recurrence shape</h4><p class="prose">' + f.recurrence + '</p>' +
+          H.callout("stick", "Key tip:", f.tip) +
+          '<h4 class="mini">Canonical problems</h4>' + ex +
+          '<div style="margin-top:14px;">' + H.track("dpfam-" + f.id, "I can define the state and transition for this family unprompted") + '</div>';
+        window.PREP.initProgress();
+      }
+      renderFamList(); renderFamDetail();
+    };
+  </script>
+</body>
+</html>

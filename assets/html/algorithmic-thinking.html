@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algorithmic Thinking — MAANG Prep Wiki</title>
+  <meta name="description" content="The trainable meta-skill: a three-phase method, a universal problem-solving protocol, the brute-force-to-optimal ladder, recognition cues, and the retention loop that stops you forgetting.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>(function(){try{var t=localStorage.getItem('prepTheme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body data-page="algo">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" class="page">
+    <p class="crumbs"><a href="../../index.html">Home</a> → Algorithmic Thinking</p>
+    <header class="page-head">
+      <span class="kicker">The meta-skill · start here</span>
+      <h1>Algorithmic thinking is trainable — not a talent you were born without</h1>
+      <p class="lede">
+        You told me two things: you forget what you learn (Two Sum vanished in months), and you feel bad at
+        "thinking algorithmically," especially DP. Both are <strong>process problems, not IQ problems</strong>.
+        This page gives you the exact process — a method to build intuition, a protocol to run on any unseen
+        problem, and a system that makes knowledge refuse to fade.
+      </p>
+      <div class="jump">
+        <a href="#reframe">The reframe</a>
+        <a href="#forget">Why you forget</a>
+        <a href="#threephase">3-phase method</a>
+        <a href="#protocol">Problem protocol</a>
+        <a href="#ladder">Brute → optimal</a>
+        <a href="#cues">Recognition cues</a>
+        <a href="#bigo">Complexity intuition</a>
+        <a href="#practice">How to practice</a>
+        <a href="#traps">Thinking traps</a>
+      </div>
+    </header>
+
+    <!-- REFRAME -->
+    <section class="section" id="reframe">
+      <span class="section-kicker">Mindset</span>
+      <h2>What "good at algorithms" actually means</h2>
+      <p class="sub">People who look fast aren't inventing brilliance on the spot. They're doing two unglamorous things very well.</p>
+      <div class="card-grid grid-2">
+        <div class="card"><h3>They recognize structure</h3><p>They've internalized ~14 patterns and can spot which one a problem is wearing as a costume. "Sorted input" pings two-pointers. "Best contiguous" pings sliding window. This is <em>trained recognition</em>, not genius.</p></div>
+        <div class="card"><h3>They reason from properties</h3><p>When no pattern fits, they ask "what property of the input can I exploit?" and derive from first principles. They can explain <em>why</em> a solution is correct — which is exactly why they remember it.</p></div>
+      </div>
+      <div id="reframe-note"></div>
+    </section>
+
+    <!-- WHY YOU FORGET -->
+    <section class="section" id="forget">
+      <span class="section-kicker">Your #1 problem, named</span>
+      <h2>Why you forgot Two Sum (and the fix)</h2>
+      <p class="sub">This is the most important section on the page. Fix this and everything else compounds.</p>
+      <div class="card-grid grid-2">
+        <div class="card">
+          <h3>The diagnosis</h3>
+          <p>You "learned" Two Sum by <strong>reading a solution and understanding it</strong>. Understanding-in-the-moment feels like learning but decays fast: per the Ebbinghaus forgetting curve you lose ~50% within an hour, ~70% within a day, ~80% within a month <em>unless you actively review</em>.</p>
+          <p>Worse: you probably learned the <em>answer</em> ("use a hash map") not the <em>reason</em> ("the only useful fact from the past is whether the complement appeared"). Answers fade; reasons transfer.</p>
+        </div>
+        <div class="card">
+          <h3>The fix (do this on everything)</h3>
+          <ul class="clean">
+            <li><strong>Re-derive, don't re-read.</strong> Close the solution, blank page, rebuild it while saying why each step is correct.</li>
+            <li><strong>Store reasons, not code.</strong> Your note is "complement trick: map remembers the one value a future element needs," not 6 lines of Python.</li>
+            <li><strong>Space the review.</strong> Solve today → re-solve at +1 day, +7 days, +30 days. If you peek, the clock resets.</li>
+            <li><strong>Log the miss.</strong> One line: the trigger you failed to notice. Re-read weekly.</li>
+          </ul>
+        </div>
+      </div>
+      <div id="forget-callout"></div>
+    </section>
+
+    <!-- THREE PHASE -->
+    <section class="section" id="threephase">
+      <span class="section-kicker">The method</span>
+      <h2>The three-phase method, applied to every pattern</h2>
+      <p class="sub">Most people only do phase 3 (grind problems) and wonder why nothing transfers. Do all three, in order, for each pattern.</p>
+      <div class="card-grid grid-3">
+        <div class="card accent-top"><span class="pill p">Phase 1</span><h3 style="margin-top:10px;">Understand the mechanism</h3><p>Why does this pattern produce a correct result? What property of the input makes it work, and what would break it? Example: a monotonic stack maintains a decreasing-sequence invariant, so every popped element has just found its "next greater" — <em>that</em> is why it's O(n).</p></div>
+        <div class="card accent-top"><span class="pill p">Phase 2</span><h3 style="margin-top:10px;">Learn the trigger</h3><p>Explicitly train the link from a problem's constraints to the pattern. Make a personal cue sheet (see below). When you read "contiguous subarray with a condition," your hand should already be reaching for sliding window.</p></div>
+        <div class="card accent-top"><span class="pill p">Phase 3</span><h3 style="margin-top:10px;">Apply under pressure</h3><p>Timed, verbalized, no hints. Recognizing the pattern <em>and</em> building the solution takes longer than you expect, so rehearse both. Then blank-page the template from memory to lock it in.</p></div>
+      </div>
+      <div id="threephase-note"></div>
+    </section>
+
+    <!-- PROTOCOL -->
+    <section class="section" id="protocol">
+      <span class="section-kicker">Run this every time</span>
+      <h2>The universal problem-solving protocol</h2>
+      <p class="sub">When you freeze on an unseen problem, it's usually because you have no procedure — so anxiety picks the next move. This is the procedure. It doubles as the narration interviewers score you on. Check each step off as you internalize it.</p>
+      <div id="protocolList"></div>
+      <div id="protocol-note"></div>
+    </section>
+
+    <!-- LADDER -->
+    <section class="section" id="ladder">
+      <span class="section-kicker">The core move</span>
+      <h2>From brute force to optimal: the optimization ladder</h2>
+      <p class="sub">"Thinking algorithmically" is mostly this: start with the obvious brute force, then ask a fixed set of questions to improve it. You're not inventing — you're applying known upgrades. Always get a brute force first; it anchors everything.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ask yourself…</th><th>The upgrade</th><th>Turns…</th></tr></thead>
+          <tbody id="ladderBody"></tbody>
+        </table>
+      </div>
+      <div id="ladder-note"></div>
+    </section>
+
+    <!-- CUES -->
+    <section class="section" id="cues">
+      <span class="section-kicker">Trigger training</span>
+      <h2>Recognition cues: constraint → likely technique</h2>
+      <p class="sub">This is your phase-2 cheat sheet. These are strong hints, not laws — but they're right often enough to be the first thing you check. Memorize the ones you keep missing.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>When you see…</th><th>Reach first for…</th><th>Because</th></tr></thead>
+          <tbody id="cueBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BIG O -->
+    <section class="section" id="bigo">
+      <span class="section-kicker">Numeric intuition</span>
+      <h2>Complexity intuition (and what the input size tells you)</h2>
+      <p class="sub">The constraint <code class="inline">n ≤ ?</code> is a hint about the intended complexity. Read it before you start — it narrows the solution space fast.</p>
+      <div class="card-grid grid-2">
+        <div class="card">
+          <h4 class="mini" style="margin-top:0;">Input size → target complexity</h4>
+          <div class="table-wrap" style="box-shadow:none;">
+            <table>
+              <thead><tr><th>n up to</th><th>Feasible</th></tr></thead>
+              <tbody id="nBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h4 class="mini" style="margin-top:0;">The costs you must know cold</h4>
+          <ul class="clean">
+            <li>Hash map insert/lookup — <code class="inline">O(1)</code> expected</li>
+            <li>Sort — <code class="inline">O(n log n)</code></li>
+            <li>Binary search — <code class="inline">O(log n)</code></li>
+            <li>Heap push/pop — <code class="inline">O(log n)</code>; build heap <code class="inline">O(n)</code></li>
+            <li>BFS/DFS on a graph — <code class="inline">O(V + E)</code></li>
+            <li>DP — usually <code class="inline">O(states × transitions)</code></li>
+            <li>Python gotchas: <code class="inline">list.insert(0,x)</code> and <code class="inline">x in list</code> are <code class="inline">O(n)</code>; use <code class="inline">deque</code> and <code class="inline">set</code></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICE -->
+    <section class="section" id="practice">
+      <span class="section-kicker">Make it transfer</span>
+      <h2>How to practice so it actually transfers</h2>
+      <div class="card-grid grid-2">
+        <div class="card"><h3>Pattern-first, not problem-first</h3><p>Pick a pattern, learn the mechanism, solve 8–12 problems that share its trigger, then blank-page the template. You're building recognition, not a solution catalogue.</p></div>
+        <div class="card"><h3>Interleave</h3><p>After the initial block, mix patterns in a session. It feels worse and scores better — it forces you to <em>identify</em> the pattern, which is the real interview task.</p></div>
+        <div class="card"><h3>The 5-minute rule</h3><p>Before watching any solution, struggle for 20–30 minutes. Then, when you do look, only read enough to unblock — never the whole thing. Struggle is where intuition is minted.</p></div>
+        <div class="card"><h3>Verbalize + time</h3><p>From phase 2, narrate every decision on a plain editor, timed. A silent correct solution is a yellow flag in real loops; practice the actual skill being graded.</p></div>
+      </div>
+      <div id="practice-note"></div>
+    </section>
+
+    <!-- TRAPS -->
+    <section class="section" id="traps">
+      <span class="section-kicker">Avoid these</span>
+      <h2>Thinking traps that keep you stuck</h2>
+      <div class="acc" id="trapsAcc"></div>
+      <div class="card-grid grid-3" style="margin-top:26px;">
+        <a class="navcard" href="dsa-patterns.html"><span class="nc-ico">🧩</span><b>Apply it: Pattern Library</b><span>Take the method into the 14 patterns.</span><span class="nc-more">Open →</span></a>
+        <a class="navcard" href="dynamic-programming.html"><span class="nc-ico">⚡</span><b>The DP page</b><span>The pattern you said you can't understand — made to click.</span><span class="nc-more">Open →</span></a>
+        <a class="navcard" href="../../index.html#retention"><span class="nc-ico">🧲</span><b>Retention OS</b><span>The full make-it-stick loop.</span><span class="nc-more">Open →</span></a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/core.js"></script>
+  <script>
+    window.renderPage = function (H) {
+      document.getElementById("reframe-note").innerHTML = H.callout("click",
+        "The good news:", "Both of those skills are <strong>trained, not innate</strong>. Recognition comes from deliberate pattern practice; reasoning-from-properties comes from always asking \"why is this correct?\" You already reason like this at work — this page just points it at algorithms.");
+
+      document.getElementById("forget-callout").innerHTML = H.callout("stick",
+        "The test for whether you actually know something:",
+        "Close everything and explain it to an imaginary junior engineer in plain English. If you say \"basically\" or \"you just kind of…,\" you've found the exact gap. Real understanding survives being spoken aloud without notes.");
+
+      document.getElementById("threephase-note").innerHTML = H.callout("warn",
+        "The most common mistake:", "Jumping straight to phase 3 and grinding hundreds of problems. Without phase 1 you memorize answers that fade; without phase 2 you can't recognize the pattern in a new disguise. Volume without mechanism is why 500 problems can leave you unable to solve a fresh medium.");
+
+      // Protocol as a trackable checklist
+      var protocol = [
+        ["Clarify", "Restate the problem. Nail down input types, output, constraints, and edge cases (empty, one element, duplicates, negatives, huge n). Ask for 1–2 examples."],
+        ["Brute force first", "State the naive solution and its complexity out loud — even if it's O(n²) or exponential. It anchors the conversation and often reveals the redundancy to remove."],
+        ["Find the exploitable property", "Is it sorted? Contiguous? A graph in disguise? Overlapping subproblems? Monotonic feasibility? A repeated computation? This question is the whole game."],
+        ["Choose invariant + data structure", "Name the pattern and the invariant you'll maintain. \"I'll keep a window that's always valid,\" \"a map of complements,\" \"a heap of the best K.\""],
+        ["Walk a tiny example by hand", "Trace your idea on a 3–4 element input before coding. If you can't fill it in manually, you don't understand your own approach yet."],
+        ["Code in small pieces", "Write the skeleton, then fill it. Use clear names. Handle the edge cases you listed in step 1."],
+        ["Test and state complexity", "Dry-run an example and an edge case. State time and space, and whether it's optimal or where the remaining slack is."]
+      ];
+      document.getElementById("protocolList").innerHTML = protocol.map(function (p, i) {
+        return '<div class="track-item"><input type="checkbox" id="proto-' + i + '" data-key="proto-' + i + '"><label for="proto-' + i + '"><strong>' + (i + 1) + '. ' + p[0] + ':</strong> ' + p[1] + '</label></div>';
+      }).join("");
+      document.getElementById("protocol-note").innerHTML = H.callout("tip",
+        "Drill idea:", "For 20 problems, record <em>only the first five minutes</em> of your reasoning — steps 1–4. Review whether you found the right property before coding. That's the highest-leverage thing to practice, and almost nobody does it.");
+
+      // Ladder
+      var ladder = [
+        ["\"Am I re-searching things I've already seen?\"", "Add memory — a hash map or set", "O(n²) scan → O(n) with O(1) lookups (Two Sum)"],
+        ["\"Would order help me prune?\"", "Sort, then two pointers / greedy", "O(n²) pair search → O(n log n) or O(n)"],
+        ["\"Am I recomputing overlapping ranges?\"", "Prefix sums / precomputation", "Repeated range work → O(1) per query"],
+        ["\"Is feasibility monotonic in the answer?\"", "Binary search on the answer space", "Linear/greedy guesswork → O(n log(range))"],
+        ["\"Do subproblems repeat?\"", "Memoize → dynamic programming", "Exponential recursion → O(states × transitions)"],
+        ["\"Do I only ever need the extreme element?\"", "Heap / priority queue", "Re-sorting each step → O(log n) per op"],
+        ["\"Can I split into independent halves?\"", "Divide & conquer", "O(n²) → O(n log n) (merge/quick, closest pair)"],
+        ["\"Is local-best provably global-best?\"", "Greedy (verify with a counterexample!)", "DP-sized search → O(n log n) or O(n)"]
+      ];
+      document.getElementById("ladderBody").innerHTML = ladder.map(function (r) {
+        return "<tr><td>" + r[0] + "</td><td><strong>" + r[1] + "</strong></td><td>" + r[2] + "</td></tr>";
+      }).join("");
+      document.getElementById("ladder-note").innerHTML = H.callout("click",
+        "This is the answer to \"I don't know how to improve my solution\":",
+        "You don't need inspiration — you need to run down this list. Nine times out of ten the optimal solution is one of these upgrades applied to your brute force. Interviewers <em>want</em> to see you start naive and climb.");
+
+      // Cues
+      var cues = [
+        ["Sorted array / \"can sort\"", "Two pointers, binary search", "sorted order gives a monotonic guarantee to exploit"],
+        ["Contiguous subarray/substring + a condition", "Sliding window", "removing from the left can restore validity"],
+        ["\"Top / Kth / K largest\"", "Heap of size K", "you need the extreme repeatedly, not full sorting"],
+        ["\"Next greater / previous smaller / span\"", "Monotonic stack", "the stack holds elements still waiting for their answer"],
+        ["\"Min/max value that still works\"", "Binary search on the answer", "feasibility is monotonic in the candidate"],
+        ["\"All ways / generate every…\"", "Backtracking", "you're enumerating a decision tree with undo"],
+        ["Prerequisites / ordering / dependencies", "Topological sort (DAG)", "you need a valid linear order, and it detects cycles"],
+        ["Connectivity / \"same group\" as edges arrive", "Union-Find", "dynamic connectivity with near-O(1) merges"],
+        ["Shortest path, unweighted", "BFS", "it expands in distance layers"],
+        ["Shortest path, non-negative weights", "Dijkstra (min-heap)", "greedily settle the closest unfinished node"],
+        ["\"Overlapping subproblems\" / choices repeat", "Dynamic programming", "cache answers to repeated states"],
+        ["Ranges [start, end]", "Sort by start/end, sweep", "overlaps become adjacent after sorting"],
+        ["Prefix/word lookups over many strings", "Trie", "shared prefixes are stored once"],
+        ["n ≤ ~20", "Bitmask / exponential DP", "2ⁿ is tractable at that size"]
+      ];
+      document.getElementById("cueBody").innerHTML = cues.map(function (r) {
+        return "<tr><td><strong>" + r[0] + "</strong></td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>";
+      }).join("");
+
+      // n table
+      var ns = [
+        ["≤ 12", "O(n!) — permutations"],
+        ["≤ 20", "O(2ⁿ) — subsets / bitmask DP"],
+        ["≤ 500", "O(n³)"],
+        ["≤ 5,000", "O(n²)"],
+        ["≤ 10⁶", "O(n log n) or O(n)"],
+        ["> 10⁷ or huge", "O(log n) or O(1) — likely math/binary search"]
+      ];
+      document.getElementById("nBody").innerHTML = ns.map(function (r) {
+        return "<tr><td><code>" + r[0] + "</code></td><td>" + r[1] + "</td></tr>";
+      }).join("");
+
+      document.getElementById("practice-note").innerHTML = H.callout("proof",
+        "You're ready to move past a pattern when:",
+        "you can (1) blank-page the template from memory, (2) explain aloud why it's correct, and (3) recognize it in a problem that doesn't name it. Anything less is recognition without retention — the thing that fades.");
+
+      // Traps
+      document.getElementById("trapsAcc").innerHTML = H.accordion([
+        { q: "Grinding count instead of retention", a: "<p>500 problems solved once beats nobody; 250 problems re-solved on a schedule beats them. Volume feels like progress and hides that your triggers are weak. Track re-solves, not just first solves.</p>" },
+        { q: "Jumping to code before finding the property", a: "<p>If you start typing before you can name the invariant, you'll write a brute force and get stuck optimizing under pressure. Spend the first five minutes on steps 1–4 of the protocol. Always.</p>" },
+        { q: "Reading solutions too early", a: "<p>Peeking after 5 minutes trains your brain to wait for rescue. Struggle 20–30 minutes; when you look, read only enough to unblock, then close it and finish yourself.</p>" },
+        { q: "Memorizing answers, not reasons", a: "<p>\"Use a hash map\" is an answer. \"The only useful fact from the past is whether the complement appeared\" is a reason. Reasons transfer to unseen problems; answers evaporate.</p>" },
+        { q: "Comfortable practice", a: "<p>Untimed, silent, with autocomplete is false confidence. Simulate the real thing: timed, verbalized, plain editor (and a whiteboard for Google-style rounds).</p>" },
+        { q: "Treating DP as memorization", a: "<p>DP feels impossible when you hunt for formulas. It clicks when you define state as a <em>question whose answer you reuse</em>. That's a whole page — go there next.</p>" }
+      ]);
+    };
+  </script>
+</body>
+</html>

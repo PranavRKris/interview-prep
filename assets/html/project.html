@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Standout Project — MAANG Prep Wiki</title>
+  <meta name="description" content="One deep, benchmarked, chaos-tested, documented distributed system beats five tutorials. Six credible 2026 showpiece projects, what makes a project outstanding vs generic, milestones by phase, and an honest open-source strategy for L5.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>(function(){try{var t=localStorage.getItem('prepTheme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body data-page="project">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" class="page">
+    <p class="crumbs"><a href="../../index.html">Home</a> → The Standout Project</p>
+    <header class="page-head">
+      <span class="kicker">Signal · one deep artifact beats five tutorials</span>
+      <h1>The Standout Project</h1>
+      <p class="lede">
+        Recruiters and interviewers remember <em>one</em> credible, production-grade artifact — so build one
+        deep, benchmarked, chaos-tested, and documented distributed system rather than a pile of tutorials.
+        Judge a project by the <strong>hardness of the distributed problem</strong>, not by whether it has a UI.
+        A React + REST + Postgres CRUD app won't differentiate you for L5; the coordination, consistency,
+        fault-tolerance, and scale underneath are the signal.
+      </p>
+      <div class="jump">
+        <a href="#bar">Generic vs outstanding</a>
+        <a href="#outstanding">What makes it land</a>
+        <a href="#options">Choose your showpiece</a>
+        <a href="#milestones">Milestones</a>
+        <a href="#guardrails">Guardrails</a>
+        <a href="#oss">Open source</a>
+      </div>
+    </header>
+
+    <section class="section" id="bar" style="margin-top:8px;">
+      <span class="section-kicker">The bar</span>
+      <h2>Generic vs outstanding</h2>
+      <p class="sub">Same repo, two different impressions. The difference is whether you treated it like a
+        production system you can <em>defend</em> — or a demo you can only describe.</p>
+      <div class="card-grid grid-2">
+        <div class="card accent-top" style="border-top-color:var(--danger);">
+          <h3>Generic — "I built X"</h3>
+          <p>A CRUD app or a tutorial clone. Happy-path only; no numbers, no failure story, no tests worth
+            mentioning. Proves you can follow a guide.</p>
+          <ul class="clean" style="margin-top:10px;">
+            <li>React + REST + Postgres — full-stack ability you already have.</li>
+            <li>"Build your own Redis" clone — shows you can follow a tutorial.</li>
+            <li>Another distributed KV store as the <em>headline</em> — reads as a course project.</li>
+            <li>Five half-finished demos-in-a-trenchcoat.</li>
+          </ul>
+        </div>
+        <div class="card accent-top">
+          <h3>Outstanding — "here's how it behaves under load and failure"</h3>
+          <p>A genuinely hard distributed core, run like production: benchmarked, chaos-tested, observable,
+            tested, and written up. You can defend every tradeoff.</p>
+          <ul class="clean" style="margin-top:10px;">
+            <li>Solves a <strong>current, real 2026 problem</strong> where the hard parts are yours.</li>
+            <li>Has numbers: latency, throughput, uptime, cost.</li>
+            <li>Survives injected failure and recovers on its own.</li>
+            <li>Doubles as your reverse-system-design subject and behavioral story bank.</li>
+          </ul>
+        </div>
+      </div>
+      <div id="barNote"></div>
+    </section>
+
+    <section class="section" id="outstanding">
+      <span class="section-kicker">The differentiators</span>
+      <h2>What makes it outstanding</h2>
+      <p class="sub">The recurring theme from senior engineers: outstanding means you can explain the <em>why</em>
+        and the tradeoffs. Six things separate a portfolio piece from a demo — treat them as a checklist and
+        tick each one off on your project.</p>
+      <div id="checklist"></div>
+    </section>
+
+    <section class="section" id="options">
+      <span class="section-kicker">Six credible showpieces</span>
+      <h2>Choose your showpiece</h2>
+      <p class="sub">Each is grounded in a 2026 pain point and weighted toward your targets. Open one to see
+        who it impresses, why it matters, the genuinely hard distributed parts, the deliverables that make it
+        land, and a realistic scope — then commit to one.</p>
+      <div class="selector">
+        <div class="sel-list" id="projectList" role="tablist" aria-label="Showpiece projects"></div>
+        <article class="sel-detail" id="projectDetail" aria-live="polite"></article>
+      </div>
+      <div id="showpieceNote"></div>
+    </section>
+
+    <section class="section" id="milestones">
+      <span class="section-kicker">The build path</span>
+      <h2>Milestones mapped to phases</h2>
+      <p class="sub">Whichever showpiece you pick, the shape of the build is the same: get a correct core, then
+        productionize, operate, harden, and document it. The phases map to the 9-month roadmap (P1–P3).</p>
+      <div class="timeline" id="milestones-timeline"></div>
+    </section>
+
+    <section class="section" id="guardrails">
+      <span class="section-kicker">Scope discipline</span>
+      <h2>Guardrails</h2>
+      <p class="sub">Breadth over depth is the single most common way this project fails. Hold the line.</p>
+      <div id="guardrailNote"></div>
+    </section>
+
+    <section class="section" id="oss">
+      <span class="section-kicker">Optional, opportunistic</span>
+      <h2>Open source</h2>
+      <p class="sub">A resume/credibility signal and a talking point — not a substitute for passing rounds.
+        Do it if it grows naturally out of your project; don't let it displace DSA or system design.</p>
+      <div id="ossBody"></div>
+    </section>
+
+    <section class="section" id="resources">
+      <span class="section-kicker">Resources</span>
+      <h2>Where to learn the hard parts</h2>
+      <p class="sub">The best on-ramps for the distributed-systems depth these projects need.</p>
+      <div class="card-grid grid-4">
+        <a class="navcard" href="https://pdos.csail.mit.edu/6.824/" target="_blank" rel="noopener">
+          <span class="nc-ico">🎓</span><b>MIT 6.5840</b>
+          <span>The distributed-systems labs: MapReduce → Raft → fault-tolerant → sharded KV. Free lectures + papers.</span>
+          <span class="nc-more">Open ↗</span>
+        </a>
+        <a class="navcard" href="https://codecrafters.io/" target="_blank" rel="noopener">
+          <span class="nc-ico">🛠️</span><b>CodeCrafters</b>
+          <span>Build-your-own Redis / Kafka / SQLite / Git, tested against real specs in a container.</span>
+          <span class="nc-more">Open ↗</span>
+        </a>
+        <a class="navcard" href="https://temporal.io/" target="_blank" rel="noopener">
+          <span class="nc-ico">⏱️</span><b>Temporal</b>
+          <span>The durable-execution reference — study it before building a workflow engine of your own.</span>
+          <span class="nc-more">Open ↗</span>
+        </a>
+        <a class="navcard" href="https://book.kubebuilder.io/" target="_blank" rel="noopener">
+          <span class="nc-ico">☸️</span><b>kubebuilder</b>
+          <span>The book for building Kubernetes operators and controllers in Go.</span>
+          <span class="nc-more">Open ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="section-kicker">Where next</span>
+      <h2>Keep going</h2>
+      <div class="card-grid grid-3">
+        <a class="navcard" href="distributed-systems.html"><span class="nc-ico">🌐</span><b>Distributed Systems</b><span>Raft, replication, and consistency — the theory your showpiece proves you own.</span><span class="nc-more">Open →</span></a>
+        <a class="navcard" href="kubernetes-cloud.html"><span class="nc-ico">☸️</span><b>Kubernetes &amp; Cloud</b><span>Operators, EKS/GKE, and Terraform — the deploy path for the project.</span><span class="nc-more">Open →</span></a>
+        <a class="navcard" href="behavioral.html"><span class="nc-ico">🗣️</span><b>Behavioral &amp; Scope</b><span>Turn the build into quantified, senior-scope stories you can defend.</span><span class="nc-more">Open →</span></a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/data/projects.js"></script>
+  <script src="../js/core.js"></script>
+  <script>
+    window.renderPage = function (H) {
+      var projects = window.PROJECTS;
+      var current = projects[0].id;
+
+      // --- The bar: the thesis ---
+      document.getElementById("barNote").innerHTML = H.callout("click",
+        "The signal isn't the UI — it's the hardness underneath.",
+        "A dashboard is fine when it's a thin skin over a genuinely hard backend; the UI isn't the signal, the coordination, consistency, fault-tolerance, and scale beneath it are. Clones prove you can follow a tutorial. Solving a current, real problem where the hard parts are <em>yours</em> is what moves leveling.");
+
+      // --- What makes it outstanding: the checklist ---
+      var diffs = [
+        ["pj-bench", "<strong>Benchmarks &amp; scale demonstration</strong> — you load-tested it and can show it holds under load, not merely that it runs."],
+        ["pj-chaos", "<strong>Failure handling actually demonstrated</strong> — inject pod kills, network partitions, and disk pressure; show timeouts, jittered exponential backoff, idempotency, circuit breakers, and load-shedding working."],
+        ["pj-observability", "<strong>Observability baked in</strong> — OpenTelemetry traces, golden-signal dashboards, and explicit SLOs / error budgets."],
+        ["pj-testing", "<strong>Testing depth</strong> — integration, contract, and property-based tests, ideally passing a real spec."],
+        ["pj-writeup", "<strong>A thorough write-up</strong> — a clean README, an architecture diagram, and a blog post explaining the design rationale and tradeoffs."],
+        ["pj-impact", "<strong>Quantified impact</strong> — real latency, throughput, and uptime numbers that become the metric on your resume bullet."]
+      ];
+      document.getElementById("checklist").innerHTML = diffs.map(function (d) {
+        return H.track(d[0], d[1]);
+      }).join("");
+
+      // --- Milestones by phase ---
+      var phases = [
+        {
+          num: "01", dates: "Phase 1–2", title: "Core",
+          body: "Get a <strong>correct</strong> engine first — this is the hard part and everything else hangs off it.",
+          items: [
+            "Do the MIT 6.5840 labs (or the equivalent core for your chosen showpiece): consensus / durable state / scheduling logic.",
+            "Prove correctness before you decorate — pass the spec, then move on."
+          ]
+        },
+        {
+          num: "02", dates: "Phase 2", title: "Productionize",
+          body: "Turn the engine into something with a real interface.",
+          items: [
+            "Wrap it in <strong>gRPC + TLS</strong> and ship a client SDK.",
+            "Add a simple storage engine (or embed one) and <strong>structured logging</strong>."
+          ]
+        },
+        {
+          num: "03", dates: "Phase 2–3", title: "Operate",
+          body: "Make it deployable and self-managing.",
+          items: [
+            "Build a <strong>Kubernetes operator</strong> — a CRD to declare it, a controller that reconciles membership, scaling, and failover.",
+            "Deploy on <strong>EKS/GKE via Terraform</strong> with CI/CD (GitHub Actions)."
+          ]
+        },
+        {
+          num: "04", dates: "Phase 3", title: "Observe &amp; harden",
+          body: "Prove it behaves under load and failure — this is where the signal lives.",
+          items: [
+            "<strong>Prometheus + Grafana</strong> golden-signal dashboards.",
+            "<strong>Load test</strong> with k6 / locust and publish the benchmark.",
+            "<strong>Chaos test</strong> — kill nodes, partition the network — and document the recovery behavior."
+          ]
+        },
+        {
+          num: "05", dates: "Phase 3", title: "Document",
+          body: "The highest-leverage single artifact for both credibility and your own retention.",
+          items: [
+            "Write a <strong>design doc + blog post</strong>: requirements, architecture, the tradeoffs you made, what breaks first under load, and what you'd do differently."
+          ]
+        }
+      ];
+      document.getElementById("milestones-timeline").innerHTML = phases.map(function (p) {
+        return '<div class="phase-card">' +
+          '<div class="ph-top"><span class="ph-num">' + p.num + '</span>' +
+          '<span class="ph-dates">' + p.dates + '</span></div>' +
+          '<h3>' + p.title + '</h3>' +
+          '<p>' + p.body + '</p>' + H.list(p.items) +
+          '</div>';
+      }).join("");
+
+      // --- Guardrails ---
+      document.getElementById("guardrailNote").innerHTML =
+        H.callout("warn", "Scope to depth, not features.",
+          "One correct, well-tested, well-documented distributed system beats five half-built demos. Breadth over depth on the project is a top failure mode — resist adding features and go deep on the one hard subsystem.") +
+        H.list([
+          "<strong>Depth beats features.</strong> Cut breadth; invest every hour in the hard distributed core.",
+          "<strong>One system, done right</strong> — correct, tested, documented — outscores a pile of tutorials.",
+          "Keep a <strong>public repo</strong> with a clean README and the design doc; the artifact has to be inspectable, with the GitHub + blog links on your resume."
+        ]);
+
+      // --- Open source ---
+      document.getElementById("ossBody").innerHTML =
+        H.callout("proof", "Honest weight:",
+          "Helpful, not decisive. A strong project plus a solid impact narrative carries you even without open source — treat one merged, substantive contribution as the bonus that pushes you over the line. Some hiring managers open your GitHub and it scores points; others ignore it. It matters most for infra/platform roles, and Google looks favorably on contributions to its own projects.") +
+        '<h4 class="mini">Where to aim</h4>' +
+        H.list([
+          "The <strong>CNCF ecosystem</strong> aligned with your project: controller-runtime, operator SDK, Prometheus, OpenTelemetry, and Kubernetes sub-projects.",
+          "Contribute to a tool you <em>actually use</em> in your project — dogfooding gives you context and credible review stories."
+        ]) +
+        '<h4 class="mini">The ladder</h4>' +
+        H.ol([
+          "<strong>Docs / good-first-issue</strong> — learn the contribution workflow, CI, and review norms. Low risk, real merges.",
+          "<strong>A reproducible bug fix</strong> — pick an issue, fix it, get it reviewed and merged.",
+          "<strong>One non-trivial PR</strong> — a small feature or meaningful fix. This is the goal."
+        ]) +
+        H.callout("tip", "Quality over volume.",
+          "A single meaningful upstream fix beats ten typo PRs — a one-liner can hurt more than help (\"if a hiring manager opened that PR, would they feel something?\"). Put the direct PR URL on your resume.");
+
+      // --- Selector ---
+      function renderList() {
+        document.getElementById("projectList").innerHTML = projects.map(function (p) {
+          return '<button class="sel-btn ' + (p.id === current ? "active" : "") + '" data-proj="' + p.id + '">' +
+            '<b>' + H.esc(p.title) + '</b><small>' + H.esc(p.tag) + '</small></button>';
+        }).join("");
+        document.querySelectorAll("[data-proj]").forEach(function (b) {
+          b.addEventListener("click", function () { current = b.dataset.proj; renderList(); renderDetail(); });
+        });
+      }
+
+      function renderDetail() {
+        var p = projects.find(function (x) { return x.id === current; });
+        document.getElementById("projectDetail").innerHTML =
+          '<div class="tag-row"><span class="pill p" style="text-transform:none;letter-spacing:0;">Signal for · ' + H.esc(p.signalFor) + '</span></div>' +
+          '<span class="kicker">The showpiece</span>' +
+          '<h3>' + H.esc(p.title) + '</h3>' +
+          '<p class="lede" style="font-size:1.02rem;">' + p.value + '</p>' +
+          '<h4 class="mini">The hard distributed parts</h4>' + H.list(p.hardParts) +
+          '<h4 class="mini">Deliverables that make it land</h4>' + H.list(p.deliverables) +
+          H.callout("tip", "Scope:", p.scope) +
+          '<div style="margin-top:16px;">' + H.track("pj-choose-" + p.id, "I chose this as my <strong>showpiece</strong>") + '</div>';
+        window.PREP.initProgress();
+        window.PREP.initCodeCopy();
+      }
+
+      // --- Recommendation ---
+      document.getElementById("showpieceNote").innerHTML = H.callout("tip",
+        "The recommendation:",
+        "Keep the MIT 6.5840 <strong>Raft / KV work as your learning vehicle</strong> — nothing else internalizes consensus and replication as well. But make your portfolio <strong>showpiece</strong> one of the AI-infra options (#1 GPU scheduler, #2 LLM gateway, or #3 durable execution engine) for far better 2026 signal, especially for NVIDIA. \"Another distributed KV store\" reads as a course project; \"a GPU-aware inference autoscaler\" reads as someone who understands what the industry needs now — same underlying skills, far better signal.");
+
+      renderList();
+      renderDetail();
+
+      window.PREP.initCodeCopy();
+      window.PREP.initProgress();
+    };
+  </script>
+</body>
+</html>

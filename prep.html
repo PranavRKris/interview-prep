@@ -3,64 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prep Roadmap Launcher</title>
-  <meta http-equiv="refresh" content="0; url=file:///C:/Users/PranavRamakrishnan/projects/interiew_prep/prep_site/index.html">
+  <title>Open MAANG Prep Wiki</title>
+  <!--
+    ============================================================================
+    PORTABLE LAUNCHER — copy this single file anywhere (Desktop, taskbar, etc.).
+    Double-click it and it opens your prep wiki.
+
+    HOW IT WORKS: it redirects to the wiki's index.html. Two possible targets:
+      1) LOCAL_TARGET  — the index.html on this machine (works offline).
+      2) HOSTED_TARGET — your Vercel / GitHub Pages URL (works from any device).
+
+    IF YOU MOVE THE PROJECT FOLDER or DEPLOY IT, edit the two constants in the
+    <script> below. Everything else is self-contained — no other files needed.
+    ============================================================================
+  -->
   <style>
-    :root {
-      color-scheme: light dark;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #f7f4ed;
-      color: #172126;
-    }
-
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
     body {
-      min-height: 100vh;
-      margin: 0;
-      display: grid;
-      place-items: center;
-      padding: 24px;
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(1000px 500px at 80% -10%, rgba(14,124,107,.18), transparent 60%), #0d1117;
+      color: #e6edf3;
     }
-
     main {
-      max-width: 560px;
-      border: 1px solid #d8d0c0;
-      border-radius: 8px;
-      background: #fffaf1;
-      padding: 28px;
-      box-shadow: 0 20px 70px rgba(23, 33, 38, 0.12);
+      max-width: 560px; width: 100%; border: 1px solid #2a323d; border-radius: 18px;
+      background: #161b22; padding: 32px; box-shadow: 0 26px 64px rgba(0,0,0,.55);
     }
-
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.5rem, 4vw, 2rem);
-      line-height: 1.1;
+    .mark { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+      font-weight: 900; color: #fff; background: linear-gradient(140deg, #0e7c6b, #14a58e); margin-bottom: 18px; }
+    h1 { margin: 0 0 8px; font-size: 1.5rem; letter-spacing: -.02em; }
+    p { margin: 0 0 18px; color: #9fabb8; line-height: 1.6; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    a.btn {
+      display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border-radius: 10px;
+      text-decoration: none; font-weight: 700; font-size: .95rem;
     }
-
-    p {
-      margin: 0 0 18px;
-      color: #4d5a60;
-      line-height: 1.55;
-    }
-
-    a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 0 16px;
-      border-radius: 6px;
-      background: #0f5e52;
-      color: white;
-      text-decoration: none;
-      font-weight: 700;
-    }
+    a.primary { background: #14a58e; color: #04211c; }
+    a.ghost { border: 1px solid #3a4552; color: #e6edf3; }
+    .hint { margin-top: 20px; font-size: .82rem; color: #6c7885; line-height: 1.6; }
+    code { background: #0a0f16; padding: 2px 6px; border-radius: 5px; font-family: ui-monospace, Consolas, monospace; color: #e6edf3; }
   </style>
 </head>
 <body>
   <main>
-    <h1>Opening Your MAANG Prep Roadmap</h1>
-    <p>If the page does not open automatically, use the button below.</p>
-    <a href="file:///C:/Users/PranavRamakrishnan/projects/interiew_prep/prep_site/index.html">Open roadmap</a>
-    <p style="margin-top:16px;font-size:0.9rem;">If you move the whole folder, open <code>prep_site/index.html</code> directly from the moved copy.</p>
+    <div class="mark">L5</div>
+    <h1>Opening your MAANG Prep Wiki…</h1>
+    <p id="status">If it doesn't open automatically in a second, use a button below.</p>
+    <div class="actions">
+      <a class="btn primary" id="localBtn" href="#">Open local copy</a>
+      <a class="btn ghost" id="hostedBtn" href="#" hidden>Open hosted version</a>
+    </div>
+    <p class="hint">
+      Moved the folder or deployed it? Open this file in a text editor and update
+      <code>LOCAL_TARGET</code> / <code>HOSTED_TARGET</code> at the top of the script. This launcher
+      is fully self-contained, so it keeps working no matter where you copy it.
+    </p>
   </main>
+
+  <script>
+    // ==== EDIT THESE TWO LINES IF YOU MOVE OR DEPLOY THE PROJECT ====
+    // Absolute path to index.html on THIS machine (used when opened offline / by double-click):
+    var LOCAL_TARGET  = "file:///C:/Users/PRAMAKRISH/projects/learning/interview-prep/index.html";
+    // Your deployed URL once live (leave "" to disable the hosted button):
+    var HOSTED_TARGET = ""; // e.g. "https://your-project.vercel.app/"
+    // ================================================================
+
+    // Prefer the hosted URL when this launcher is itself served over http(s);
+    // otherwise use the local file path.
+    var servedOverWeb = location.protocol === "http:" || location.protocol === "https:";
+    var primary = (servedOverWeb && HOSTED_TARGET) ? HOSTED_TARGET : LOCAL_TARGET;
+
+    var localBtn = document.getElementById("localBtn");
+    var hostedBtn = document.getElementById("hostedBtn");
+    localBtn.href = LOCAL_TARGET;
+    if (HOSTED_TARGET) { hostedBtn.href = HOSTED_TARGET; hostedBtn.hidden = false; }
+
+    // Auto-redirect.
+    try { window.location.replace(primary); }
+    catch (e) { document.getElementById("status").textContent = "Click a button below to open the wiki."; }
+  </script>
 </body>
 </html>

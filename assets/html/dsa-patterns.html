@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSA Pattern Library — MAANG Prep Wiki</title>
+  <meta name="description" content="Fourteen core DSA patterns taught as mental models: the recognition trigger, why the invariant works, a template, a worked example, common bugs, how to make it stick, and linked drills.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>(function(){try{var t=localStorage.getItem('prepTheme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body data-page="patterns">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" class="page">
+    <p class="crumbs"><a href="../../index.html">Home</a> → DSA Pattern Library</p>
+    <header class="page-head">
+      <span class="kicker">Coding · pattern-first, not problem-first</span>
+      <h1>DSA Pattern Library</h1>
+      <p class="lede">
+        You don't need 500 memorized solutions — you need ~14 patterns you can <em>recognize</em> and <em>re-derive</em>.
+        Each entry below gives the recognition trigger, <strong>why the invariant works</strong> (the part that makes it
+        transfer), a template, a worked example, the bugs that bite everyone, how to make it stick, and drills with links.
+      </p>
+    </header>
+
+    <section class="section" style="margin-top:8px;">
+      <div class="card-grid grid-3">
+        <div class="card accent-top"><h3>1 · Mechanism</h3><p>For each pattern, first understand <em>why</em> it produces a correct answer and what property of the input makes it work. A monotonic stack is O(n) because every element is pushed and popped once — know that, and you own it.</p></div>
+        <div class="card accent-top"><h3>2 · Recognition</h3><p>Then train the trigger: which constraint in a problem signals this pattern? "Sorted" → two pointers/binary search. "Contiguous best" → sliding window. This is the skill ambiguous interviews test.</p></div>
+        <div class="card accent-top"><h3>3 · Under pressure</h3><p>Finally, drill timed and verbalized. Solve 8–12 problems per pattern, then blank-page the template. Recognizing <em>and</em> building takes longer than you think — practice both.</p></div>
+      </div>
+      <div id="howto"></div>
+    </section>
+
+    <section class="section">
+      <span class="section-kicker">The library</span>
+      <h2>Pick a pattern</h2>
+      <p class="sub">Filter by family, then open one. Check it off once you can blank-page the template <em>and</em> explain the invariant aloud.</p>
+      <div class="chips" id="chips" role="tablist" aria-label="Pattern families"></div>
+      <div class="selector">
+        <div class="sel-list" id="patternList" role="tablist" aria-label="Patterns"></div>
+        <article class="sel-detail" id="patternDetail" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="section-kicker">Where next</span>
+      <h2>Keep going</h2>
+      <div class="card-grid grid-3">
+        <a class="navcard" href="algorithmic-thinking.html"><span class="nc-ico">🧠</span><b>Algorithmic Thinking</b><span>The universal method for approaching any unseen problem.</span><span class="nc-more">Open →</span></a>
+        <a class="navcard" href="dynamic-programming.html"><span class="nc-ico">⚡</span><b>Dynamic Programming</b><span>The dedicated deep dive for the hardest pattern family.</span><span class="nc-more">Open →</span></a>
+        <a class="navcard" href="resources.html"><span class="nc-ico">📚</span><b>Resource Hub</b><span>NeetCode 150, Striver A2Z, and the retention tools.</span><span class="nc-more">Open →</span></a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/data/patterns.js"></script>
+  <script src="../js/core.js"></script>
+  <script>
+    window.renderPage = function (H) {
+      var patterns = window.PATTERNS;
+      var families = [
+        { id: "all", label: "All" },
+        { id: "arrays", label: "Arrays & strings" },
+        { id: "search", label: "Search" },
+        { id: "linear", label: "Stacks & lists" },
+        { id: "trees", label: "Trees & tries" },
+        { id: "graphs", label: "Graphs" },
+        { id: "heap", label: "Heaps" },
+        { id: "recursion", label: "Backtracking" },
+        { id: "greedy", label: "Greedy & bits" }
+      ];
+      var filter = "all";
+      var current = patterns[0].id;
+
+      document.getElementById("howto").innerHTML = H.callout("stick",
+        "The one habit that fixes \"I forgot Two Sum\":",
+        "After solving, close everything and re-derive the template on a blank page while narrating <em>why</em> it's correct. Log any miss. Re-solve at +1, +7, +30 days. Recognition without re-derivation is the exact thing that fades in three weeks.");
+
+      function renderChips() {
+        document.getElementById("chips").innerHTML = families.map(function (f) {
+          return '<button class="chip ' + (f.id === filter ? "active" : "") + '" data-fam="' + f.id + '">' + f.label + '</button>';
+        }).join("");
+        document.querySelectorAll("[data-fam]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            filter = b.dataset.fam;
+            var vis = visible();
+            if (!vis.some(function (p) { return p.id === current; })) current = vis[0].id;
+            renderChips(); renderList(); renderDetail();
+          });
+        });
+      }
+      function visible() { return patterns.filter(function (p) { return filter === "all" || p.group === filter; }); }
+
+      function renderList() {
+        document.getElementById("patternList").innerHTML = visible().map(function (p) {
+          return '<button class="sel-btn ' + (p.id === current ? "active" : "") + '" data-pat="' + p.id + '">' +
+                 '<b>' + p.title + '</b><small>' + p.trigger + '</small></button>';
+        }).join("");
+        document.querySelectorAll("[data-pat]").forEach(function (b) {
+          b.addEventListener("click", function () { current = b.dataset.pat; renderList(); renderDetail(); });
+        });
+      }
+
+      function renderDetail() {
+        var p = patterns.find(function (x) { return x.id === current; });
+        var drills = '<div class="tag-row">' + p.drills.map(function (d) {
+          return '<a class="pill p" href="' + d.u + '" target="_blank" rel="noopener" style="text-transform:none;letter-spacing:0;">' + H.esc(d.n) + ' ↗</a>';
+        }).join("") + "</div>";
+        document.getElementById("patternDetail").innerHTML =
+          '<span class="kicker">When to reach for it</span>' +
+          '<h3>' + p.title + '</h3>' +
+          '<p class="lede" style="font-size:1.02rem;">' + p.trigger + '</p>' +
+          H.callout("click", "The mechanism:", p.idea) +
+          '<h4 class="mini">Why the invariant works</h4>' + H.list(p.why) +
+          '<h4 class="mini">Template</h4>' + H.code(p.template) +
+          H.callout("tip", "Worked example:", p.example) +
+          '<h4 class="mini">Bugs that bite everyone</h4>' + H.list(p.mistakes) +
+          H.callout("stick", "How to make it stick:", p.stick) +
+          '<h4 class="mini">Drills (open in LeetCode)</h4>' + drills +
+          '<div style="margin-top:16px;">' + H.track("pat-" + p.id, "I can blank-page this template <strong>and</strong> explain why it's correct") + '</div>';
+        window.PREP.initProgress();
+        window.PREP.initCodeCopy();
+      }
+
+      renderChips(); renderList(); renderDetail();
+    };
+  </script>
+</body>
+</html>

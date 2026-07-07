@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company Playbooks — MAANG Prep Wiki</title>
+  <meta name="description" content="Google, Amazon, NVIDIA and Atlassian test the same core skills but reward different signals. Per-company loop structure, what wins, prep bias, downlevel risk, 2025-26 format shifts, and how to sequence applications at ~4.5 YoE.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>(function(){try{var t=localStorage.getItem('prepTheme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body data-page="companies">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" class="page">
+    <p class="crumbs"><a href="../../index.html">Home</a> → Company Playbooks</p>
+    <header class="page-head">
+      <span class="kicker">Signal &amp; interviews · same fundamentals, different signal</span>
+      <h1>Company Playbooks</h1>
+      <p class="lede">
+        Google, Amazon, NVIDIA and Atlassian test the <strong>same core skills</strong> — clean coding, defensible
+        system design, senior behavioral — but each rewards a different <em>signal</em>. Match your prep bias to the
+        target, know how the loop actually runs in 2025-26, and go in aware of the downlevel risks at ~4.5 years of
+        experience.
+      </p>
+      <nav class="jump" aria-label="On this page">
+        <a href="#playbooks">Pick a company</a>
+        <a href="#bar">The L5 bar</a>
+        <a href="#apply">Application strategy</a>
+        <a href="#loops">Loop quick table</a>
+      </nav>
+    </header>
+
+    <section class="section" id="playbooks">
+      <span class="section-kicker">The four targets</span>
+      <h2>Pick a company</h2>
+      <p class="sub">The fundamentals overlap; the emphasis doesn't. Open one to see the realistic level at ~4.5 YoE, the
+        loop structure, what actually wins, where you're likely to be downleveled, and the current format shifts. Check
+        it off once you've done company-specific prep for it.</p>
+      <div class="selector">
+        <div class="sel-list" id="companyList" role="tablist" aria-label="Target companies"></div>
+        <article class="sel-detail" id="companyDetail" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <section class="section" id="bar">
+      <span class="section-kicker">What's actually graded</span>
+      <h2>The L5 bar across all four</h2>
+      <p class="sub">The line at senior is the shift from <em>stating</em> decisions to <em>defending</em> them. L4
+        describes an architecture; L5 defends it with tradeoffs, failure modes, and operational reasoning. Here's how
+        each round moves at the senior bar in 2025-26.</p>
+      <div class="card-grid grid-3">
+        <div class="card accent-top">
+          <h3>Coding — medium-hard, more ambiguous</h3>
+          <p>Difficulty stays LeetCode-medium-heavy, but the framing gets deliberately vague — you must derive the
+            structure and communicate cleanly while discussing complexity tradeoffs. Silent, correct solutions still
+            score as yellow flags.</p>
+        </div>
+        <div class="card accent-top">
+          <h3>System design — make-or-break</h3>
+          <p>This is where L5-vs-L4 is decided. Proactively name the hardest part, go deep on 2-3 components unprompted,
+            justify specific technologies, and reason about failure modes and blast-radius isolation. Own the
+            conversation.</p>
+        </div>
+        <div class="card accent-top">
+          <h3>Behavioral — senior signals</h3>
+          <p>Shifts to ownership, influence without authority, and quantified team-scope impact (Amazon LPs, Googleyness,
+            Atlassian values). The #1 reason strong coders get downleveled is a thin scope narrative.</p>
+        </div>
+      </div>
+      <div id="barCallout"></div>
+    </section>
+
+    <section class="section" id="apply">
+      <span class="section-kicker">When and how to apply</span>
+      <h2>Application strategy</h2>
+      <p class="sub">At ~4.5 YoE you're at the low end of the L5 band, so sequence deliberately and over-prepare the
+        scope story. A strong L4 / SDE-II outcome is a very good result — build for the L5 ceiling and let leveling fall
+        where it may.</p>
+      <div class="card-grid grid-2">
+        <div class="card accent-top">
+          <h3>Sequence: practice targets first</h3>
+          <p>Real interviews are the best mocks. Apply to a couple of “practice” companies before your top choices, so
+            your first live loops aren't the ones you most want to pass.</p>
+        </div>
+        <div class="card accent-top">
+          <h3>Expect (and counter) downleveling</h3>
+          <p>~4.5 YoE sits at the low end of the typical L5 experience band, so a loop that comes in slightly short often
+            converts to L4 / SDE-II. Over-prepare so the loop reads L5; accept a strong L4 offer without flinching.</p>
+        </div>
+        <div class="card accent-top">
+          <h3>Referrals &gt;&gt; cold applies</h3>
+          <p>Leverage IBM alumni now at target companies, and role-specific LinkedIn asks with the exact req link. A
+            senior referral at NVIDIA can <strong>skip the recruiter screen</strong>. Hand every referrer a tailored
+            resume + the req.</p>
+        </div>
+        <div class="card accent-top">
+          <h3>Resume: services → product</h3>
+          <p>Reframe “tasks done” into <strong>quantified ownership and impact</strong> with STAR-style bullets
+            (“Designed and deployed X handling Y load, cutting Z by N%”). Foreground cloud/distributed work,
+            scale/reliability metrics, and the standout project with GitHub + blog links.</p>
+        </div>
+      </div>
+      <div id="applyCallout"></div>
+    </section>
+
+    <section class="section" id="loops">
+      <span class="section-kicker">At a glance</span>
+      <h2>Loop-structure quick table</h2>
+      <p class="sub">Every target's rounds, realistic level, make-or-break signal, and current format shift in one view.
+        Open a playbook above for the full breakdown.</p>
+      <div id="loopTable"></div>
+      <div id="caveat"></div>
+    </section>
+
+    <section class="section">
+      <span class="section-kicker">Where next</span>
+      <h2>Keep going</h2>
+      <div class="card-grid grid-3">
+        <a class="navcard" href="behavioral.html"><span class="nc-ico">🗣️</span><b>Behavioral &amp; Scope</b><span>Build the STAR story bank and the senior-scope narrative that decides L5.</span><span class="nc-more">Open →</span></a>
+        <a class="navcard" href="system-design.html"><span class="nc-ico">🏗️</span><b>System Design</b><span>The make-or-break round — the framework, building blocks, and tradeoff reasoning.</span><span class="nc-more">Open →</span></a>
+        <a class="navcard" href="../../index.html"><span class="nc-ico">🧭</span><b>Overview &amp; Roadmap</b><span>Back to the 9-month plan that feeds every one of these loops.</span><span class="nc-more">Open →</span></a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/data/companies.js"></script>
+  <script src="../js/core.js"></script>
+  <script>
+    window.renderPage = function (H) {
+      var companies = window.COMPANIES;
+      var current = companies[0].id;
+
+      // ---- Static callouts + table (single source = window.COMPANIES) ----
+      document.getElementById("barCallout").innerHTML = H.callout("warn",
+        "Why the format changed:",
+        "AI-assisted cheating pushed all four toward in-person or proctored rounds and prohibited AI during interviews. Practice under the real conditions — timed, verbalized, on a plain doc with no autocomplete — and rehearse the AI-assisted / code-comprehension formats separately where they exist.");
+
+      document.getElementById("applyCallout").innerHTML =
+        H.callout("proof",
+          "The pragmatic play:",
+          "Prep for the L5 ceiling so L4 / SDE-II loops feel easy — the prep is a superset, you lose nothing. Then sequence applications: warm up on practice targets, save the ones you most want for when your mock feedback rates you at or above the senior bar in coding <em>and</em> system design.") +
+        H.callout("tip",
+          "Resume tip:",
+          "Mirror the language that defines L5 — “ownership, influence without authority, drove technical direction.” De-emphasize services/ticket-style framing, put a metric on every bullet, and have it reviewed independently before it goes out.");
+
+      var rows =
+        '<div class="table-wrap"><table>' +
+        '<thead><tr><th>Company</th><th>Level @4.5 YoE</th><th>The loop</th><th>Make-or-break signal</th><th>2025-26 shift</th></tr></thead>' +
+        '<tbody>' +
+        companies.map(function (c) {
+          var shift = c.current && c.current.length ? c.current[0] : "";
+          var lvl = c.name === "Google" ? "L4 target, L5 stretch"
+                  : c.name.indexOf("Amazon") === 0 ? "L5 / SDE-II achievable"
+                  : c.name === "NVIDIA" ? "Team-dependent"
+                  : "Senior possible";
+          return "<tr><td><strong>" + H.esc(c.name) + "</strong></td>" +
+                 "<td>" + lvl + "</td>" +
+                 "<td>" + c.loopShort + "</td>" +
+                 "<td>" + c.signal + "</td>" +
+                 "<td>" + shift + "</td></tr>";
+        }).join("") +
+        "</tbody></table></div>";
+      document.getElementById("loopTable").innerHTML = rows;
+
+      document.getElementById("caveat").innerHTML = H.callout("warn",
+        "Caveat — confirm before you rely on this:",
+        "Interview processes vary by team, org, and location and change frequently; several sources are prep-vendor guides and candidate accounts (directionally reliable, not official). Always confirm the current loop with your recruiter, and treat every compensation figure as an approximate median that fluctuates with stock and negotiation.");
+
+      // ---- Interactive company selector ----
+      function renderList() {
+        document.getElementById("companyList").innerHTML = companies.map(function (c) {
+          return '<button class="sel-btn ' + (c.id === current ? "active" : "") + '" data-co="' + c.id + '" role="tab" aria-selected="' + (c.id === current) + '">' +
+                 '<b>' + H.esc(c.name) + '</b><small>' + c.signal + '</small></button>';
+        }).join("");
+        document.querySelectorAll("[data-co]").forEach(function (b) {
+          b.addEventListener("click", function () { current = b.dataset.co; renderList(); renderDetail(); });
+        });
+      }
+
+      function renderDetail() {
+        var c = companies.find(function (x) { return x.id === current; });
+        document.getElementById("companyDetail").innerHTML =
+          '<span class="kicker">Realistic level @4.5 YoE</span>' +
+          '<h3>' + H.esc(c.name) + '</h3>' +
+          '<p class="lede" style="font-size:1.02rem;">' + c.level + '</p>' +
+          '<h4 class="mini">The interview loop</h4>' + H.ol(c.loop) +
+          '<h4 class="mini">What wins</h4>' + H.list(c.wins) +
+          '<h4 class="mini">Prep bias</h4>' + H.list(c.prepBias) +
+          H.callout("warn", "Downlevel risk:", c.downlevelRisk) +
+          '<h4 class="mini">Current format (2025-26)</h4>' + H.list(c.current) +
+          '<h4 class="mini">Comp reference (India, approximate)</h4>' +
+          '<p class="note-inline">' + c.comp + '</p>' +
+          '<div style="margin-top:16px;">' + H.track("co-" + c.id, "I've done company-specific prep for <strong>" + H.esc(c.name) + "</strong>") + '</div>';
+        window.PREP.initProgress();
+        window.PREP.initCodeCopy();
+      }
+
+      renderList();
+      renderDetail();
+    };
+  </script>
+</body>
+</html>

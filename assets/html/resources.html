@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resource Hub — MAANG Prep Wiki</title>
+  <meta name="description" content="An opinionated, spine-first resource stack for L4/L5 SWE prep: one pick per track with how-to-use-it notes, a filterable resource grid, mock-interview cadence, and the retention tooling that stops knowledge fading.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>(function(){try{var t=localStorage.getItem('prepTheme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body data-page="resources">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" class="page">
+    <p class="crumbs"><a href="../../index.html">Home</a> → Resource Hub</p>
+    <header class="page-head">
+      <span class="kicker">Signal &amp; interviews · the stack that actually works</span>
+      <h1>Resource Hub</h1>
+      <p class="lede">
+        The mistake isn't picking the wrong resource — it's collecting all of them. Use a <strong>spine</strong>
+        per track, then add depth only where you're weak, then a reference for the final polish. A pile of
+        half-read tabs is procrastination with a progress bar. Below: one opinionated pick per track, a
+        filterable grid of everything with a <em>how to use it</em> note on each, mock cadence, and the
+        retention tooling. Paid / optional resources are marked clearly.
+      </p>
+      <div class="jump">
+        <a href="#stack">The recommended stack</a>
+        <a href="#all">All resources</a>
+        <a href="#mocks">Mock cadence</a>
+        <a href="#retention">Retention tooling</a>
+      </div>
+    </header>
+
+    <!-- STACK -->
+    <section class="section" id="stack">
+      <span class="section-kicker">Opinionated defaults</span>
+      <h2>The recommended stack</h2>
+      <p class="sub">One spine, one depth layer, one reference per track. If you only do the bold thing in each card, you're already ahead of most candidates.</p>
+      <div class="card-grid grid-3">
+        <div class="card accent-top">
+          <h3>DSA</h3>
+          <p><strong>Spine:</strong> NeetCode 150. <strong>Depth:</strong> Striver A2Z for weak topics (DP, graphs). <strong>Reference:</strong> LeetCode Premium company tags — add <em>late</em> (final 2–3 months).</p>
+        </div>
+        <div class="card accent-top">
+          <h3>System Design</h3>
+          <p><strong>Spine:</strong> Grokking (structured 45-min framework). <strong>Fundamentals:</strong> DDIA, read slowly. <strong>Reference:</strong> Alex Xu Vol 2. <strong>L5 layer:</strong> Hello Interview guides + expert mocks.</p>
+        </div>
+        <div class="card accent-top">
+          <h3>Distributed</h3>
+          <p><strong>Build:</strong> MIT 6.5840 labs (the ingraining mechanism, and your project engine). <strong>Read:</strong> DDIA + the core papers the week you build the matching lab.</p>
+        </div>
+        <div class="card accent-top">
+          <h3>Operating systems</h3>
+          <p><strong>One book:</strong> OSTEP — free, readable, standard. Go conceptual for interviews; go deep on kernel/concurrency only if you're targeting NVIDIA-systems.</p>
+        </div>
+        <div class="card accent-top">
+          <h3>Networking</h3>
+          <p><strong>Text:</strong> Kurose &amp; Ross. <strong>Practical:</strong> Beej's Guide (sockets). <strong>Web/latency:</strong> High Performance Browser Networking. Enough to reason in a design round.</p>
+        </div>
+        <div class="card accent-top">
+          <h3>Behavioral</h3>
+          <p><strong>Framework:</strong> STAR — "I" not "we", quantified. <strong>Company:</strong> Amazon's 16 LPs, 2–3 stories each. This is the round that decides L5 — treat it like coding.</p>
+        </div>
+      </div>
+      <div id="stackNote"></div>
+    </section>
+
+    <!-- ALL RESOURCES -->
+    <section class="section" id="all">
+      <span class="section-kicker">Everything, filtered</span>
+      <h2>All resources</h2>
+      <p class="sub">Filter by cost. Every card carries a <em>how to use it</em> note — because a link without a usage plan is just a bookmark. Links open in a new tab.</p>
+      <div class="chips" id="chips" role="tablist" aria-label="Filter resources by type"></div>
+      <div class="card-grid grid-auto" id="resGrid" aria-live="polite"></div>
+      <p class="note-inline" id="resCount" style="margin-top:14px;"></p>
+    </section>
+
+    <!-- MOCKS -->
+    <section class="section" id="mocks">
+      <span class="section-kicker">Perform, don't just study</span>
+      <h2>Mock interview cadence</h2>
+      <p class="sub">Mocks convert knowledge into performance. Start light around month 5–6, then ramp hard in the final 8 weeks.</p>
+      <div class="card-grid grid-2">
+        <div class="card accent-top">
+          <div class="tag-row"><span class="tag">Coding</span><span class="pill p">Free</span><span class="pill b">Peer</span></div>
+          <h3>Pramp</h3>
+          <p>Free, peer-to-peer, effectively unlimited. Best for early <strong>volume</strong> and killing interview nerves — do 10–15 sessions to build fluency before it counts for real.</p>
+        </div>
+        <div class="card accent-top">
+          <div class="tag-row"><span class="tag">System design</span><span class="pill">Paid</span><span class="pill b">Expert</span></div>
+          <h3>interviewing.io</h3>
+          <p>Anonymous, recorded mocks with real FAANG engineers and calibrated feedback. Book <strong>2–3 in the final ~3 weeks</strong>. Peers <em>cannot</em> calibrate senior system design — use experts or Hello Interview there.</p>
+        </div>
+      </div>
+      <div id="mockTip"></div>
+      <div id="mockTrack" style="margin-top:8px;"></div>
+    </section>
+
+    <!-- RETENTION -->
+    <section class="section" id="retention">
+      <span class="section-kicker">Make it refuse to fade</span>
+      <h2>Retention tooling</h2>
+      <p class="sub">You forget ~80% of a solution within a month unless you review it. Spaced repetition isn't optional — it's what turns 250 problems into mastery instead of 500 into noise.</p>
+      <div id="retentionStick"></div>
+      <div class="card-grid grid-3">
+        <div class="card">
+          <div class="tag-row"><span class="pill p">Free</span></div>
+          <h3>Anki / FSRS</h3>
+          <p>Daily 15–30 min for concepts (CAP/PACELC, Raft, paging, LP beats). <strong>Front = the trigger; back = approach + key data structure + complexity + the gotcha</strong> — not full code. Enable FSRS scheduling for efficiency.</p>
+        </div>
+        <div class="card">
+          <div class="tag-row"><span class="pill p">Free</span></div>
+          <h3>LeetSRS / LeetRecur</h3>
+          <p>Browser extensions that auto-schedule your LeetCode re-solves on the <strong>+1 / +7 / +30</strong> curve using FSRS — the retention loop without the manual bookkeeping.</p>
+        </div>
+        <div class="card">
+          <div class="tag-row"><span class="pill b">Habit</span></div>
+          <h3>Mistake log + re-solve tracker</h3>
+          <p>One row per miss: problem, what I got wrong, the insight. Re-read weekly. <strong>Your mistakes are your curriculum</strong> — they tell you exactly what to double down on.</p>
+        </div>
+      </div>
+      <p class="sub" style="margin-top:18px;">The scheduling philosophy lives on the <a href="../../index.html#retention">Home retention section</a> — this page is the tooling that executes it.</p>
+      <div id="retentionTrack"></div>
+    </section>
+
+    <!-- WHERE NEXT -->
+    <section class="section">
+      <span class="section-kicker">Where next</span>
+      <h2>Keep going</h2>
+      <div class="card-grid grid-3">
+        <a class="navcard" href="algorithmic-thinking.html"><span class="nc-ico">🧠</span><b>Algorithmic Thinking</b><span>The trainable meta-skill and the retention loop these tools feed.</span><span class="nc-more">Open →</span></a>
+        <a class="navcard" href="system-design.html"><span class="nc-ico">🏗️</span><b>System Design</b><span>Where Grokking + DDIA + Hello Interview turn into a defensible L5 design.</span><span class="nc-more">Open →</span></a>
+        <a class="navcard" href="../../index.html"><span class="nc-ico">🧭</span><b>Overview &amp; Roadmap</b><span>The 9-month plan that tells you when to reach for each resource.</span><span class="nc-more">Open →</span></a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/data/resources.js"></script>
+  <script src="../js/core.js"></script>
+  <script>
+    window.renderPage = function (H) {
+      var resources = window.RESOURCES || [];
+
+      // ---- Static callouts + progress track-items (via H helpers) ----
+      document.getElementById("stackNote").innerHTML = H.callout("tip",
+        "The rule:",
+        "One spine per track, then depth on your weak spots, then a reference for the final polish. Resources understood deeply beat resources merely bookmarked — and \"I read part of five books\" is not a plan.");
+
+      document.getElementById("mockTip").innerHTML = H.callout("tip",
+        "Cadence:",
+        [
+          "Start mocks around month 5–6, then ramp hard through the final 8 weeks — coding, system design, <strong>and</strong> behavioral.",
+          "The behavioral mock is the one people skip and the one that decides L5. Record yourself, watch it back, and cut the rambling."
+        ]);
+
+      document.getElementById("retentionStick").innerHTML = H.callout("stick",
+        "The card format that actually works:",
+        [
+          "Front = the trigger / problem. Back = the approach + the key data structure + the complexity + the one gotcha that tripped you. <strong>Never the full code.</strong>",
+          "Recall the approach out loud <em>before</em> you flip. If you can't re-derive it, the card did its job — that miss is now your next re-solve."
+        ]);
+
+      document.getElementById("mockTrack").innerHTML =
+        H.track("rs-mocks", "I've scheduled my first mock — and put a <strong>behavioral</strong> mock on the calendar, not just coding.");
+
+      document.getElementById("retentionTrack").innerHTML =
+        H.track("rs-anki", "My Anki / FSRS deck runs daily and stores the <strong>approach + gotcha</strong>, not full code.") +
+        H.track("rs-log", "I keep a mistake log and a +1 / +7 / +30 re-solve schedule I actually follow.");
+
+      // ---- Filterable resource grid ----
+      var filters = [
+        { id: "all", label: "All" },
+        { id: "free", label: "Free" },
+        { id: "paid", label: "Paid" },
+        { id: "official", label: "Official" }
+      ];
+      var active = "all";
+
+      var typeClass = { free: "pill p", paid: "pill", official: "pill b" };
+      var typeLabel = { free: "Free", paid: "Paid", official: "Official" };
+
+      function visible() {
+        return active === "all"
+          ? resources
+          : resources.filter(function (r) { return (r.type || []).indexOf(active) !== -1; });
+      }
+
+      function renderChips() {
+        document.getElementById("chips").innerHTML = filters.map(function (f) {
+          return '<button class="chip ' + (f.id === active ? "active" : "") + '" data-type="' + f.id + '">' +
+                 H.esc(f.label) + "</button>";
+        }).join("");
+        document.querySelectorAll("[data-type]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            active = b.dataset.type;
+            renderChips();
+            renderGrid();
+          });
+        });
+      }
+
+      function renderGrid() {
+        var items = visible();
+        document.getElementById("resGrid").innerHTML = items.map(function (r) {
+          var pills = '<span class="tag">' + H.esc(r.track) + "</span>" +
+            (r.type || []).map(function (t) {
+              return '<span class="' + (typeClass[t] || "pill") + '">' + H.esc(typeLabel[t] || t) + "</span>";
+            }).join("");
+          return '<div class="card">' +
+                 '<h3 style="margin:0 0 8px;"><a href="' + r.url + '" target="_blank" rel="noopener">' +
+                   H.esc(r.title) + " ↗</a></h3>" +
+                 '<div class="tag-row">' + pills + "</div>" +
+                 "<p>" + r.note + "</p>" +
+                 "</div>";
+        }).join("");
+        var n = items.length, total = resources.length;
+        document.getElementById("resCount").textContent =
+          "Showing " + n + " of " + total + " resources" + (active === "all" ? "." : " (" + typeLabel[active] + ").");
+      }
+
+      renderChips();
+      renderGrid();
+
+      // Track-items were injected dynamically above — wire up progress.
+      window.PREP.initProgress();
+    };
+  </script>
+</body>
+</html>
