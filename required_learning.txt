@@ -1,0 +1,782 @@
+Yes. Given what I know about your background:
+
+* You're currently at **IBM** as a cloud/full-stack developer.
+* By **April–May next year**, you'll have roughly **4.5 years of experience**.
+* Your targets are **Google, NVIDIA, AWS, Atlassian**, and similar companies with compensation in the 60L+ range.
+
+At ~4.5 YOE, you'll realistically be in the overlap where:
+
+* **Google:** L4 is the most common target. L5 is possible, but expectations are much higher and depend heavily on interview performance and demonstrated impact.
+* **Amazon:** L5 is achievable around this experience if you can demonstrate ownership and strong system design.
+* **Atlassian:** Senior Software Engineer interviews are possible.
+* **NVIDIA:** Depends more on domain, but strong backend/distributed systems candidates can compete.
+
+So I'd prepare for **L5**. If you're L5-ready, L4 interviews become significantly easier.
+
+---
+
+# The Goal
+
+By next April, become someone who can confidently answer:
+
+* Any Medium in 10-15 minutes
+* Most Hards in 30-40 minutes
+* Design YouTube, Uber, Slack, Kafka, Dropbox, Discord
+* Explain how Kubernetes works internally
+* Explain Linux internals
+* Explain TCP from packet level
+* Build one project that recruiters remember
+* Have GitHub that looks like an engineer's GitHub instead of a portfolio
+
+This is the hardest path. It'll probably put you in the top 1-2% of backend candidates.
+
+---
+
+# Phase 1 (July-August)
+
+## DSA Foundation
+
+Forget interview patterns.
+
+Become algorithmically strong.
+
+Topics:
+
+### Arrays
+
+* Sliding Window
+* Prefix Sum
+* Two Pointers
+* Kadane
+* Difference Arrays
+
+### Hashing
+
+### Strings
+
+### Linked List
+
+### Stack
+
+### Queue
+
+### Binary Search
+
+### Sorting
+
+---
+
+Target
+
+**150 questions**
+
+Mostly Medium.
+
+No memorization.
+
+Understand why.
+
+---
+
+Resources
+
+* NeetCode 150
+* Leetcode
+
+---
+
+# Phase 2 (September-October)
+
+Trees
+
+* DFS
+* BFS
+* Binary Tree
+* BST
+* Trie
+* Segment Tree
+* Fenwick Tree
+
+Graphs
+
+* DFS
+* BFS
+* Topological Sort
+* Union Find
+* Dijkstra
+* Bellman Ford
+* Floyd Warshall
+* MST
+* Tarjan
+* Kosaraju
+
+Backtracking
+
+Greedy
+
+Heap
+
+Priority Queue
+
+---
+
+Target
+
+Another
+
+150 questions
+
+---
+
+At this point
+
+300 questions
+
+---
+
+# Phase 3 (November)
+
+Dynamic Programming
+
+Hardest section.
+
+Topics
+
+* 1D
+* 2D
+* Knapsack
+* LIS
+* LCS
+* Interval DP
+* Bitmask DP
+* Tree DP
+
+---
+
+Target
+
+100 DP problems
+
+---
+
+Now you're around
+
+400 solved
+
+---
+
+# Phase 4 (December)
+
+Hard Problems
+
+Google style
+
+* Trapping Rain Water
+* LFU Cache
+* Median of Data Stream
+* Alien Dictionary
+* Word Ladder
+* Serialize Tree
+* Merge K Sorted Lists
+* Skyline
+* Regex Matching
+* Wildcard Matching
+
+---
+
+Another
+
+100 problems
+
+---
+
+Total
+
+**500+ quality problems**
+
+---
+
+# System Design (Entire Duration)
+
+This is what separates L4 and L5.
+
+Books
+
+## Designing Data-Intensive Applications
+
+Read cover to cover.
+
+Twice.
+
+---
+
+Topics
+
+Load Balancers
+
+Caching
+
+Redis
+
+CDN
+
+Consistent Hashing
+
+Database Sharding
+
+Replication
+
+Leader Election
+
+Consensus
+
+CAP theorem
+
+PACELC
+
+Vector clocks
+
+Snowflake IDs
+
+Rate limiting
+
+Bloom Filters
+
+Kafka
+
+RabbitMQ
+
+SQS
+
+Streaming
+
+WebSockets
+
+Long Polling
+
+gRPC
+
+Service Discovery
+
+Microservices
+
+API Gateway
+
+Event Driven Architecture
+
+Saga
+
+CQRS
+
+Event Sourcing
+
+Observability
+
+Circuit Breakers
+
+Retries
+
+Idempotency
+
+Exactly Once
+
+Distributed Locks
+
+ZooKeeper
+
+Raft
+
+Paxos (conceptual)
+
+---
+
+Design Questions
+
+Design
+
+* YouTube
+* WhatsApp
+* Slack
+* Uber
+* Uber Eats
+* Netflix
+* Spotify
+* Discord
+* Google Docs
+* Dropbox
+* Google Drive
+* Instagram
+* X
+* Gmail
+* Kafka
+* BitTorrent
+* URL Shortener
+* Rate Limiter
+* Payment System
+
+Around
+
+40 full designs.
+
+---
+
+# Distributed Systems
+
+This is where L5 candidates stand out.
+
+Topics
+
+Consistency
+
+Replication
+
+Partitioning
+
+Leader Election
+
+Distributed Transactions
+
+2PC
+
+3PC
+
+Raft
+
+Paxos
+
+Vector Clocks
+
+CRDT
+
+Logical Clock
+
+Lamport Clock
+
+Eventual Consistency
+
+Quorum Reads
+
+Write Ahead Log
+
+Snapshotting
+
+Kafka internals
+
+LSM Trees
+
+SSTables
+
+Compaction
+
+RocksDB
+
+---
+
+Resources
+
+* Designing Data-Intensive Applications
+* MIT Distributed Systems lectures
+
+---
+
+# Kubernetes
+
+Don't just use Kubernetes.
+
+Understand how Kubernetes works.
+
+Topics
+
+Pods
+
+ReplicaSets
+
+Deployments
+
+DaemonSets
+
+StatefulSets
+
+Jobs
+
+CronJobs
+
+Namespaces
+
+Ingress
+
+Services
+
+NodePort
+
+ClusterIP
+
+LoadBalancer
+
+ConfigMaps
+
+Secrets
+
+Persistent Volumes
+
+Persistent Claims
+
+Storage Classes
+
+Helm
+
+Operators
+
+Admission Controllers
+
+Scheduler
+
+Controller Manager
+
+etcd
+
+API Server
+
+kubelet
+
+Container Runtime
+
+Network Policy
+
+Autoscaling
+
+RBAC
+
+Istio basics
+
+---
+
+Project
+
+Deploy entire microservice platform.
+
+---
+
+# Cloud
+
+Know one cloud deeply.
+
+I'd continue with AWS because it appears most aligned with your backend goals.
+
+Services
+
+EC2
+
+Lambda
+
+API Gateway
+
+IAM
+
+VPC
+
+ALB
+
+NLB
+
+S3
+
+CloudFront
+
+RDS
+
+Aurora
+
+DynamoDB
+
+SQS
+
+SNS
+
+EKS
+
+ECS
+
+Fargate
+
+CloudWatch
+
+Secrets Manager
+
+Parameter Store
+
+Route53
+
+CloudFormation
+
+Terraform
+
+---
+
+Build production architecture.
+
+---
+
+# Operating Systems
+
+Topics
+
+Processes
+
+Threads
+
+Memory
+
+Paging
+
+Virtual Memory
+
+Deadlock
+
+Scheduling
+
+CPU Cache
+
+NUMA
+
+Mutex
+
+Semaphore
+
+Condition Variables
+
+File Systems
+
+Sockets
+
+Linux Signals
+
+epoll
+
+select
+
+poll
+
+mmap
+
+Context Switching
+
+---
+
+Book
+
+Operating Systems: Three Easy Pieces
+
+---
+
+# Networking
+
+Master
+
+OSI
+
+TCP
+
+UDP
+
+TLS
+
+HTTPS
+
+HTTP1
+
+HTTP2
+
+HTTP3
+
+QUIC
+
+DNS
+
+ARP
+
+NAT
+
+CIDR
+
+Subnetting
+
+BGP
+
+Routing
+
+Load Balancing
+
+Reverse Proxy
+
+Nginx
+
+Packet Flow
+
+Connection Establishment
+
+Congestion Control
+
+Slow Start
+
+Keep Alive
+
+WebSockets
+
+---
+
+Book
+
+Computer Networking: A Top-Down Approach
+
+---
+
+# Database Internals
+
+B+ Tree
+
+LSM Tree
+
+MVCC
+
+Isolation Levels
+
+Locking
+
+Indexing
+
+Partitioning
+
+Replication
+
+Transactions
+
+Checkpoint
+
+WAL
+
+VACUUM
+
+Compaction
+
+Execution Plan
+
+Optimizer
+
+---
+
+# Build One Outstanding Project
+
+This is the biggest thing missing from most resumes.
+
+Given your experience with FastAPI, Spring Boot, observability, and AI, I'd build **one production-grade distributed platform** rather than several smaller apps.
+
+## Project: AI-Powered Event Streaming Platform
+
+Imagine combining:
+
+* Spring Boot microservices
+* FastAPI AI service
+* Kafka
+* Redis
+* PostgreSQL
+* Kubernetes
+* Terraform
+* AWS
+* Prometheus
+* Grafana
+* OpenTelemetry
+* Jaeger
+* Loki
+* GitHub Actions
+
+Features:
+
+* Event-driven architecture
+* Real-time notifications
+* Distributed caching
+* Multi-region readiness (design)
+* Rate limiting
+* Authentication
+* RBAC
+* Distributed tracing
+* Horizontal scaling
+* Chaos testing
+* Load testing with realistic metrics
+
+This becomes a talking point for both coding and system design interviews.
+
+---
+
+# Open Source
+
+Instead of random pull requests, contribute where you'll learn the most.
+
+Good choices include projects around:
+
+* Kubernetes ecosystem
+* Prometheus
+* Grafana
+* OpenTelemetry
+* Spring Boot
+* FastAPI
+* LangGraph (if relevant to your AI work)
+
+Aim for:
+
+* 20–30 meaningful PRs
+* Bug fixes
+* Documentation improvements
+* Small features
+* Test coverage improvements
+
+Quality matters far more than volume.
+
+---
+
+# Leadership & Behavioral (Critical for L5)
+
+Many candidates underestimate this.
+
+Prepare 20–30 detailed stories covering:
+
+* Leading a project end-to-end
+* Resolving production incidents
+* Mentoring teammates
+* Influencing without authority
+* Handling disagreements
+* Making technical trade-offs
+* Improving reliability or performance
+* Driving operational excellence
+
+Use the STAR format, but focus on measurable impact.
+
+---
+
+# Weekly Schedule (Until April)
+
+Assuming you continue working full time:
+
+* **DSA:** 10–12 hours/week
+* **System Design & Distributed Systems:** 6–8 hours/week
+* **Cloud/Kubernetes/OS/Networking:** 5–6 hours/week
+* **Project development:** 8–10 hours/week
+* **Mock interviews & behavioral prep:** 2–3 hours/week
+
+That's about **30–35 focused hours per week** on top of work. It's demanding, but it's the level of preparation that makes L5 interviews realistic.
+
+## End-state checklist
+
+By interview season, you should have:
+
+* ✅ 500–600 high-quality LeetCode problems (with repeated review, not just first-time solves)
+* ✅ 40+ complete system design exercises
+* ✅ Strong understanding of distributed systems fundamentals
+* ✅ Practical Kubernetes and cloud deployment experience
+* ✅ Solid OS and networking knowledge
+* ✅ One standout production-grade distributed project
+* ✅ Meaningful open-source contributions
+* ✅ 20–30 polished behavioral stories
+* ✅ Regular mock coding and system design interviews
+
+Given your current backend experience across Spring Boot, microservices, cloud, observability, and AI, this roadmap builds on what you already have instead of starting from scratch. If you execute it consistently until next April, you'll be preparing at a level appropriate for L5 interviews rather than just aiming to clear L4.
